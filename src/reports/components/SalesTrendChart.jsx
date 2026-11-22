@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { inr } from "../../data";
-import { Surface } from "../../ui";
 
 function niceCeiling(value) {
   if (value <= 0) return 1;
@@ -95,12 +94,12 @@ export function SalesTrendChart({ series }) {
     : "";
 
   return (
-    <Surface
-      title="Sales trend"
-      action={
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-gray-500">
+    <section className="mb-2">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-sm font-semibold text-[#161815] dark:text-white">Sales trend</h3>
+        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#64748B]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-leaf-500" />
+            <span className="h-2 w-2 rounded-full bg-[#001E55]" />
             Sales
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -108,9 +107,8 @@ export function SalesTrendChart({ series }) {
             Orders
           </span>
         </div>
-      }
-    >
-      <div className="px-3.5 pt-2 pb-3">
+      </div>
+      <div>
         {active ? (
           <p className="mb-2 text-xs text-gray-500">
             <span className="font-semibold text-gray-800 dark:text-gray-200">{active.date}</span>
@@ -162,6 +160,6 @@ export function SalesTrendChart({ series }) {
           ))}
         </svg>
       </div>
-    </Surface>
+    </section>
   );
 }

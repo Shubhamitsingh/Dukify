@@ -5,7 +5,7 @@ import * as XLSX from "xlsx";
 import { downloadBlob } from "./catalogue";
 import { inr } from "./data";
 import { useStore } from "./store";
-import { FilterChip, Kpi, PageHead, SoftButton, StatPills, Status, Surface } from "./ui";
+import { Kpi, PageHead, SoftButton, Status, Surface } from "./ui";
 import { approvals, exceptions } from "./work";
 
 function csvEscape(value) {
@@ -55,108 +55,145 @@ export function NdrPage() {
   );
   const visible = reason === "All" ? rows : rows.filter((row) => (row.ndrReason || "No reason") === reason);
   const highAttempts = rows.filter((row) => (row.attempts || 0) >= 2).length;
-  const totalAttempts = rows.reduce((bag, row) => bag + (Number(row.attempts) || 0), 0);
 
   const resolve = (row, next) => {
     if (!window.confirm(`Mark ${row.order} as ${next}?`)) return;
-    patch("shipments", row.id, { status: next }, `NDR ${row.order} set to ${next}`);
+    const event = {
+      id: `EVT-${Date.now()}`,
+      text: `NDR desk → ${next}`,
+      at: new Date().toISOString(),
+      actor: "NDR desk",
+    };
+    patch(
+      "shipments",
+      row.id,
+      {
+        status: next,
+        updatedAt: new Date().toISOString(),
+        events: [event, ...(row.events || [])].slice(0, 40),
+      },
+      `NDR ${row.order} set to ${next}`,
+    );
   };
 
   return (
-    <div className="space-y-4">
-      <PageHead
-        title="NDR desk"
-        description="Non-delivery reports only. Courier could not deliver — follow up, reschedule, or mark RTO / delivered from here."
-        action={
-          <div className="flex flex-wrap items-center gap-2">
-            <SoftButton onClick={() => downloadNdrCsv(visible)} disabled={!visible.length}>
-              <Download className="h-3.5 w-3.5" />
-              CSV
-            </SoftButton>
-            <SoftButton onClick={() => downloadNdrXlsx(visible)} disabled={!visible.length}>
-              <Download className="h-3.5 w-3.5" />
-              Excel
-            </SoftButton>
-            <SoftButton onClick={() => navigate("/shipping")}>All shipping</SoftButton>
-          </div>
-        }
-      />
-
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi label="Open NDR" value={rows.length} note="Need follow-up now" tone="amber" />
-        <Kpi label="2+ attempts" value={highAttempts} note="Higher chance of RTO" tone="rose" />
-        <Kpi label="Total attempts" value={totalAttempts} note="Across open NDR" tone="slate" />
-        <Kpi
-          label="RTO nearby"
-          value={(db.shipments || []).filter((row) => row.status === "RTO").length}
-          note="Already returned"
-          tone="pink"
-          onClick={() => navigate("/shipping")}
-        />
+    <div className="space-y-3">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-[1.35rem] font-semibold tracking-tight text-gray-900 sm:text-xl dark:text-white">NDR desk</h1>
+          <p className="mt-1 max-w-2xl text-sm leading-5 text-gray-500 dark:text-gray-400">
+            Failed deliveries only — reattempt, mark delivered, or RTO.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <SoftButton onClick={() => downloadNdrCsv(visible)} disabled={!visible.length}>
+            <Download className="h-3.5 w-3.5" />
+            CSV
+          </SoftButton>
+          <SoftButton onClick={() => downloadNdrXlsx(visible)} disabled={!visible.length}>
+            <Download className="h-3.5 w-3.5" />
+            Excel
+          </SoftButton>
+          <SoftButton onClick={() => navigate("/shipping")}>All shipping</SoftButton>
+        </div>
       </div>
 
-      <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-3 text-sm text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-100">
-        <p className="font-semibold">What is NDR?</p>
-        <p className="mt-1 text-xs leading-5 text-amber-900/80 dark:text-amber-100/80">
-          NDR means the courier tried delivery but it failed (customer not available, refused, wrong address). This desk shows only those stuck shipments so any admin can act without searching the full shipping list.
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          <p className="tabular-nums text-[#64748B]">
+            Open <span className="font-semibold text-[#161815] dark:text-white">{rows.length}</span>
+          </p>
+          <span className="hidden h-3 w-px bg-[#E2E8F0] sm:block dark:bg-gray-700" aria-hidden="true" />
+          <p className="tabular-nums text-[#64748B]">
+            2+ attempts <span className={`font-semibold ${highAttempts > 0 ? "text-[#9A5B00]" : "text-[#161815] dark:text-white"}`}>{highAttempts}</span>
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by NDR reason">
+          {reasons.map((item) => {
+            const count = item === "All" ? rows.length : rows.filter((row) => (row.ndrReason || "No reason") === item).length;
+            const selected = reason === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setReason(item)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802] ${
+                  selected ? "bg-[#001E55] text-white" : "text-[#64748B] ring-1 ring-[#E2E8F0] hover:bg-[#F7F9FC] dark:ring-gray-700 dark:hover:bg-gray-800"
+                }`}
+              >
+                {item}
+                <span className={`ml-1.5 tabular-nums ${selected ? "text-white/80" : "text-[#94A3B8]"}`}>{count}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {reasons.map((item) => {
-          const count = item === "All" ? rows.length : rows.filter((row) => (row.ndrReason || "No reason") === item).length;
-          return (
-            <FilterChip key={item} active={reason === item} count={count} onClick={() => setReason(item)}>
-              {item}
-            </FilterChip>
-          );
-        })}
-      </div>
-
-      <Surface title={reason === "All" ? "Open NDR shipments" : `NDR · ${reason}`}>
-        {visible.length === 0 ? (
-          <p className="px-4 py-10 text-center text-sm text-gray-500">No NDR waiting. Delivery queue is clear.</p>
-        ) : (
-          <ul className="divide-y divide-gray-100 dark:divide-gray-700">
-            {visible.map((row) => (
-              <li key={row.id} className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-                <button
-                  type="button"
-                  className="min-w-0 flex-1 text-left"
-                  onClick={() => navigate(`/shipping?record=${row.id}`)}
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+          <caption className="sr-only">{reason === "All" ? "Open NDR shipments" : `NDR · ${reason}`}</caption>
+          <thead>
+            <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:border-gray-700">
+              {["Order", "AWB", "Courier", "Reason", "Attempts", "Actions"].map((column) => (
+                <th
+                  key={column}
+                  scope="col"
+                  className={`px-3 py-2.5 font-semibold whitespace-nowrap first:pl-0 last:pr-0 ${column === "Attempts" || column === "Actions" ? "text-right" : ""}`}
                 >
-                  <span className="block text-sm font-semibold text-gray-900 dark:text-white">
-                    {row.order} · {row.awb}
-                  </span>
-                  <span className="mt-0.5 block text-xs text-gray-500">
-                    {row.courier} · {row.ndrReason || "No reason"} · {row.attempts || 0} attempts · {inr(row.charge)}
-                  </span>
-                </button>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Status value={row.status} />
-                  <button
-                    type="button"
-                    className="inline-flex items-center justify-center rounded-xl bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-sky-600"
-                    onClick={() => resolve(row, "In transit")}
-                  >
-                    Reattempt
-                  </button>
-                  <button
-                    type="button"
-                    className="inline-flex items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100"
-                    onClick={() => resolve(row, "Delivered")}
-                  >
-                    Delivered
-                  </button>
-                  <SoftButton danger onClick={() => resolve(row, "RTO")}>
-                    Mark RTO
-                  </SoftButton>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Surface>
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {visible.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="px-3 py-10 text-center text-sm text-gray-500 first:pl-0">
+                  No NDR waiting.
+                </td>
+              </tr>
+            ) : (
+              visible.map((row) => (
+                <tr key={row.id} className="border-b border-[#EEF2F6] dark:border-gray-800">
+                  <td className="px-3 py-2.5 first:pl-0">
+                    <button
+                      type="button"
+                      className="font-semibold text-[#001E55] underline decoration-[#001E55]/25 underline-offset-2"
+                      onClick={() => navigate(`/shipping?record=${row.id}`)}
+                    >
+                      {row.order}
+                    </button>
+                    {row.brand || row.city ? (
+                      <p className="mt-0.5 text-xs text-[#64748B]">
+                        {[row.brand, row.city].filter(Boolean).join(" · ")}
+                      </p>
+                    ) : null}
+                  </td>
+                  <td className="px-3 py-2.5 font-mono text-[13px] text-[#161815] dark:text-white">{row.awb}</td>
+                  <td className="px-3 py-2.5 text-[#334155] dark:text-gray-200">{row.courier}</td>
+                  <td className="px-3 py-2.5 text-[#334155] dark:text-gray-200">{row.ndrReason || "—"}</td>
+                  <td className="px-3 py-2.5 text-right tabular-nums font-medium text-[#161815] dark:text-white">
+                    {row.attempts || 0}
+                  </td>
+                  <td className="px-3 py-2.5 last:pr-0">
+                    <div className="flex flex-wrap items-center justify-end gap-1.5">
+                      <SoftButton onClick={() => resolve(row, "In transit")}>Reattempt</SoftButton>
+                      <button type="button" className="btn-primary px-3 py-1.5 text-xs" onClick={() => resolve(row, "Delivered")}>
+                        Delivered
+                      </button>
+                      <SoftButton danger onClick={() => resolve(row, "RTO")}>
+                        RTO
+                      </SoftButton>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -165,72 +202,96 @@ export function ExceptionsPage() {
   const { db } = useStore();
   const navigate = useNavigate();
   const [filter, setFilter] = useState("All");
+  const [query, setQuery] = useState("");
   const rows = exceptions(db);
   const categories = useMemo(
     () => ["All", ...Array.from(new Set(rows.map((row) => row.category)))],
     [rows],
   );
-  const visible = filter === "All" ? rows : rows.filter((row) => row.category === filter);
-  const high = rows.filter((row) => row.priority === "High").length;
-  const medium = rows.filter((row) => row.priority === "Medium").length;
-  const integrationsDown = (db.integrations || []).filter((row) => row.status !== "Connected").length;
+  const visible = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return rows.filter((row) => {
+      if (filter !== "All" && row.category !== filter) return false;
+      if (!needle) return true;
+      return [row.category, row.title, row.detail, row.owner, row.priority].join(" ").toLowerCase().includes(needle);
+    });
+  }, [rows, filter, query]);
   return (
-    <div className="space-y-4">
-      <PageHead
-        title="Exceptions"
-        description="Open issues from the local sample. Fix the linked record to clear one."
-        action={
-          <StatPills
-            items={[
-              { label: "Open", value: rows.length, className: "bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-100" },
-              { label: "High", value: high, className: "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300" },
-              { label: "Medium", value: medium, className: "bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300" },
-              { label: "Integrations", value: integrationsDown, className: "bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300" },
-            ]}
+    <section>
+      <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h2 className="sr-only">Exceptions</h2>
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by category">
+          {categories.map((category) => {
+            const count = category === "All" ? rows.length : rows.filter((row) => row.category === category).length;
+            const selected = filter === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setFilter(category)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802] ${
+                  selected ? "bg-[#001E55] text-white" : "text-[#64748B] ring-1 ring-[#E2E8F0] hover:bg-[#F7F9FC] dark:ring-gray-700 dark:hover:bg-gray-800"
+                }`}
+              >
+                {category}
+                <span className={`ml-1.5 tabular-nums ${selected ? "text-white/80" : "text-[#94A3B8]"}`}>{count}</span>
+              </button>
+            );
+          })}
+        </div>
+        <label className="block text-xs font-medium text-[#64748B]">
+          <span className="sr-only">Search exceptions</span>
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search issue, order, desk"
+            className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#001E55] outline-none focus:border-[#EE8802] focus:ring-4 focus:ring-[#EE8802]/15 sm:w-64 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
           />
-        }
-      />
-
-      <div className="flex flex-wrap gap-2">
-        {categories.map((category) => {
-          const count = category === "All" ? rows.length : rows.filter((row) => row.category === category).length;
-          return (
-            <FilterChip key={category} active={filter === category} count={count} onClick={() => setFilter(category)}>
-              {category}
-            </FilterChip>
-          );
-        })}
+        </label>
       </div>
-
-      <Surface title={filter === "All" ? "All open exceptions" : `${filter} exceptions`}>
-        {visible.length === 0 ? (
-          <p className="px-4 py-10 text-center text-sm text-gray-500">Nothing in this category right now.</p>
-        ) : (
-          <ul className="divide-y divide-gray-100 dark:divide-gray-700">
-            {visible.map((row) => (
-              <li key={row.id}>
-                <button
-                  type="button"
-                  className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-leaf-50/40 dark:hover:bg-gray-700/40"
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+          <caption className="sr-only">Open exceptions</caption>
+          <thead>
+            <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:border-gray-700">
+              {["Category", "Issue", "Detail", "Desk", "Priority"].map((column) => (
+                <th key={column} scope="col" className="px-3 py-2.5 font-semibold whitespace-nowrap first:pl-0 last:pr-0">{column}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {visible.length === 0 ? (
+              <tr>
+                <td colSpan={5} className="py-10 text-center text-sm text-[#64748B]">Nothing in this filter.</td>
+              </tr>
+            ) : (
+              visible.map((row) => (
+                <tr
+                  key={row.id}
+                  tabIndex={0}
                   onClick={() => navigate(row.to)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      navigate(row.to);
+                    }
+                  }}
+                  className="cursor-pointer border-b border-[#EEF2F6] outline-none hover:bg-[#F7F9FC] focus-visible:bg-[#FFF6EA] dark:border-gray-800 dark:hover:bg-gray-800"
                 >
-                  <span className="w-[5.5rem] shrink-0 truncate rounded-lg bg-gray-50 px-2 py-1 text-center text-[10px] font-semibold tracking-wide text-gray-500 uppercase dark:bg-gray-900">
-                    {row.category}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold text-gray-900 dark:text-white">{row.title}</span>
-                    <span className="mt-0.5 block truncate text-xs text-gray-500">
-                      {row.detail} · {row.owner}
-                    </span>
-                  </span>
-                  <Status value={row.priority} />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Surface>
-    </div>
+                  <td className="py-3 pr-3 pl-0 text-[#64748B]">{row.category}</td>
+                  <td className="px-3 py-3 font-semibold text-[#161815] dark:text-white">{row.title}</td>
+                  <td className="px-3 py-3 text-[#334155] dark:text-gray-200">{row.detail}</td>
+                  <td className="px-3 py-3 whitespace-nowrap text-[#334155] dark:text-gray-200">{row.owner}</td>
+                  <td className="py-3 pr-0 pl-3"><Status value={row.priority} /></td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
 

@@ -477,11 +477,11 @@ export default function Dashboard({ section }) {
         action={
           <>
             <DateRange value={range} custom={custom} onChange={setRange} onCustom={setCustom} />
-            <button type="button" className="btn-soft" onClick={() => navigate("/brand/store/preview")}>
+            <button type="button" className="btn-soft" onClick={() => navigate("/brand/store/overview")}>
               View store
             </button>
-            <button type="button" className="btn-primary" onClick={() => navigate("/brand/store/editor")}>
-              Edit store
+            <button type="button" className="btn-primary" onClick={() => navigate("/brand/support/create?topic=Storefront")}>
+              Request store change
             </button>
           </>
         }

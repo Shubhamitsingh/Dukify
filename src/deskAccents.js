@@ -1,5 +1,6 @@
 /** Every-desk tile accent — soft navy tile — brand accent, not a status color */
 export const deskAccentByPath = {
+  "/onboarding": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
   "/approvals": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
   "/exceptions": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
   "/brands": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
@@ -14,14 +15,13 @@ export const deskAccentByPath = {
   "/inventory": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
   "/quality": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
   "/orders": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
-  "/fulfilment": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
   "/shipping": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
+  "/shipping/partners": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
   "/ndr": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
   "/private-label": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
   "/packaging": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
   "/returns": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
   "/customers": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
-  "/payments": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
   "/finance": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
   "/settlements": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",
   "/marketing": "bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-300",

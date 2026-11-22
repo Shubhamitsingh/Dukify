@@ -1,25 +1,32 @@
 import { FINANCE_TABS } from "../model";
 
+/** Top section switcher under the page title. */
 export function FinanceTabs({ active, onChange }) {
   return (
-    <div className="inline-flex max-w-full flex-wrap gap-1 rounded-xl border border-gray-200/80 bg-gray-50 p-1 dark:border-gray-700 dark:bg-gray-900">
-      {FINANCE_TABS.map((tab) => {
-        const selected = active === tab.id;
-        return (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => onChange(tab.id)}
-            className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-              selected
-                ? "bg-leaf-500 text-white shadow-sm shadow-leaf-500/20"
-                : "text-gray-600 hover:bg-white hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
-            }`}
-          >
-            {tab.label}
-          </button>
-        );
-      })}
-    </div>
+    <nav aria-label="Finance sections" className="border-b border-gray-200/80 dark:border-gray-700">
+      <ul className="-mb-px flex flex-wrap gap-1 sm:gap-0">
+        {FINANCE_TABS.map((tab) => {
+          const selected = active === tab.id;
+          return (
+            <li key={tab.id}>
+              <button
+                type="button"
+                onClick={() => onChange(tab.id)}
+                className={`relative px-3.5 py-2.5 text-sm font-semibold transition sm:px-4 ${
+                  selected
+                    ? "text-gray-900 dark:text-white"
+                    : "text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200"
+                }`}
+              >
+                {tab.label}
+                {selected ? (
+                  <span className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-leaf-500" />
+                ) : null}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

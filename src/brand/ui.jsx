@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { RANGE_OPTIONS, inr } from "./lib/metrics";
+import { useEffect, useId, useMemo, useState } from "react";
+import { RANGE_OPTIONS, delta, inr } from "./lib/metrics";
 
 export function PageHead({ title, description, action, eyebrow }) {
   return (
@@ -372,6 +372,263 @@ export function LineChart({ series, field = "sales" }) {
   );
 }
 
+function BarColumn3D({ x, y, w, h, face, top, side, selected }) {
+  if (h <= 0) return null;
+  const depth = Math.min(8, Math.max(4, w * 0.35));
+  const front = (
+    <rect x={x} y={y} width={w} height={h} fill={face} rx={Math.min(6, w / 2)} opacity={selected ? 1 : 0.92} />
+  );
+  const lid = (
+    <polygon
+      points={`${x},${y} ${x + depth},${y - depth * 0.55} ${x + w + depth},${y - depth * 0.55} ${x + w},${y}`}
+      fill={top}
+      opacity={selected ? 1 : 0.95}
+    />
+  );
+  const wall = (
+    <polygon
+      points={`${x + w},${y} ${x + w + depth},${y - depth * 0.55} ${x + w + depth},${y + h - depth * 0.55} ${x + w},${y + h}`}
+      fill={side}
+      opacity={selected ? 1 : 0.9}
+    />
+  );
+  return (
+    <g>
+      {wall}
+      {front}
+      {lid}
+    </g>
+  );
+}
+
+/** Day bars with faux-3D columns — current vs prior side by side */
+export function CompareTrendChart({
+  current,
+  prior = [],
+  field = "sales",
+  currentLabel = "This period",
+  priorLabel = "Previous period",
+  formatTick = formatAxisMoney,
+  formatValue = inr,
+}) {
+  const uid = useId().replace(/:/g, "");
+  const [maxPoints, setMaxPoints] = useState(12);
+  const [active, setActive] = useState(null);
+
+  useEffect(() => {
+    function sync() {
+      setMaxPoints(window.matchMedia("(max-width: 639px)").matches ? 7 : window.matchMedia("(max-width: 1023px)").matches ? 10 : 14);
+    }
+    sync();
+    window.addEventListener("resize", sync);
+    return () => window.removeEventListener("resize", sync);
+  }, []);
+
+  const visible = current.length > maxPoints ? current.slice(-maxPoints) : current;
+  const priorVisible = prior.slice(Math.max(0, prior.length - visible.length));
+  const width = 720;
+  const height = 280;
+  const pad = { top: 28, right: 20, bottom: 34, left: 48 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const peak = Math.max(
+    1,
+    ...visible.map((row) => row[field] || 0),
+    ...priorVisible.map((row) => row[field] || 0),
+  );
+  const axis = moneyAxis(peak * 1.15, 5);
+  const gap = plotW / Math.max(visible.length, 1);
+  const pairW = Math.min(28, Math.max(14, gap * 0.62));
+  const barW = pairW / 2 - 1.5;
+  const columns = visible.map((row, index) => {
+    const priorRow = priorVisible[index] || null;
+    const cx = pad.left + gap * index + gap / 2;
+    const curVal = row[field] || 0;
+    const priorVal = priorRow?.[field] || 0;
+    const curH = Math.max(curVal > 0 ? 10 : 0, (curVal / axis.max) * plotH);
+    const priorH = Math.max(priorVal > 0 ? 8 : 0, (priorVal / axis.max) * plotH);
+    return {
+      index,
+      row,
+      priorRow,
+      cx,
+      curVal,
+      priorVal,
+      curH,
+      priorH,
+      priorX: cx - pairW / 2,
+      curX: cx - pairW / 2 + barW + 3,
+      curY: pad.top + plotH - curH,
+      priorY: pad.top + plotH - priorH,
+    };
+  });
+  const selected = columns[active ?? columns.length - 1] || null;
+  const change = selected ? delta(selected.curVal, selected.priorVal) : null;
+  const tipW = 168;
+  const tipH = 86;
+  const tipX = selected ? Math.min(Math.max(selected.cx - tipW / 2, pad.left), width - pad.right - tipW) : 0;
+  const tipY = selected ? Math.max(4, Math.min(selected.curY, selected.priorY) - tipH - 10) : 0;
+  const totalNow = visible.reduce((sum, row) => sum + (row[field] || 0), 0);
+  const totalPrior = priorVisible.reduce((sum, row) => sum + (row[field] || 0), 0);
+  const totalChange = delta(totalNow, totalPrior);
+
+  return (
+    <div className="relative overflow-hidden px-2 pt-3 pb-2 sm:px-4">
+      <div className="mb-3 flex flex-wrap items-end justify-between gap-3 px-1">
+        <div>
+          <p className="text-[11px] font-medium tracking-wide text-gray-500 uppercase">Visible window total</p>
+          <div className="mt-1 flex flex-wrap items-baseline gap-2">
+            <p className="text-2xl font-semibold tracking-tight text-gray-900 tabular-nums dark:text-white">{formatValue(totalNow)}</p>
+            {totalChange ? (
+              <span className={`text-sm font-semibold tabular-nums ${totalChange.up ? "text-emerald-600" : "text-rose-600"}`}>
+                {totalChange.label}
+              </span>
+            ) : null}
+            <span className="text-xs text-gray-400">vs {formatValue(totalPrior)} prior</span>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-3 text-[11px] text-gray-500">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#001E55]" />
+            {currentLabel}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#CBD5E1]" />
+            {priorLabel}
+          </span>
+          <span className="rounded-full border border-gray-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-gray-500">
+            Last {visible.length} days
+          </span>
+        </div>
+      </div>
+
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        className="h-[18rem] w-full"
+        role="img"
+        aria-label="Sales compare columns"
+        onMouseLeave={() => setActive(null)}
+      >
+        <defs>
+          <linearGradient id={`bar-now-${uid}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#1E3A8A" />
+            <stop offset="55%" stopColor="#001E55" />
+            <stop offset="100%" stopColor="#0B1220" />
+          </linearGradient>
+          <linearGradient id={`bar-prior-${uid}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#E2E8F0" />
+            <stop offset="100%" stopColor="#94A3B8" />
+          </linearGradient>
+          <linearGradient id={`trend-${uid}`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#EE8802" stopOpacity="0.2" />
+            <stop offset="50%" stopColor="#EE8802" />
+            <stop offset="100%" stopColor="#F59E0B" />
+          </linearGradient>
+          <filter id={`bar-shadow-${uid}`} x="-30%" y="-20%" width="160%" height="150%">
+            <feDropShadow dx="0" dy="5" stdDeviation="3.5" floodColor="#001E55" floodOpacity="0.18" />
+          </filter>
+        </defs>
+
+        <rect x={pad.left} y={pad.top} width={plotW} height={plotH} rx="16" fill="#F8FAFC" />
+
+        {axis.ticks.map((tick) => {
+          const y = pad.top + plotH - (tick / axis.max) * plotH;
+          return (
+            <g key={tick}>
+              <line x1={pad.left + 8} x2={width - pad.right - 8} y1={y} y2={y} stroke="#E2E8F0" strokeDasharray="3 5" />
+              <text x={pad.left - 8} y={y + 3} textAnchor="end" fill="#94A3B8" fontSize="10" fontWeight="500">
+                {formatTick(tick)}
+              </text>
+            </g>
+          );
+        })}
+
+        {columns.map((col) => {
+          const selectedCol = selected?.index === col.index;
+          return (
+            <g key={col.row.date || col.index} filter={selectedCol ? `url(#bar-shadow-${uid})` : undefined}>
+              <BarColumn3D
+                x={col.priorX}
+                y={col.priorY}
+                w={barW}
+                h={col.priorH}
+                face={`url(#bar-prior-${uid})`}
+                top="#F8FAFC"
+                side="#94A3B8"
+                selected={selectedCol}
+              />
+              <BarColumn3D
+                x={col.curX}
+                y={col.curY}
+                w={barW}
+                h={col.curH}
+                face={`url(#bar-now-${uid})`}
+                top="#EE8802"
+                side="#003B8E"
+                selected={selectedCol}
+              />
+              <rect
+                x={col.cx - gap / 2}
+                y={pad.top}
+                width={gap}
+                height={plotH}
+                fill="transparent"
+                className="cursor-pointer"
+                onMouseEnter={() => setActive(col.index)}
+                onClick={() => setActive(col.index)}
+              />
+              <text
+                x={col.cx}
+                y={height - 10}
+                textAnchor="middle"
+                fill={selectedCol ? "#001E55" : "#94A3B8"}
+                fontSize="10"
+                fontWeight={selectedCol ? 700 : 500}
+              >
+                {(col.row.label || col.row.date || "").replace(/ 20\d{2}$/, "").slice(0, 6)}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* orange trend ribbon across current tops */}
+        {columns.length > 1 ? (
+          <path
+            d={smoothLine(
+              columns.map((col) => ({
+                x: col.curX + barW / 2,
+                y: col.curY,
+              })),
+            )}
+            fill="none"
+            stroke={`url(#trend-${uid})`}
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            opacity="0.9"
+          />
+        ) : null}
+
+        {selected ? (
+          <g className="pointer-events-none">
+            <rect x={tipX} y={tipY} width={tipW} height={tipH} rx="14" fill="#0B1220" />
+            <text x={tipX + 14} y={tipY + 22} fill="#94A3B8" fontSize="10" fontWeight="600">
+              {(selected.row.label || selected.row.date || "").replace(/ 20\d{2}$/, "")}
+            </text>
+            <text x={tipX + 14} y={tipY + 44} fill="#F8FAFC" fontSize="14" fontWeight="700">
+              {formatValue(selected.curVal)}
+            </text>
+            <text x={tipX + 14} y={tipY + 64} fill="#64748B" fontSize="10">
+              Prior {formatValue(selected.priorVal)}
+              {change ? ` · ${change.label}` : ""}
+            </text>
+            <circle cx={selected.curX + barW / 2} cy={selected.curY} r="4" fill="#EE8802" stroke="#fff" strokeWidth="2" />
+          </g>
+        ) : null}
+      </svg>
+    </div>
+  );
+}
+
 function niceCeiling(value) {
   if (value <= 0) return 1;
   const magnitude = 10 ** Math.floor(Math.log10(value));
@@ -694,6 +951,110 @@ export function OrderMixPanel({ pipeline, total }) {
         ))}
       </ul>
     </div>
+  );
+}
+
+/** Generic donut for category / payment / channel mixes. slices: { id, label, value, color } */
+export function DonutMixPanel({ slices, centerLabel = "Total", valueFormat = (value) => value.toLocaleString("en-IN") }) {
+  const [activeId, setActiveId] = useState(null);
+  const active = slices.filter((slice) => slice.value > 0);
+  const total = active.reduce((sum, slice) => sum + slice.value, 0);
+  const radius = 38;
+  const length = 2 * Math.PI * radius;
+  let cursor = 0;
+  const hovered = active.find((slice) => slice.id === activeId) || null;
+  const pct = (value) => {
+    if (!total) return "0%";
+    const next = (value / total) * 100;
+    return `${next >= 10 ? Math.round(next) : next.toFixed(1)}%`;
+  };
+
+  return (
+    <div className="flex flex-col items-center gap-4 p-3 sm:flex-row sm:items-center sm:gap-5 sm:p-4">
+      <div className="relative h-[7.5rem] w-[7.5rem] shrink-0" onMouseLeave={() => setActiveId(null)}>
+        <svg viewBox="0 0 100 100" className="h-full w-full" role="img" aria-label={centerLabel}>
+          <g transform="rotate(-90 50 50)">
+            {active.length === 0 ? (
+              <circle cx="50" cy="50" r={radius} fill="none" stroke="#e5e7eb" strokeWidth="12" />
+            ) : (
+              active.map((slice) => {
+                const sliceLen = (slice.value / Math.max(total, 1)) * length;
+                const node = (
+                  <circle
+                    key={slice.id}
+                    cx="50"
+                    cy="50"
+                    r={radius}
+                    fill="none"
+                    stroke={slice.color}
+                    strokeWidth={activeId === slice.id ? 14 : 12}
+                    strokeDasharray={`${sliceLen} ${length - sliceLen}`}
+                    strokeDashoffset={-cursor}
+                    opacity={!activeId || activeId === slice.id ? 1 : 0.28}
+                    className="cursor-pointer transition-[stroke-width,opacity] duration-150"
+                    style={{ pointerEvents: "stroke" }}
+                    onMouseEnter={() => setActiveId(slice.id)}
+                  />
+                );
+                cursor += sliceLen;
+                return node;
+              })
+            )}
+          </g>
+          <text x="50" y="48" textAnchor="middle" fontSize="11" fill="#6b7280" className="pointer-events-none">
+            {hovered ? hovered.label : centerLabel}
+          </text>
+          <text x="50" y="62" textAnchor="middle" fontSize="13" fontWeight="600" fill="#111827" className="pointer-events-none">
+            {hovered ? pct(hovered.value) : valueFormat(total)}
+          </text>
+        </svg>
+      </div>
+      <ul className="min-w-0 flex-1 space-y-1.5">
+        {active.length === 0 ? <li className="text-sm text-gray-500">No data in this range.</li> : null}
+        {active.map((slice) => (
+          <li key={slice.id}>
+            <button
+              type="button"
+              onMouseEnter={() => setActiveId(slice.id)}
+              onMouseLeave={() => setActiveId(null)}
+              className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition ${
+                activeId === slice.id ? "bg-gray-50 dark:bg-gray-900/60" : ""
+              }`}
+            >
+              <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: slice.color }} />
+              <span className="min-w-0 flex-1 truncate text-xs text-gray-600 dark:text-gray-300">{slice.label}</span>
+              <span className="shrink-0 text-xs font-semibold tabular-nums text-gray-900 dark:text-white">{valueFormat(slice.value)}</span>
+              <span className="shrink-0 text-[10px] tabular-nums text-gray-400">{pct(slice.value)}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function ShareBars({ rows, maxValue, valueKey = "sales", labelKey = "label", formatValue = inr }) {
+  const peak = Math.max(maxValue || 0, ...rows.map((row) => row[valueKey] || 0), 1);
+  return (
+    <ul className="space-y-3 p-4">
+      {rows.length === 0 ? <li className="text-sm text-gray-500">No rows in this range.</li> : null}
+      {rows.map((row) => {
+        const value = row[valueKey] || 0;
+        const width = `${Math.max(4, (value / peak) * 100)}%`;
+        return (
+          <li key={row.id || row[labelKey]}>
+            <div className="mb-1 flex items-baseline justify-between gap-3">
+              <span className="min-w-0 truncate text-sm font-medium text-gray-800 dark:text-gray-100">{row[labelKey]}</span>
+              <span className="shrink-0 text-sm font-semibold tabular-nums text-gray-900 dark:text-white">{formatValue(value)}</span>
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800">
+              <div className="h-full rounded-full bg-[#001E55]" style={{ width }} />
+            </div>
+            {row.meta ? <p className="mt-1 text-[11px] text-gray-500">{row.meta}</p> : null}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

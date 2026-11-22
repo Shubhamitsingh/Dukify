@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { PageHead } from "./ui";
 import { demoRequestToTicket, pushDemoTicket } from "./support/bridge";
@@ -70,11 +70,11 @@ export function PublicSupportPage() {
   return (
     <div className="min-h-[100svh] bg-[#F7F9FC]">
       <header className="mx-auto flex h-16 w-full max-w-3xl items-center justify-between px-5">
-        <Link to="/">
+        <Link to="/login">
           <img src="/logo/logo-ducku-2.png" alt="Dukify" className="h-9 w-auto" />
         </Link>
-        <Link to="/" className="text-sm font-semibold text-[#001E55]">
-          Back to home
+        <Link to="/login" className="text-sm font-semibold text-[#001E55]">
+          Sign in
         </Link>
       </header>
       <main className="mx-auto w-full max-w-xl px-5 py-8 pb-16">
@@ -86,11 +86,11 @@ export function PublicSupportPage() {
               {saved.name}, we’ll reach out on {saved.phone} to walk through catalogue, store, and orders.
             </p>
             <Link
-              to="/"
+              to="/login"
               className="mt-8 inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-bold text-[#001E55]"
               style={{ background: "#EE8802" }}
             >
-              Back to home
+              Go to sign in
             </Link>
           </div>
         ) : (
@@ -135,55 +135,151 @@ export function PublicSupportPage() {
   );
 }
 
+function when(iso) {
+  try {
+    return new Date(iso).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+  } catch {
+    return iso || "—";
+  }
+}
+
+const demoChip =
+  "rounded-lg px-3 py-1.5 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802]";
+
 export function DemoRequestsPage() {
   const [rows, setRows] = useState(() => readDemoRequests());
+  const [query, setQuery] = useState("");
+
+  const visible = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return rows;
+    return rows.filter((row) =>
+      [row.name, row.phone, row.email, row.brand, row.note, row.ticketId].join(" ").toLowerCase().includes(needle),
+    );
+  }, [query, rows]);
+
+  const clearList = () => {
+    if (!window.confirm("Clear every demo request saved in this browser?")) return;
+    writeDemoRequests([]);
+    setRows([]);
+  };
 
   return (
-    <div className="space-y-4">
-      <PageHead
-        title="Demo calls"
-        description="Landing-page demo requests. Each one is also an open ticket in All Tickets, so support can call them back."
-      />
+    <div>
+      <h2 className="sr-only">Demo calls</h2>
+      <div className="mb-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className={`${demoChip} bg-[#001E55] text-white`}>
+            All
+            <span className="ml-1.5 tabular-nums text-white/80">{rows.length}</span>
+          </span>
+          <p className="text-xs text-[#64748B]">
+            Landing demo requests. Each open ticket stays under All Tickets. List is this browser only.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search name, phone, email, brand"
+            aria-label="Search demo calls"
+            className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#001E55] outline-none focus:border-[#EE8802] focus:ring-4 focus:ring-[#EE8802]/15 sm:w-72 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+          />
+          {rows.length ? (
+            <button type="button" className={`${demoChip} text-[#64748B] ring-1 ring-[#E2E8F0]`} onClick={clearList}>
+              Clear list
+            </button>
+          ) : null}
+        </div>
+      </div>
+
       {rows.length === 0 ? (
-        <p className="rounded-2xl border border-gray-200 bg-white px-4 py-8 text-sm text-gray-500">
-          No demo requests yet. They show up here after someone books a demo on this computer.
+        <p className="py-6 text-sm text-[#64748B]">
+          No demo requests yet. They appear here after someone books a demo from the public support form in this browser.
         </p>
+      ) : visible.length === 0 ? (
+        <p className="py-6 text-sm text-[#64748B]">No demo request matches this search.</p>
       ) : (
-        <ul className="divide-y divide-gray-200 overflow-hidden rounded-2xl border border-gray-200 bg-white">
-          {rows.map((row) => (
-            <li key={row.id} className="px-4 py-3">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="font-semibold text-gray-900">{row.name}</p>
-                <p className="text-xs text-gray-500">{new Date(row.createdAt).toLocaleString()}</p>
-              </div>
-              {row.ticketId ? (
-                <Link to={`/support/ticket/${row.ticketId}`} className="mt-1 inline-block text-xs font-semibold text-leaf-700">
-                  {row.ticketId}
-                </Link>
-              ) : null}
-              <p className="mt-1 text-sm text-gray-700">
-                {row.phone}
-                <span className="px-1.5 text-gray-300">·</span>
-                {row.email}
-              </p>
-              {row.brand ? <p className="mt-1 text-sm text-gray-500">{row.brand}</p> : null}
-              {row.note ? <p className="mt-1 text-sm text-gray-500">{row.note}</p> : null}
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className="divide-y divide-[#EEF2F6] md:hidden dark:divide-gray-800">
+            {visible.map((row) => (
+              <li key={row.id} className="py-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-[#161815] dark:text-white">{row.name}</p>
+                    <p className="mt-0.5 text-xs text-[#64748B]">{when(row.createdAt)}</p>
+                  </div>
+                  {row.ticketId ? (
+                    <Link to={`/support/ticket/${row.ticketId}`} className="shrink-0 font-mono text-xs font-semibold text-[#001E55]">
+                      {row.ticketId}
+                    </Link>
+                  ) : null}
+                </div>
+                <p className="mt-2 text-sm text-[#334155]">
+                  {row.phone}
+                  {row.email ? <span className="text-[#94A3B8]"> · </span> : null}
+                  {row.email}
+                </p>
+                {row.brand ? <p className="mt-1 text-xs text-[#64748B]">{row.brand}</p> : null}
+                {row.note ? <p className="mt-1 text-xs text-[#64748B]">{row.note}</p> : null}
+              </li>
+            ))}
+          </ul>
+
+          <div className="hidden overflow-x-auto md:block">
+            <table className="w-max border-collapse text-left text-sm">
+              <thead className="border-b border-[#EEF2F6] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:border-gray-700">
+                <tr>
+                  {["Name", "Phone", "Email", "Brand", "Ticket", "Submitted"].map((label, index, list) => (
+                    <th key={label} className={`py-2.5 pl-0 font-semibold whitespace-nowrap ${index === list.length - 1 ? "pr-0" : "pr-10"}`}>
+                      {label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {visible.map((row) => (
+                  <tr key={row.id} className="border-b border-[#EEF2F6] align-middle dark:border-gray-800">
+                    <td className="py-2.5 pr-10 pl-0 whitespace-nowrap">
+                      <span className="block font-medium text-[#161815] dark:text-white">{row.name}</span>
+                      {row.note ? <span className="mt-0.5 block max-w-[14rem] truncate text-[11px] text-[#64748B]" title={row.note}>{row.note}</span> : null}
+                    </td>
+                    <td className="py-2.5 pr-10 pl-0 whitespace-nowrap">
+                      {row.phone ? (
+                        <a href={`tel:${row.phone.replace(/\s/g, "")}`} className="font-medium text-[#001E55] underline decoration-[#001E55]/30 underline-offset-2">
+                          {row.phone}
+                        </a>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
+                    <td className="py-2.5 pr-10 pl-0 whitespace-nowrap">
+                      {row.email ? (
+                        <a href={`mailto:${row.email}`} className="text-[#001E55] underline decoration-[#001E55]/30 underline-offset-2">
+                          {row.email}
+                        </a>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
+                    <td className="py-2.5 pr-10 pl-0 whitespace-nowrap text-[#334155]">{row.brand || "—"}</td>
+                    <td className="py-2.5 pr-10 pl-0 whitespace-nowrap">
+                      {row.ticketId ? (
+                        <Link to={`/support/ticket/${row.ticketId}`} className="font-mono text-xs font-semibold text-[#001E55] underline decoration-[#001E55]/30 underline-offset-2">
+                          {row.ticketId}
+                        </Link>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
+                    <td className="py-2.5 pr-0 pl-0 whitespace-nowrap text-[#64748B]">{when(row.createdAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
-      {rows.length ? (
-        <button
-          type="button"
-          className="text-sm font-medium text-gray-500"
-          onClick={() => {
-            writeDemoRequests([]);
-            setRows([]);
-          }}
-        >
-          Clear this list
-        </button>
-      ) : null}
     </div>
   );
 }

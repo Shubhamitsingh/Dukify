@@ -1,7 +1,9 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import { ApprovalsPage, ExceptionsPage, IntegrationsPage, NdrPage, QualityPage } from "./ops";
+import { ExceptionsPage, IntegrationsPage, NdrPage, QualityPage } from "./ops";
+import { BrandApplicationsPanel } from "./onboarding/BrandApplicationsPanel";
 import { Dashboard, ModulePage, SettingsPage } from "./pages";
 import { FinancePage } from "./finance";
+import { SettlementsPage } from "./settlements";
 import { OrdersPage } from "./orders";
 import { PricingPage } from "./pricing";
 import { ReportsPage } from "./reports";
@@ -13,6 +15,9 @@ import { AccessStoreBridge } from "./access/AccessStoreBridge";
 import { StaffAccessPage } from "./access/pages/StaffAccessPage";
 import { PermissionEditorPage } from "./access/pages/PermissionEditorPage";
 import { AccessAuditPage } from "./access/pages/AccessAuditPage";
+import { WholesalerDetailPage } from "./wholesalers/WholesalerDetailPage";
+import { DeliveryPartnersPage } from "./delivery/DeliveryPartnersPage";
+import { ShippingPage } from "./shipping";
 
 const moduleIds = [
   "brands",
@@ -24,14 +29,10 @@ const moduleIds = [
   "purchasing",
   "warehouses",
   "inventory",
-  "fulfillment",
-  "shipping",
   "private-label",
   "packaging",
   "returns",
   "customers",
-  "payments",
-  "settlements",
   "marketing",
   "academy",
   "notifications",
@@ -51,7 +52,8 @@ function SuperAdminRoutes() {
       <Route path="/super-admin" element={<Navigate to="/dashboard" replace />} />
       <Route path="/super-admin/dashboard" element={<Navigate to="/dashboard" replace />} />
       <Route path="/dashboard" element={<Gate><Dashboard /></Gate>} />
-      <Route path="/approvals" element={<Gate><ApprovalsPage /></Gate>} />
+      <Route path="/onboarding" element={<Gate><BrandApplicationsPanel /></Gate>} />
+      <Route path="/approvals" element={<Navigate to="/onboarding" replace />} />
       <Route path="/exceptions" element={<Gate><ExceptionsPage /></Gate>} />
       <Route path="/ndr" element={<Gate><NdrPage /></Gate>} />
       <Route path="/quality" element={<Gate><QualityPage /></Gate>} />
@@ -60,10 +62,16 @@ function SuperAdminRoutes() {
       <Route path="/settings" element={<Gate><SettingsPage /></Gate>} />
       <Route path="/pricing" element={<Gate><PricingPage /></Gate>} />
       <Route path="/orders" element={<Gate><OrdersPage /></Gate>} />
+      <Route path="/fulfilment" element={<Navigate to="/orders" replace />} />
+      <Route path="/fulfillment" element={<Navigate to="/orders" replace />} />
+      <Route path="/shipping" element={<Gate><ShippingPage /></Gate>} />
+      <Route path="/shipping/partners" element={<Gate><DeliveryPartnersPage /></Gate>} />
       <Route path="/finance" element={<Gate><FinancePage /></Gate>} />
+      <Route path="/settlements" element={<Gate><SettlementsPage /></Gate>} />
+      <Route path="/payments" element={<Navigate to="/finance" replace />} />
       <Route path="/brands" element={<Gate><ModulePage id="brands" /></Gate>} />
-      <Route path="/partners" element={<Gate><ModulePage id="partners" /></Gate>} />
-      <Route path="/websites" element={<Gate><ModulePage id="websites" /></Gate>} />
+      <Route path="/partners" element={<Navigate to="/brands" replace />} />
+      <Route path="/websites" element={<Navigate to="/brands" replace />} />
       <Route path="/products" element={<Gate><ModulePage id="products" /></Gate>} />
       <Route path="/support" element={<Gate><TicketsPage initialTab="all" /></Gate>} />
       <Route path="/support/demos" element={<Gate><DemoRequestsPage /></Gate>} />
@@ -79,6 +87,7 @@ function SuperAdminRoutes() {
       <Route path="/staff" element={<Navigate to="/access/staff" replace />} />
       <Route path="/roles" element={<Navigate to="/access/permissions" replace />} />
       <Route path="/security" element={<Navigate to="/access/audit" replace />} />
+      <Route path="/suppliers/:id" element={<Gate><WholesalerDetailPage /></Gate>} />
       {moduleIds
         .filter((id) => !["brands", "partners", "websites", "products", "staff", "roles", "security"].includes(id))
         .map((id) => (

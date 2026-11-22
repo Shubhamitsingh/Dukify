@@ -502,7 +502,7 @@ export const assets = [
 
 export const lessons = [
   { id: "ls-1", group: "start", title: "How a Dukify brand store works", minutes: 6, body: "You sell through your own storefront. Dukify owns the catalogue source, suppliers, warehouses, packing, shipping, and returns. Your work is brand, price within the allowed band, marketing, and customer relationships." },
-  { id: "ls-2", group: "setup", title: "Publish the first storefront", minutes: 8, body: "Add a logo, colours, hero banner, featured products, and footer. Save a draft, preview desktop and mobile, then publish. Checkout, tax, and couriers stay locked." },
+  { id: "ls-2", group: "setup", title: "How your live storefront works", minutes: 8, body: "You can open My Store to see the live URL and how the site looks on desktop and mobile. Theme, logo, banners, homepage, and domain changes are done by Dukify technical support after you raise a ticket. Checkout, tax, and couriers stay locked." },
   { id: "ls-3", group: "marketing", title: "Plan a promotion inside the rules", minutes: 7, body: "Coupons cannot drop a product below its supply price or exceed your brand discount cap. Central pricing approval still applies." },
   { id: "ls-4", group: "selling", title: "Read a product before you list it", minutes: 5, body: "Check approval, stock, variants, MRP, and supply price. Estimated gross margin is retail minus supply. It is not the final settlement." },
   { id: "ls-5", group: "growth", title: "Watch the weekly numbers", minutes: 6, body: "Use orders, conversion, and repeat customers together. A high visit count with weak orders usually means the hero or the price, not the warehouse." },

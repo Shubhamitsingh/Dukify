@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { faqs } from "../data/seed";
 import { usePartner } from "../store";
 import { Field, PageHead, SoftButton, Status, Surface } from "../ui";
@@ -12,14 +12,16 @@ const copy = {
   contact: ["Contact platform support", "Dukify support reads tickets raised from this portal."],
 };
 
-const TOPICS = ["Orders", "Products", "Pricing", "Payments", "Technical", "Account", "Platform", "Other"];
+const TOPICS = ["Storefront", "Orders", "Products", "Pricing", "Payments", "Technical", "Account", "Platform", "Other"];
 const PRIORITIES = ["Low", "Medium", "High", "Urgent"];
 
 export default function SupportPage({ section }) {
   const partner = usePartner();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const topicFromUrl = TOPICS.includes(searchParams.get("topic")) ? searchParams.get("topic") : "Orders";
   const [title, description] = copy[section] || copy.help;
-  const [form, setForm] = useState({ topic: "Orders", subject: "", message: "", priority: "Medium" });
+  const [form, setForm] = useState({ topic: topicFromUrl, subject: "", message: "", priority: "Medium" });
   const [errors, setErrors] = useState({});
   const [open, setOpen] = useState(null);
 

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowLeft, LogIn } from "lucide-react";
+import { LogIn } from "lucide-react";
 import { authenticate } from "./auth";
 import { DEMO_USERS, isDemoMode } from "./access";
 
@@ -103,11 +102,11 @@ export function LoginForm({ onSuccess }) {
     <form className="w-full" onSubmit={submit}>
       <img src="/logo/logo-ducku-2.png" alt="Dukify" className="mx-auto mb-8 h-12 w-auto max-w-[220px] object-contain sm:mx-0 sm:object-left" />
       <h1 className="text-[1.5rem] leading-none font-bold tracking-tight text-[#001E55]">Sign in</h1>
-      <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#64748B]">
-        {demoOn
-          ? "Email and password are already filled. Pick another demo account if you need a different desk."
-          : "Demo login is off. Set VITE_DEMO_MODE=true or configure Supabase Auth."}
-      </p>
+      {demoOn ? null : (
+        <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#64748B]">
+          Demo login is off. Set VITE_DEMO_MODE=true or configure Supabase Auth.
+        </p>
+      )}
 
       <label className="mt-8 block text-sm font-medium text-[#001E55]">
         Email
@@ -225,13 +224,6 @@ export function Login({ onSuccess }) {
       </aside>
 
       <main className="flex min-h-[100svh] flex-col px-5 py-6 sm:px-10 lg:px-12 xl:px-16">
-        <Link
-          to="/"
-          className="inline-flex w-fit items-center gap-1.5 rounded-full px-1 py-2 text-sm font-semibold text-[#001E55] transition hover:bg-[#EEF3FA]"
-        >
-          <ArrowLeft className="h-4 w-4" strokeWidth={2.25} />
-          Back to home
-        </Link>
         <div className="mx-auto my-auto w-full max-w-md py-6">
           <LoginForm onSuccess={onSuccess} />
         </div>

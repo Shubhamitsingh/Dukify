@@ -56,7 +56,8 @@ export default function Settings() {
           <p className="text-sm">{brand.domain}</p>
           <p className="text-sm text-gray-500">{brand.focus}</p>
           <Status value={brand.status} />
-          <button type="button" className="btn-primary mt-3" onClick={() => navigate("/brand/store/editor")}>Open storefront editor</button>
+          <button type="button" className="btn-soft mt-3" onClick={() => navigate("/brand/store/overview")}>View live storefront</button>
+          <button type="button" className="btn-primary mt-3 ml-2" onClick={() => navigate("/brand/support/create?topic=Storefront")}>Request store change</button>
         </Surface>
       ) : null}
       {section === "security" ? (

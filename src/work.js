@@ -136,7 +136,7 @@ export function approvals(db) {
         recordId: row.id,
         approveTo: "Active",
         rejectTo: "Suspended",
-        to: `/partners?record=${row.id}`,
+        to: `/brands?record=${db.brands.find((brand) => brand.name === row.brand)?.id || ""}`,
       })),
     ...db.purchases
       .filter((row) => row.status === "Draft")

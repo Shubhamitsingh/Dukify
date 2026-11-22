@@ -13,10 +13,10 @@ const EXPENSE_CATEGORY = {
 };
 
 export const FINANCE_TABS = [
-  { id: "collections", label: "Collections & Payments" },
-  { id: "settlements", label: "Brand Settlements" },
+  { id: "collections", label: "Collections" },
+  { id: "settlements", label: "Settlements" },
   { id: "expenses", label: "Expenses" },
-  { id: "refunds", label: "Refunds & Adjustments" },
+  { id: "refunds", label: "Refunds" },
 ];
 
 export const TX_TYPES = [

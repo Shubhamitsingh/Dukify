@@ -53,7 +53,7 @@ export function useReportTable(rows, { defaultSort, defaultDir = "desc", pageSiz
 export function SortTh({ label, column, sortKey, sortDir, onSort, align = "left" }) {
   const active = sortKey === column;
   return (
-    <th className={`px-3 py-2.5 ${align === "right" ? "text-right" : "text-left"}`}>
+    <th className={`px-3 py-2.5 whitespace-nowrap ${align === "right" ? "text-right" : "text-left"}`}>
       <button
         type="button"
         className={`inline-flex items-center gap-1 text-[11px] font-semibold tracking-wide uppercase ${
@@ -71,7 +71,7 @@ export function SortTh({ label, column, sortKey, sortDir, onSort, align = "left"
 export function TableSearch({ value, onChange, placeholder }) {
   return (
     <input
-      className="input-field sm:max-w-xs"
+      className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-sm text-[#001E55] outline-none focus:border-[#EE8802] focus:ring-4 focus:ring-[#EE8802]/15 sm:w-52 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
       value={value}
       onChange={(event) => onChange(event.target.value)}
       placeholder={placeholder}

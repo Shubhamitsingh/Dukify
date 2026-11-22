@@ -17,6 +17,8 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import * as XLSX from "xlsx";
 import { downloadBlob } from "./catalogue";
 import { commerceSnapshot, isBookedSalesOrder } from "./commerce/metrics";
+import { loadDirectory } from "./access/directory";
+import { ROLES } from "./access/roles";
 import { inr, sum } from "./data";
 import {
   ORDER_PERIODS,
@@ -30,6 +32,10 @@ import {
   sampleToday,
 } from "./orderDesk";
 import { blanks, partnerMoney, related } from "./local";
+import { WholesalerForm } from "./wholesalers/WholesalerForm";
+import { WholesalerDetailModal } from "./wholesalers/WholesalerDetailModal";
+import { PurchaseDetailModal } from "./purchasing/PurchaseDetailModal";
+import { PurchaseForm } from "./purchasing/PurchaseForm";
 import { navGroups } from "./adminNav";
 import { deskAccentByPath } from "./deskAccents";
 import { useStore } from "./store";
@@ -37,7 +43,9 @@ import { useAccess } from "./access";
 import { PERMISSIONS } from "./access/permissions";
 import { settingsCurrency } from "./settings";
 import { DrawerShell, FilterChip, Kpi, ModalShell, PageHead, SoftButton, Status, Surface, Toolbar } from "./ui";
+import { SupplierContactCell } from "./wholesalers/contact";
 import { approvals as approvalRows, exceptions, orderItems } from "./work";
+import { useBrandApplications } from "./onboarding/applications";
 
 export { SettingsPage } from "./settings";
 
@@ -113,7 +121,7 @@ export function Dashboard() {
   }));
   const aov = snap.bookedOrders ? sales / snap.bookedOrders : 0;
   const ndrOpen = (db.shipments || []).filter((row) => row.status === "NDR").length;
-  const openApprovals = approvalRows(db).length;
+  const brandApplications = useBrandApplications();
   const refunded = db.orders.filter((order) => order.payment === "Refunded").length;
 
   return (
@@ -218,12 +226,12 @@ export function Dashboard() {
           onClick={() => navigate("/inventory")}
         />
         <Kpi
-          label="Approvals"
-          value={openApprovals}
-          note="Waiting review"
+          label="Onboarding"
+          value={brandApplications.length}
+          note="In this tab"
           tone="pink"
           icon={<ClipboardCheck className="h-4 w-4" />}
-          onClick={() => navigate("/approvals")}
+          onClick={() => navigate("/onboarding")}
         />
         <Kpi
           label="Refunded"
@@ -315,7 +323,9 @@ export function Dashboard() {
         <p className="mb-2 text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Every desk</p>
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 xl:grid-cols-7">
           {navGroups.flatMap((group) => group.items).filter((item) => item.to !== "/dashboard").map((item) => {
-            const signal = deskSignal(db, item.to);
+            const signal = item.to === "/onboarding"
+              ? { value: brandApplications.length, note: "in this tab", problem: brandApplications.length > 0 }
+              : deskSignal(db, item.to);
             const Icon = item.icon;
             const accent = deskAccentByPath[item.to] || "bg-leaf-50 text-leaf-700 dark:bg-leaf-950/40 dark:text-leaf-300";
             return (
@@ -356,7 +366,6 @@ function deskSignal(db, path) {
     "/warehouses": [db.warehouses.length, "company sites"],
     "/inventory": [open(db.inventory, (row) => row.available <= (Number(row.reorderAt) || 11)), "low or empty"],
     "/orders": [open(db.orders, (row) => row.fulfilment !== "Delivered"), "not delivered"],
-    "/fulfilment": [open(db.fulfilment, (row) => row.status !== "Shipped"), "still in the warehouse"],
     "/shipping": [open(db.shipments, (row) => row.status === "RTO" || row.status === "Exception" || row.status === "NDR"), "RTO, NDR or exception"],
     "/ndr": [open(db.shipments || [], (row) => row.status === "NDR"), "need follow-up"],
     "/quality": [open(db.inspections || [], (row) => row.result === "Pending"), "waiting"],
@@ -367,7 +376,6 @@ function deskSignal(db, path) {
     "/packaging": [open(db.packaging, (row) => row.status !== "Available"), "low or out"],
     "/returns": [open(db.returns, (row) => row.status === "Pending approval" || row.status === "Inspection"), "waiting"],
     "/customers": [db.customers.length, "buyers on file"],
-    "/payments": [open(db.payments, (row) => row.status === "Failed" || row.status === "Pending"), "failed or pending"],
     "/finance": [db.expenses.length, "expense lines"],
     "/settlements": [open(db.settlements, (row) => row.status !== "Paid"), "not paid"],
     "/marketing": [open(db.campaigns, (row) => row.status === "Live"), "live now"],
@@ -380,7 +388,7 @@ function deskSignal(db, path) {
     "/settings": [settingsCurrency(db.settings), "company currency"],
     "/security": [db.audit.length, "activity lines"],
   };
-  const quiet = new Set(["/pricing", "/warehouses", "/customers", "/finance", "/marketing", "/reports", "/staff", "/roles", "/settings", "/security", "/fulfilment"]);
+  const quiet = new Set(["/pricing", "/warehouses", "/customers", "/finance", "/marketing", "/reports", "/staff", "/roles", "/settings", "/security"]);
   const [value, note] = signals[path] || [0, "open"];
   return { value, note, problem: !quiet.has(path) && Number(value) > 0 };
 }
@@ -860,8 +868,8 @@ function PaymentMixCard({ orders }) {
             ))}
           </ul>
         </div>
-        <button type="button" className="btn-soft w-full" onClick={() => navigate("/payments")}>
-          Open payments
+        <button type="button" className="btn-soft w-full" onClick={() => navigate("/finance")}>
+          Open finance
         </button>
       </div>
     </Surface>
@@ -1082,6 +1090,14 @@ function Table({ columns, rows, onRow }) {
   );
 }
 
+function websiteLabel(site) {
+  if (!site) return "None";
+  if (site.status === "Published") return "Live";
+  if (site.status === "Suspended") return "Stopped";
+  if (site.status === "Setup pending") return "Setup";
+  return site.status;
+}
+
 const modules = {
   brands: {
     title: "Brands",
@@ -1090,21 +1106,29 @@ const modules = {
     statusKey: "status",
     statuses: ["Active", "Pending approval", "Temporarily suspended", "Draft", "Deactivated", "Closed"],
     columns: [
+      ["id", "ID"],
       ["name", "Brand"],
-      ["partner", "Partner"],
+      ["partner", "Seller"],
+      ["partners", "Sellers"],
+      ["email", "Email"],
+      ["phone", "Phone"],
+      ["customers", "Customers"],
+      ["orders", "Orders"],
+      ["owners", "Brand owners"],
       ["domain", "Domain"],
+      ["site", "Website"],
       ["category", "Category"],
       ["status", "Status"],
     ],
   },
   partners: {
-    title: "Partners",
-    description: "People operating brands. They do not own stock or fulfilment.",
+    title: "Sellers",
+    description: "Sellers running each brand. They do not own stock or fulfilment.",
     collection: "partners",
     statusKey: "status",
     statuses: ["Active", "Pending approval", "Suspended", "Draft", "Deactivated"],
     columns: [
-      ["name", "Partner"],
+      ["name", "Seller"],
       ["brand", "Brand"],
       ["city", "City"],
       ["verification", "Verification"],
@@ -1134,15 +1158,12 @@ const modules = {
     statuses: ["Active", "Hidden", "Draft"],
     columns: [
       ["name", "Product"],
-      ["sku", "SKU"],
-      ["barcode", "Barcode"],
-      ["category", "Category"],
-      ["sizes", "Sizes"],
-      ["colors", "Colours"],
-      ["cost", "Company cost"],
-      ["supply", "Supply price"],
-      ["retail", "Retail"],
       ["status", "Status"],
+      ["stockLabel", "Inventory"],
+      ["category", "Category"],
+      ["vendor", "Vendor"],
+      ["supply", "Supply"],
+      ["retail", "Retail"],
     ],
   },
   categories: {
@@ -1181,30 +1202,37 @@ const modules = {
     },
   },
   suppliers: {
-    title: "Suppliers",
-    description: "Manufacturers and wholesalers the company buys from.",
+    title: "Wholesalers",
+    description: "Summary list of who we buy from. Open a row for address, rates, documents, and purchase history. Demo data lives in this browser session only — not live supplier records.",
     collection: "suppliers",
     statusKey: "status",
-    statuses: ["Active", "On hold"],
+    statuses: ["Active", "On hold", "Inactive"],
     columns: [
-      ["name", "Supplier"],
-      ["city", "City"],
-      ["categories", "Categories"],
-      ["invoices", "Invoices"],
+      ["name", "Wholesaler"],
+      ["contactName", "Contact name"],
+      ["contactPhone", "Contact number"],
+      ["place", "Location"],
+      ["categoryGroup", "Category"],
+      ["sellsLabel", "Sells"],
+      ["openLabel", "Open POs"],
+      ["outstandingLabel", "Outstanding"],
       ["status", "Status"],
+      ["action", "Action"],
     ],
   },
   purchasing: {
     title: "Purchasing",
-    description: "Purchase orders raised by the company. Mark one Received to add its quantity into central stock for this session.",
+    description: "Purchase orders raised by the company. Warehouse stock increases only when goods are received in this session, not when a draft is created.",
     collection: "purchases",
     statusKey: "status",
-    statuses: ["Draft", "In transit", "Inspection", "Received"],
+    statuses: ["Draft", "Sent", "In transit", "Inspection", "Partially received", "Received", "Cancelled"],
     columns: [
       ["id", "PO"],
+      ["date", "Date"],
       ["supplier", "Supplier"],
       ["product", "Product"],
       ["qty", "Qty"],
+      ["qtyReceived", "Received"],
       ["cost", "Cost"],
       ["status", "Status"],
     ],
@@ -1274,10 +1302,10 @@ const modules = {
   },
   shipping: {
     title: "Shipping",
-    description: "Courier, tracking and delivery for company-packed orders.",
+    description: "Carrier tracking after warehouse handover (desk lives at /shipping).",
     collection: "shipments",
     statusKey: "status",
-    statuses: ["In transit", "NDR", "Delivered", "RTO", "Exception"],
+    statuses: ["Label ready", "Picked up", "In transit", "Out for delivery", "Delivered", "NDR", "RTO", "Exception"],
     columns: [
       ["order", "Order"],
       ["courier", "Courier"],
@@ -1383,12 +1411,12 @@ const modules = {
   },
   settlements: {
     title: "Settlements",
-    description: "Stored settlement rows, plus a live margin from the current orders. Shipping is shown beside the margin and is not deducted.",
+    description: "Legacy ModulePage spec — /settlements now uses SettlementsPage (brand balances & recon).",
     collection: "settlements",
     statusKey: "status",
     statuses: ["Pending", "Approved", "On hold", "Paid"],
     columns: [
-      ["partner", "Partner"],
+      ["partner", "Brand partner"],
       ["sales", "Sales"],
       ["margin", "Margin"],
       ["adjustments", "Adjustments"],
@@ -1504,7 +1532,7 @@ const fieldMeta = {
   color: { label: "Brand colour", placeholder: "#9D174D", hint: "Hex colour for the storefront accent" },
   ssl: { label: "SSL", placeholder: "Pending" },
   name: { label: "Name", placeholder: "Record name" },
-  partner: { label: "Partner", placeholder: "e.g. Aisa Studio" },
+  partner: { label: "Seller", placeholder: "e.g. Aisa Studio" },
   email: { label: "Email", placeholder: "name@brand.com" },
   phone: { label: "Phone", placeholder: "+91 98xxx xxxxx" },
   category: { label: "Category", placeholder: "e.g. Ethnic wear" },
@@ -1533,6 +1561,7 @@ function coerce(original, value) {
 export function ModulePage({ id }) {
   const spec = modules[id];
   const { db, patch, add } = useStore();
+  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("All");
@@ -1544,9 +1573,17 @@ export function ModulePage({ id }) {
   const [draft, setDraft] = useState(null);
   const recordId = params.get("record");
   const isOrders = id === "orders";
+  const isBrands = id === "brands";
+  const isProducts = id === "products";
+  const isSuppliers = id === "suppliers";
+  const isPurchasing = id === "purchasing";
+  const [category, setCategory] = useState("All");
+  const [stock, setStock] = useState("All");
+  const [vendor, setVendor] = useState("All");
+  const ListFrame = isBrands || isProducts || isSuppliers || isPurchasing ? "div" : Surface;
 
   useEffect(() => {
-    if (!recordId) return;
+    if (!recordId || isSuppliers || isPurchasing) return;
     const raw = db[spec.collection].find((row) => row.id === recordId);
     if (raw) {
       setCreating(false);
@@ -1554,7 +1591,7 @@ export function ModulePage({ id }) {
     }
     // Open the record from the URL. Later edits stay in the drawer until save.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [recordId, spec.collection]);
+  }, [recordId, spec.collection, isSuppliers, isPurchasing]);
 
   useEffect(() => {
     if (!isOrders) return;
@@ -1580,14 +1617,34 @@ export function ModulePage({ id }) {
       });
       return spec.map ? spec.map(sorted) : sorted;
     }
-    const source = spec.map ? spec.map(db[spec.collection]) : db[spec.collection];
+    const base = spec.map ? spec.map(db[spec.collection]) : db[spec.collection];
+    const owners = spec.collection === "brands" ? loadDirectory() : [];
+    const source = isProducts
+      ? base.map((row) => catalogueProduct(row, db.inventory, db.purchases))
+      : isSuppliers
+      ? base.map((row) => wholesalerRow(row, db.purchases, db.supplierProducts, db.supplierInvoices))
+      : spec.collection === "brands"
+      ? base.map((row) => ({
+          ...row,
+          partners: (db.partners || []).filter((partner) => partner.brand === row.name).length,
+          customers: (db.customers || []).filter((customer) => customer.brand === row.name).length,
+          orders: (db.orders || []).filter((order) => order.brand === row.name || order.brandId === row.id).length,
+          owners: owners.filter((user) => user.role === ROLES.BRAND_OWNER && (user.scope?.brandIds || []).includes(row.id)).length,
+          site: websiteLabel((db.websites || []).find((item) => item.brand === row.name)),
+        }))
+      : base;
     const needle = query.trim().toLowerCase();
     return source.filter((row) => {
       const matchesStatus = status === "All" || !spec.statusKey || row[spec.statusKey] === status;
-      const haystack = spec.columns.map(([key]) => row[key]).join(" ").toLowerCase();
-      return matchesStatus && (needle.length === 0 || haystack.includes(needle));
+      const matchesCategory = !isProducts || category === "All" || row.category === category;
+      const matchesStock = !isProducts || stock === "All" || row.stockState === stock;
+      const matchesVendor = !isProducts || vendor === "All" || row.vendor === vendor;
+      const haystack = isSuppliers
+        ? [row.name, row.legalName, row.contactName, row.mobile, row.whatsapp, row.email, row.contact, row.city, row.state, row.place, row.categoryGroup, row.categories, row.sellsLabel, row.categoriesLabel].join(" ").toLowerCase()
+        : spec.columns.map(([key]) => row[key]).join(" ").toLowerCase();
+      return matchesStatus && matchesCategory && matchesStock && matchesVendor && (needle.length === 0 || haystack.includes(needle));
     });
-  }, [brandFilter, db, isOrders, paymentFilter, period, query, sort, spec, status]);
+  }, [brandFilter, category, db, isOrders, isProducts, isSuppliers, paymentFilter, period, query, sort, spec, status, stock, vendor]);
 
   const open = (row) => {
     setCreating(false);
@@ -1631,43 +1688,126 @@ export function ModulePage({ id }) {
     setDraft((current) => ({ ...current, [spec.statusKey]: next }));
   };
 
+  const exportActions = (
+    <div className="flex flex-wrap items-center gap-2">
+      <SoftButton onClick={() => exportModuleCsv(`dukify-${id}.csv`, spec.columns, rows)}>
+        <Download className="h-3.5 w-3.5" />
+        CSV
+      </SoftButton>
+      <SoftButton onClick={() => exportModuleXlsx(`dukify-${id}.xlsx`, spec.title, spec.columns, rows)}>
+        <Download className="h-3.5 w-3.5" />
+        Excel
+      </SoftButton>
+      <button
+        type="button"
+        className="btn-primary"
+        onClick={() => {
+          setCreating(true);
+          setDraft({ ...blanks[spec.collection] });
+          setParams({});
+        }}
+      >
+        Add record
+      </button>
+    </div>
+  );
+
   return (
     <div>
-      <PageHead
-        title={spec.title}
-        description={spec.description}
-        action={
-          <div className="flex flex-wrap items-center gap-2">
-            <SoftButton
-              onClick={() =>
-                exportModuleCsv(`dukify-${id}.csv`, spec.columns, rows)
-              }
-            >
-              <Download className="h-3.5 w-3.5" />
-              CSV
-            </SoftButton>
-            <SoftButton
-              onClick={() =>
-                exportModuleXlsx(`dukify-${id}.xlsx`, spec.title, spec.columns, rows)
-              }
-            >
-              <Download className="h-3.5 w-3.5" />
-              Excel
-            </SoftButton>
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={() => {
-                setCreating(true);
-                setDraft({ ...blanks[spec.collection] });
-                setParams({});
-              }}
-            >
-              Add record
-            </button>
+      {isBrands ? (
+        <div className="mb-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <h2 className="sr-only">Brands</h2>
+          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter brands by status">
+            {["All", ...spec.statuses].map((item) => {
+              const count = item === "All" ? db.brands.length : db.brands.filter((row) => row.status === item).length;
+              const selected = status === item;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setStatus(item)}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802] ${
+                    selected ? "bg-[#001E55] text-white" : "text-[#64748B] ring-1 ring-[#E2E8F0] hover:bg-[#F7F9FC] dark:ring-gray-700 dark:hover:bg-gray-800"
+                  }`}
+                >
+                  {item}
+                  <span className={`ml-1.5 tabular-nums ${selected ? "text-white/80" : "text-[#94A3B8]"}`}>{count}</span>
+                </button>
+              );
+            })}
           </div>
-        }
-      />
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <label className="block text-xs font-medium text-[#64748B]">
+              <span className="sr-only">Search brands</span>
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search brands"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#001E55] outline-none focus:border-[#EE8802] focus:ring-4 focus:ring-[#EE8802]/15 sm:w-56 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+              />
+            </label>
+            {exportActions}
+          </div>
+        </div>
+      ) : isProducts ? (
+        <ProductsDesk
+          products={db.products || []}
+          inventory={db.inventory || []}
+          purchases={db.purchases || []}
+          status={status}
+          category={category}
+          stock={stock}
+          vendor={vendor}
+          query={query}
+          onStatus={setStatus}
+          onCategory={setCategory}
+          onStock={setStock}
+          onVendor={setVendor}
+          onQuery={setQuery}
+          onCreate={() => {
+            setCreating(true);
+            setDraft({ ...blanks.products });
+            setParams({});
+          }}
+          onExport={() => exportModuleCsv("dukify-products.csv", spec.columns, rows)}
+        />
+      ) : isSuppliers ? (
+        <WholesalersDesk
+          suppliers={db.suppliers || []}
+          purchases={db.purchases || []}
+          status={status}
+          query={query}
+          onStatus={setStatus}
+          onQuery={setQuery}
+          onCreate={() => {
+            setCreating(true);
+            setDraft({ ...blanks.suppliers, pickups: [], documents: (blanks.suppliers.documents || []).map((item) => ({ ...item })) });
+            setParams({});
+          }}
+          onExport={() => exportModuleCsv("dukify-wholesalers.csv", spec.columns, rows)}
+          onExportXlsx={() => exportModuleXlsx("dukify-wholesalers.xlsx", spec.title, spec.columns, rows)}
+        />
+      ) : isPurchasing ? (
+        <PurchasingDesk
+          purchases={db.purchases || []}
+          status={status}
+          query={query}
+          onStatus={setStatus}
+          onQuery={setQuery}
+          onCreate={() => {
+            setCreating(true);
+            setDraft({ ...blanks.purchases });
+            setParams({});
+          }}
+          onExport={() => exportModuleCsv("dukify-purchasing.csv", spec.columns, rows)}
+          onExportXlsx={() => exportModuleXlsx("dukify-purchasing.xlsx", spec.title, spec.columns, rows)}
+        />
+      ) : (
+        <PageHead title={spec.title} description={spec.description} action={exportActions} />
+      )}
+      {isBrands || isProducts || isSuppliers || isPurchasing ? null : (
       <DeskExtras
         id={id}
         period={isOrders ? period : undefined}
@@ -1677,6 +1817,8 @@ export function ModulePage({ id }) {
         status={status}
         onStatus={setStatus}
       />
+      )}
+      {isBrands || isProducts || isSuppliers || isPurchasing ? null : (
       <Toolbar meta={`${rows.length} records`}>
         <input
           value={query}
@@ -1726,7 +1868,8 @@ export function ModulePage({ id }) {
           </select>
         ) : null}
       </Toolbar>
-      <Surface>
+      )}
+      <ListFrame className={isBrands ? "overflow-x-auto" : ""}>
         <ul className="divide-y divide-gray-100 md:hidden dark:divide-gray-800">
           {rows.length === 0 ? (
             <li className="px-4 py-10 text-center text-sm text-gray-500">No records match.</li>
@@ -1738,14 +1881,18 @@ export function ModulePage({ id }) {
                   <button
                     type="button"
                     className="w-full px-3.5 py-3.5 text-left"
-                    onClick={() => open(db[spec.collection].find((item) => item.id === row.id))}
+                    onClick={() =>
+                      isSuppliers || isPurchasing
+                        ? setParams({ record: row.id }, { replace: true })
+                        : open(db[spec.collection].find((item) => item.id === row.id))
+                    }
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="text-[10px] font-semibold tracking-wide text-gray-400 uppercase">{primaryLabel}</p>
                         <p className="mt-0.5 truncate text-sm font-semibold text-gray-900 dark:text-white">{row[primaryKey]}</p>
                       </div>
-                      {spec.statusKey && row[spec.statusKey] != null ? <Status value={row[spec.statusKey]} /> : null}
+                      {spec.statusKey && row[spec.statusKey] != null ? (isPurchasing ? <PoStatus value={row[spec.statusKey]} /> : <Status value={row[spec.statusKey]} />) : null}
                     </div>
                     <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5">
                       {spec.columns.slice(1).map(([key, label]) => {
@@ -1767,18 +1914,33 @@ export function ModulePage({ id }) {
           )}
         </ul>
         <div className="hidden overflow-x-auto md:block">
-          <table className="w-full min-w-[760px] text-left text-sm">
-            <thead className="border-b border-gray-100 bg-gray-50/80 text-xs font-semibold tracking-wide text-gray-500 uppercase dark:border-gray-700 dark:bg-gray-900/40">
+          <table className={`${isPurchasing ? "w-full table-fixed" : isBrands || isProducts || isSuppliers ? "w-max min-w-full" : "w-full min-w-[760px]"} border-collapse text-left text-sm`}>
+            {isPurchasing ? (
+              <colgroup>
+                <col style={{ width: "10%" }} />
+                <col style={{ width: "12%" }} />
+                <col style={{ width: "18%" }} />
+                <col style={{ width: "14%" }} />
+                <col style={{ width: "8%" }} />
+                <col style={{ width: "10%" }} />
+                <col style={{ width: "14%" }} />
+                <col style={{ width: "14%" }} />
+              </colgroup>
+            ) : null}
+            <thead className="border-b border-gray-100 text-[11px] font-semibold tracking-wide text-gray-500 uppercase dark:border-gray-700">
               <tr>
-                {spec.columns.map(([, label]) => (
-                  <th key={label} className="px-4 py-3 font-semibold">{label}</th>
-                ))}
+                {spec.columns.map(([key, label]) => {
+                  const numericHead = (isPurchasing && ["qty", "qtyReceived", "cost"].includes(key)) || (isBrands && ["partners", "customers", "orders", "owners"].includes(key));
+                  return (
+                    <th key={label} className={`px-3 py-2.5 font-semibold whitespace-nowrap align-middle ${numericHead ? "text-right" : ""}`}>{label}</th>
+                  );
+                })}
               </tr>
             </thead>
             <tbody>
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={spec.columns.length} className="px-4 py-10 text-center text-sm text-gray-500">
+                  <td colSpan={spec.columns.length} className="px-3 py-10 text-center text-sm text-gray-500">
                     No records match.
                   </td>
                 </tr>
@@ -1786,25 +1948,118 @@ export function ModulePage({ id }) {
                 rows.map((row) => (
                   <tr
                     key={row.id}
-                    className="cursor-pointer border-b border-gray-50 transition hover:bg-leaf-50/40 dark:border-gray-700 dark:hover:bg-gray-700/40"
-                    onClick={() => open(db[spec.collection].find((item) => item.id === row.id))}
+                    className="cursor-pointer border-b border-[#EEF2F6] hover:bg-[#F7F9FC] dark:border-gray-800 dark:hover:bg-gray-800"
+                    onClick={() =>
+                      isSuppliers || isPurchasing
+                        ? setParams({ record: row.id }, { replace: true })
+                        : open(db[spec.collection].find((item) => item.id === row.id))
+                    }
                   >
-                    {spec.columns.map(([key, label]) => (
-                      <td key={label} className="px-4 py-3.5">
-                        {key === "status" || key === spec.statusKey || key === "payment" ? (
-                          <Status value={row[key]} />
-                        ) : (
-                          row[key]
-                        )}
-                      </td>
-                    ))}
+                    {spec.columns.map(([key, label]) => {
+                      const numeric = ["partners", "customers", "orders", "owners", "cost", "supply", "retail", "qty", "qtyReceived"].includes(key);
+                      const domain = key === "domain" && row[key] && row[key] !== "Not assigned" ? String(row[key]) : "";
+                      return (
+                        <td
+                          key={label}
+                          className={`px-3 py-2.5 whitespace-nowrap align-middle ${numeric || key === "outstandingLabel" || key === "openLabel" ? "text-right tabular-nums" : ""}`}
+                        >
+                          {isProducts && key === "name" ? (
+                            <span className="block">
+                              <span className="block font-medium text-[#161815] dark:text-white">{row.name}</span>
+                              <span className="block font-mono text-[11px] text-[#64748B]">{row.sku}</span>
+                            </span>
+                          ) : isProducts && key === "stockLabel" ? (
+                            <StockLabel state={row.stockState} available={row.available} />
+                          ) : isProducts && ["supply", "retail"].includes(key) ? (
+                            inr(row[key])
+                          ) : isProducts && key === "status" ? (
+                            <ProductStatus value={row[key]} />
+                          ) : isSuppliers && key === "name" ? (
+                            <span className="font-medium text-[#161815] dark:text-white">{row.name}</span>
+                          ) : isSuppliers && key === "contactName" ? (
+                            <span className="font-medium text-[#161815] dark:text-white">{row.contactName}</span>
+                          ) : isSuppliers && key === "contactPhone" ? (
+                            <SupplierContactCell row={row} phoneOnly />
+                          ) : isSuppliers && key === "categoryGroup" ? (
+                            <span className="font-medium text-[#161815] dark:text-white">{row.categoryGroup}</span>
+                          ) : isSuppliers && key === "sellsLabel" ? (
+                            <span className="text-[#334155] dark:text-gray-200">{row.sellsLabel}</span>
+                          ) : isSuppliers && key === "openLabel" ? (
+                            <span className={`text-xs font-semibold tabular-nums ${row.open > 0 ? "text-[#9A5B00]" : "text-[#166534]"}`}>{row.openLabel}</span>
+                          ) : isSuppliers && key === "outstandingLabel" ? (
+                            <span className={`text-xs font-semibold tabular-nums ${row.outstanding > 0 ? "text-[#9A5B00]" : "text-[#64748B]"}`}>
+                              {row.outstandingLabel}
+                              {row.unpaidCount > 0 ? (
+                                <span className="mt-0.5 block text-[10px] font-medium text-[#94A3B8]">
+                                  {row.unpaidCount} unpaid
+                                </span>
+                              ) : null}
+                            </span>
+                          ) : isSuppliers && key === "place" ? (
+                            <span className="text-[#334155] dark:text-gray-200">{row.place}</span>
+                          ) : isSuppliers && key === "action" ? (
+                            <button
+                              type="button"
+                              className="rounded-lg px-2.5 py-1 text-xs font-semibold text-[#001E55] ring-1 ring-[#E2E8F0] hover:bg-[#F7F9FC] dark:text-leaf-300 dark:ring-gray-700"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                setParams({ record: row.id }, { replace: true });
+                              }}
+                            >
+                              View
+                            </button>
+                          ) : isSuppliers && key === "status" ? (
+                            <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ring-1 ring-inset ${row.status === "Active" ? "bg-[#EAF7EE] text-[#166534] ring-[#C6E8D0]" : row.status === "Inactive" ? "bg-[#F7F9FC] text-[#64748B] ring-[#D5DDE8]" : "bg-[#FFF6EA] text-[#9A5B00] ring-[#F3D7B0]"}`}>{row.status}</span>
+                          ) : isPurchasing && key === "id" ? (
+                            <span className="font-mono text-[13px] font-semibold text-[#001E55]">{row.id}</span>
+                          ) : isPurchasing && key === "date" ? (
+                            <span className="text-[#64748B]">{row.date}</span>
+                          ) : isPurchasing && key === "product" ? (
+                            <span className="font-medium text-[#161815] dark:text-white">{row.product}</span>
+                          ) : isPurchasing && key === "supplier" ? (
+                            row.supplierId ? (
+                              <button
+                                type="button"
+                                className="font-medium text-[#001E55] underline decoration-[#001E55]/30 underline-offset-2 hover:decoration-[#001E55]"
+                                onClick={(event) => {
+                                  event.stopPropagation();
+                                  navigate(`/suppliers?record=${row.supplierId}`);
+                                }}
+                              >
+                                {row.supplier}
+                              </button>
+                            ) : (
+                              row.supplier
+                            )
+                          ) : isPurchasing && ["qty", "qtyReceived", "cost"].includes(key) ? (
+                            <span className="tabular-nums font-medium text-[#161815] dark:text-white">{row[key]}</span>
+                          ) : isPurchasing && key === "status" ? (
+                            <PoStatus value={row.status} />
+                          ) : key === "status" || key === spec.statusKey || key === "payment" ? (
+                            <Status value={row[key]} />
+                          ) : domain ? (
+                            <a
+                              href={`https://${domain}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="font-medium text-[#001E55] underline decoration-[#001E55]/30 underline-offset-2 hover:decoration-[#001E55] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802]"
+                              onClick={(event) => event.stopPropagation()}
+                            >
+                              {domain}
+                            </a>
+                          ) : (
+                            row[key]
+                          )}
+                        </td>
+                      );
+                    })}
                   </tr>
                 ))
               )}
             </tbody>
           </table>
         </div>
-      </Surface>
+      </ListFrame>
       {draft && creating && id === "websites" ? (
         <WebsiteCreateDrawer
           brands={db.brands}
@@ -1818,7 +2073,40 @@ export function ModulePage({ id }) {
           }}
         />
       ) : null}
-      {draft && !(creating && id === "websites") ? (
+      {draft && creating && id === "suppliers" ? (
+        <WholesalerForm
+          draft={draft}
+          suppliers={db.suppliers || []}
+          creating
+          onClose={close}
+          onSubmit={(payload) => {
+            const createdId = add("suppliers", payload);
+            setCreating(false);
+            setDraft(null);
+            if (createdId) setParams({ record: createdId }, { replace: true });
+          }}
+        />
+      ) : null}
+      {draft && creating && id === "purchasing" ? (
+        <PurchaseForm
+          draft={draft}
+          creating
+          onClose={close}
+          onSubmit={(payload) => {
+            const createdId = add("purchases", payload);
+            setCreating(false);
+            setDraft(null);
+            if (createdId) setParams({ record: createdId }, { replace: true });
+          }}
+        />
+      ) : null}
+      {isSuppliers && recordId ? (
+        <WholesalerDetailModal supplierId={recordId} onClose={() => setParams({}, { replace: true })} />
+      ) : null}
+      {isPurchasing && recordId ? (
+        <PurchaseDetailModal purchaseId={recordId} onClose={() => setParams({}, { replace: true })} />
+      ) : null}
+      {draft && !(creating && (id === "websites" || id === "suppliers" || id === "purchasing")) && !(isSuppliers && recordId) && !(isPurchasing && recordId) ? (
         <RecordDrawer
           title={creating ? `New ${spec.title.toLowerCase()}` : draft.id}
           draft={draft}
@@ -2493,6 +2781,7 @@ function DeskExtras({ id, period = "all", onPeriod, brandFilter, onBrand, status
           ["Draft", count(db.purchases, (row) => row.status === "Draft"), "amber"],
           ["In transit", count(db.purchases, (row) => row.status === "In transit")],
           ["Inspection", count(db.purchases, (row) => row.status === "Inspection"), "amber"],
+          ["Partially received", count(db.purchases, (row) => row.status === "Partially received"), "amber"],
           ["Received", count(db.purchases, (row) => row.status === "Received")],
         ]}
       />
@@ -2666,6 +2955,302 @@ function DeskExtras({ id, period = "all", onPeriod, brandFilter, onBrand, status
   }
 
   return null;
+}
+
+const productChip = "rounded-lg px-3 py-1.5 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802]";
+
+const PRODUCT_STATUS_ON = {
+  All: "bg-[#001E55] text-white",
+  Active: "bg-[#166534] text-white",
+  Hidden: "bg-[#334155] text-white",
+  Draft: "bg-[#EE8802] text-white",
+};
+
+const PRODUCT_STATUS_IDLE = {
+  All: "text-[#64748B] ring-1 ring-[#E2E8F0]",
+  Active: "text-[#166534] ring-1 ring-[#C6E8D0]",
+  Hidden: "text-[#334155] ring-1 ring-[#D5DDE8]",
+  Draft: "text-[#9A5B00] ring-1 ring-[#F3D7B0]",
+};
+
+const OPEN_PO = new Set(["Draft", "Sent", "In transit", "Inspection", "Partially received"]);
+
+function wholesalerRow(row, purchases = [], links = [], invoices = []) {
+  const orders = (purchases || []).filter((item) => item.supplierId === row.id || item.supplier === row.name);
+  const open = orders.filter((item) => OPEN_PO.has(item.status)).length;
+  const productLinks = (links || []).filter((item) => item.supplierId === row.id);
+  const productCount = productLinks.length;
+  const place = [row.city, row.state].filter(Boolean).join(", ") || "—";
+  const categoryGroup = String(row.categoryGroup || "").trim() || "—";
+  const sellTypes = String(row.categories || "").trim();
+  const sellsFromLinks = [...new Set(productLinks.map((item) => item.category).filter(Boolean))];
+  const sellsTypes = sellTypes || sellsFromLinks.join(", ") || "";
+  const sellsLabel = productCount
+    ? `${sellsTypes || "Linked catalogue"} · ${productCount} ${productCount === 1 ? "product" : "products"}`
+    : sellsTypes || "No products linked";
+  const productsLabel = sellsLabel;
+  const supplierInvoices = (invoices || []).filter((item) => item.supplierId === row.id || item.supplier === row.name);
+  const outstanding = supplierInvoices.reduce((sum, item) => {
+    const due = Math.max(0, (Number(item.amount) || 0) - (Number(item.paidAmount) || 0));
+    if (["Unpaid", "Partial"].includes(item.status) || due > 0) return sum + due;
+    return sum;
+  }, 0);
+  const unpaidCount = supplierInvoices.filter((item) => {
+    const due = Math.max(0, (Number(item.amount) || 0) - (Number(item.paidAmount) || 0));
+    return due > 0;
+  }).length;
+  const contactPhone = String(row.mobile || row.whatsapp || "").trim() || "—";
+  const contactExport = [row.contactName, contactPhone].filter((item) => item && item !== "—").join(" · ");
+  return {
+    ...row,
+    open,
+    openLabel: String(open),
+    place,
+    categoryGroup,
+    sellsLabel,
+    productsLabel,
+    categoriesLabel: sellsLabel,
+    outstanding,
+    outstandingLabel: outstanding > 0 ? inr(outstanding) : "—",
+    unpaidCount,
+    contactName: row.contactName || "—",
+    contactPhone,
+    contactCell: contactExport,
+    contactExport,
+    productCount,
+    action: "View",
+  };
+}
+
+function catalogueProduct(row, inventory = [], purchases = []) {
+  const lines = (inventory || []).filter((item) => item.product === row.name);
+  const available = lines.reduce((sum, item) => sum + (Number(item.available) || 0), 0);
+  const reorder = lines.reduce((max, item) => Math.max(max, Number(item.reorderAt) || 0), 0);
+  let stockState = "Not tracked";
+  if (lines.length && available <= 0) stockState = "Out";
+  else if (lines.length && available <= reorder) stockState = "Low";
+  else if (lines.length) stockState = "In stock";
+  const order = (purchases || []).find((item) => item.product === row.name);
+  const stockLabel = stockState === "Not tracked" ? "Not tracked" : stockState === "Out" ? "Out" : `${available} ${stockState === "Low" ? "low" : "in stock"}`;
+  return { ...row, available, stockState, stockLabel, vendor: order?.supplier || "—" };
+}
+
+function StockLabel({ state, available }) {
+  const tone = {
+    "In stock": "text-[#166534]",
+    Low: "text-[#9A5B00]",
+    Out: "text-[#9F1239]",
+    "Not tracked": "text-[#64748B]",
+  }[state] || "text-[#64748B]";
+  const text = state === "In stock" ? `${available} in stock` : state === "Low" ? `${available} low` : state === "Out" ? "Out of stock" : "Not tracked";
+  return <span className={`text-xs font-semibold tabular-nums ${tone}`}>{text}</span>;
+}
+
+function ProductStatus({ value }) {
+  const tone = {
+    Active: "bg-[#E8F6EC] text-[#166534] ring-[#C6E8D0]",
+    Hidden: "bg-[#F7F9FC] text-[#334155] ring-[#D5DDE8]",
+    Draft: "bg-[#FFF6EA] text-[#9A5B00] ring-[#F3D7B0]",
+  }[value] || "bg-[#F7F9FC] text-[#64748B] ring-[#D5DDE8]";
+  return <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ring-1 ring-inset ${tone}`}>{value}</span>;
+}
+
+function PoStatus({ value }) {
+  const tone = {
+    Draft: "bg-[#FFF6EA] text-[#9A5B00] ring-[#F3D7B0]",
+    Sent: "bg-[#F7F9FC] text-[#001E55] ring-[#D5DDE8]",
+    "In transit": "bg-[#F7F9FC] text-[#001E55] ring-[#D5DDE8]",
+    Inspection: "bg-[#FFF6EA] text-[#9A5B00] ring-[#F3D7B0]",
+    "Partially received": "bg-[#FFF6EA] text-[#9A5B00] ring-[#F3D7B0]",
+    Received: "bg-[#EAF7EE] text-[#166534] ring-[#C6E8D0]",
+    Cancelled: "bg-[#F7F9FC] text-[#64748B] ring-[#D5DDE8]",
+  }[value] || "bg-[#F7F9FC] text-[#64748B] ring-[#D5DDE8]";
+  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold leading-none whitespace-nowrap ring-1 ring-inset ${tone}`}>{value}</span>;
+}
+
+function PurchasingDesk({ purchases, status, query, onStatus, onQuery, onCreate, onExport, onExportXlsx }) {
+  const statuses = ["All", "Draft", "Sent", "In transit", "Inspection", "Partially received", "Received", "Cancelled"];
+  return (
+    <div className="mb-3">
+      <h2 className="sr-only">Purchasing</h2>
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by purchase status">
+          {statuses.map((item) => {
+            const count = item === "All" ? purchases.length : purchases.filter((row) => row.status === item).length;
+            const selected = status === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => onStatus(item)}
+                className={`${productChip} ${selected ? "bg-[#001E55] text-white" : "text-[#64748B] ring-1 ring-[#E2E8F0]"}`}
+              >
+                {item}
+                <span className={`ml-1.5 tabular-nums ${selected ? "text-white/80" : "text-[#94A3B8]"}`}>{count}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            value={query}
+            onChange={(event) => onQuery(event.target.value)}
+            placeholder="Search PO, supplier, product"
+            aria-label="Search purchase orders"
+            className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#001E55] outline-none focus:border-[#EE8802] focus:ring-4 focus:ring-[#EE8802]/15 sm:w-64 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+          />
+          <button type="button" className={`${productChip} text-[#64748B] ring-1 ring-[#E2E8F0]`} onClick={onExport}>CSV</button>
+          <button type="button" className={`${productChip} text-[#64748B] ring-1 ring-[#E2E8F0]`} onClick={onExportXlsx}>Excel</button>
+          <button type="button" className="rounded-lg bg-[#001E55] px-3 py-1.5 text-xs font-semibold text-white" onClick={onCreate}>
+            Add PO
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WholesalersDesk({ suppliers, status, query, onStatus, onQuery, onCreate, onExport, onExportXlsx }) {
+  const statuses = ["All", "Active", "On hold", "Inactive"];
+  const toneOn = { All: "bg-[#001E55] text-white", Active: "bg-[#166534] text-white", "On hold": "bg-[#EE8802] text-white", Inactive: "bg-[#334155] text-white" };
+  const toneIdle = { All: "text-[#64748B] ring-1 ring-[#E2E8F0]", Active: "text-[#166534] ring-1 ring-[#C6E8D0]", "On hold": "text-[#9A5B00] ring-1 ring-[#F3D7B0]", Inactive: "text-[#334155] ring-1 ring-[#D5DDE8]" };
+  return (
+    <div className="mb-3 space-y-2">
+      <h2 className="sr-only">Wholesalers</h2>
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by status">
+          {statuses.map((item) => {
+            const count = item === "All" ? suppliers.length : suppliers.filter((row) => row.status === item).length;
+            const selected = status === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => onStatus(item)}
+                className={`${productChip} ${selected ? toneOn[item] : toneIdle[item]}`}
+              >
+                {item}
+                <span className={`ml-1.5 tabular-nums ${selected ? "text-white/80" : "text-[#94A3B8]"}`}>{count}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            value={query}
+            onChange={(event) => onQuery(event.target.value)}
+            placeholder="Search name, contact, city, category"
+            aria-label="Search wholesalers"
+            className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#001E55] outline-none focus:border-[#EE8802] focus:ring-4 focus:ring-[#EE8802]/15 sm:w-72 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+          />
+          <button type="button" className={`${productChip} text-[#64748B] ring-1 ring-[#E2E8F0]`} onClick={onExport}>CSV</button>
+          <button type="button" className={`${productChip} text-[#64748B] ring-1 ring-[#E2E8F0]`} onClick={onExportXlsx}>Excel</button>
+          <button type="button" className="rounded-lg bg-[#001E55] px-3 py-1.5 text-xs font-semibold text-white" onClick={onCreate}>
+            Add wholesaler
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProductsDesk({ products, inventory, purchases, status, category, stock, vendor, query, onStatus, onCategory, onStock, onVendor, onQuery, onCreate, onExport }) {
+  const rows = products.map((row) => catalogueProduct(row, inventory, purchases));
+  const statuses = ["All", "Active", "Hidden", "Draft"];
+  const stocks = ["All", "In stock", "Low", "Out", "Not tracked"];
+  const categories = ["All", ...new Set(rows.map((row) => row.category).filter(Boolean))];
+  const vendors = ["All", ...new Set(rows.map((row) => row.vendor).filter((item) => item && item !== "—"))];
+  return (
+    <div className="mb-3 space-y-2">
+      <h2 className="sr-only">Products</h2>
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by status">
+          {statuses.map((item) => {
+            const count = item === "All" ? products.length : products.filter((row) => row.status === item).length;
+            const selected = status === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => onStatus(item)}
+                className={`${productChip} ${selected ? PRODUCT_STATUS_ON[item] : PRODUCT_STATUS_IDLE[item]}`}
+              >
+                {item}
+                <span className={`ml-1.5 tabular-nums ${selected ? "text-white/80" : "text-[#94A3B8]"}`}>{count}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            value={query}
+            onChange={(event) => onQuery(event.target.value)}
+            placeholder="Search product, SKU, barcode"
+            aria-label="Search products"
+            className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#001E55] outline-none focus:border-[#EE8802] focus:ring-4 focus:ring-[#EE8802]/15 sm:w-64 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+          />
+          <button type="button" className={`${productChip} text-[#64748B] ring-1 ring-[#E2E8F0]`} onClick={onExport}>CSV</button>
+          <button type="button" className="rounded-lg bg-[#001E55] px-3 py-1.5 text-xs font-semibold text-white" onClick={onCreate}>
+            Add product
+          </button>
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by category">
+        {categories.map((item) => {
+          const count = item === "All" ? products.length : products.filter((row) => row.category === item).length;
+          const selected = category === item;
+          return (
+            <button
+              key={item}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => onCategory(item)}
+              className={`${productChip} ${selected ? "bg-[#001E55] text-white" : "text-[#001E55] ring-1 ring-[#C9D6EC]"}`}
+            >
+              {item === "All" ? "All categories" : item}
+              <span className={`ml-1.5 tabular-nums ${selected ? "text-white/80" : "text-[#94A3B8]"}`}>{count}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter by stock">
+        {stocks.map((item) => {
+          const count = item === "All" ? rows.length : rows.filter((row) => row.stockState === item).length;
+          const selected = stock === item;
+          return (
+            <button
+              key={item}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => onStock(item)}
+              className={`${productChip} ${selected ? "bg-[#001E55] text-white" : "text-[#64748B] ring-1 ring-[#E2E8F0]"}`}
+            >
+              {item === "All" ? "All stock" : item}
+              <span className={`ml-1.5 tabular-nums ${selected ? "text-white/80" : "text-[#94A3B8]"}`}>{count}</span>
+            </button>
+          );
+        })}
+        <select
+          className="ml-auto rounded-lg border border-[#E2E8F0] bg-white px-2 py-1.5 text-xs font-semibold text-[#001E55] dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+          value={vendor}
+          aria-label="Vendor"
+          onChange={(event) => onVendor(event.target.value)}
+        >
+          {vendors.map((item) => (
+            <option key={item} value={item}>{item === "All" ? "All vendors" : item}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+  );
 }
 
 function SettlementBoard() {

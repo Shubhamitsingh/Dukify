@@ -17,8 +17,8 @@ const EMPTY = {
   relatedOrderId: "",
 };
 
-export function CreateTicketModal({ brands, agents, categories, onClose, onCreate }) {
-  const [draft, setDraft] = useState(EMPTY);
+export function CreateTicketModal({ brands, agents, categories, initialType = "brand", onClose, onCreate }) {
+  const [draft, setDraft] = useState({ ...EMPTY, requesterType: initialType === "customer" ? "customer" : "brand" });
   const scopedCategories = useMemo(
     () => categoriesForType(categories, draft.requesterType),
     [categories, draft.requesterType],

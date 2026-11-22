@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { BrandShippingSettings } from "../../delivery/BrandShippingSettings";
 import { documents } from "../data/seed";
 import { usePartner } from "../store";
 import { Drawer, Field, Modal, PageHead, Status, Surface } from "../ui";
@@ -14,6 +15,7 @@ const copy = {
   preferences: ["Notification preferences", "Which notice types this demo login wants to emphasise."],
   bank: ["Bank and settlement details", "The account is masked. Confirm before replacing it."],
   legal: ["Legal documents", "Verified files held by Dukify. This demo shows the record, not the file."],
+  shipping: ["Shipping preferences", "Choose the delivery partners Dukify has enabled for this brand. This does not book a courier."],
 };
 
 export default function SettingsPage({ section }) {
@@ -45,6 +47,7 @@ export default function SettingsPage({ section }) {
   return (
     <div>
       <PageHead title={title} description={description} />
+      {section === "shipping" ? <BrandShippingSettings /> : null}
       {section === "profile" ? (
         <Surface padded>
           <div className="grid gap-3">

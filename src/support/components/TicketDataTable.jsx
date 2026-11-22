@@ -1,14 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { MoreHorizontal, MessageSquareText } from "lucide-react";
-import { initials, isOverdue, lastMessagePreview, relativeTicketTime, slaLabel } from "../model";
-import { RequesterTypeBadge, TicketPriorityBadge, TicketStatusBadge } from "./TicketBadges";
+import { createPortal } from "react-dom";
+import { MoreHorizontal } from "lucide-react";
+import { OverdueBadge, TicketPriorityBadge, TicketStatusBadge } from "./TicketBadges";
+import { formatTicketDate, isOverdue, relativeTicketTime } from "../model";
 
-const PRIORITY_RAIL = {
-  Urgent: "bg-rose-500",
-  High: "bg-amber-500",
-  Medium: "bg-sky-400",
-  Low: "bg-gray-300",
-};
+const th = "overflow-hidden px-2.5 py-2 text-left text-[11px] font-semibold tracking-wide whitespace-nowrap text-[#64748B] uppercase";
 
 export function TicketDataTable({
   rows,
@@ -27,38 +23,132 @@ export function TicketDataTable({
   onPage,
   onPageSize,
 }) {
-  const [menuId, setMenuId] = useState(null);
-  const menuRef = useRef(null);
+  const [menu, setMenu] = useState(null);
 
-  useEffect(() => {
-    if (!menuId) return undefined;
-    const close = (event) => {
-      if (menuRef.current && !menuRef.current.contains(event.target)) setMenuId(null);
-    };
-    document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
-  }, [menuId]);
+  const sortLabel = (label, key, align = "left") => (
+    <button type="button" className={`font-semibold ${align === "right" ? "w-full text-right" : ""}`} onClick={() => onSort(key)}>
+      {label}
+      {sortKey === key ? <span className="ml-1">{sortDir === "asc" ? "↑" : "↓"}</span> : null}
+    </button>
+  );
 
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200/80 bg-white shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-900">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-3 py-2.5 dark:border-gray-800">
+    <div className="mt-3">
+      <div className="overflow-x-auto">
+        <table className="w-full table-fixed border-collapse text-left text-sm">
+          <caption className="sr-only">Tickets</caption>
+          <colgroup>
+            <col className="w-[8%]" />
+            <col className="w-[10%]" />
+            <col className="w-[9%]" />
+            <col className="w-[14%]" />
+            <col className="w-[11%]" />
+            <col className="w-[6%]" />
+            <col className="w-[6%]" />
+            <col className="w-[9%]" />
+            <col className="w-[7%]" />
+            <col className="w-[17%]" />
+            <col className="w-[3%]" />
+          </colgroup>
+          <thead>
+            <tr className="border-b border-[#E2E8F0] dark:border-gray-700">
+              <th className={th}>{sortLabel("Ticket", "id")}</th>
+              <th className={th}>From</th>
+              <th className={th}>Brand</th>
+              <th className={th}>Subject</th>
+              <th className={th}>Topic</th>
+              <th className={th}>Order</th>
+              <th className={th}>{sortLabel("Priority", "priority")}</th>
+              <th className={th}>Agent</th>
+              <th className={`${th} text-right`}>{sortLabel("Updated", "updatedAt", "right")}</th>
+              <th className={th}>Status</th>
+              <th className={`${th} text-right`}> </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.length === 0 ? (
+              <tr>
+                <td colSpan={11} className="px-3 py-10 text-center text-sm text-[#64748B]">
+                  No ticket in this filter.
+                </td>
+              </tr>
+            ) : (
+              rows.map((ticket) => {
+                const overdue = isOverdue(ticket);
+                return (
+                  <tr
+                    key={ticket.id}
+                    className="cursor-pointer border-b border-[#EEF2F6] hover:bg-[#F7F9FC] dark:border-gray-800 dark:hover:bg-gray-800 [&_td]:overflow-hidden"
+                    onClick={() => onOpen(ticket.id)}
+                  >
+                    <td className="px-2.5 py-2 align-middle font-mono text-xs font-semibold whitespace-nowrap text-[#001E55] dark:text-white">{ticket.id}</td>
+                    <td className="px-2.5 py-2 align-middle font-medium text-[#161815] dark:text-white"><Clip>{ticket.requesterName}</Clip></td>
+                    <td className="px-2.5 py-2 align-middle text-[#334155] dark:text-gray-200"><Clip>{ticket.brandName || "—"}</Clip></td>
+                    <td className="px-2.5 py-2 align-middle text-[#334155] dark:text-gray-200"><Clip>{ticket.subject}</Clip></td>
+                    <td className="px-2.5 py-2 align-middle text-[#334155] dark:text-gray-200"><Clip>{ticket.category}</Clip></td>
+                    <td className="px-2.5 py-2 align-middle font-mono text-xs tabular-nums text-[#334155] dark:text-gray-200"><Clip>{ticket.relatedOrderId || "—"}</Clip></td>
+                    <td className="px-2.5 py-2 align-middle whitespace-nowrap">
+                      <TicketPriorityBadge value={ticket.priority} compact />
+                    </td>
+                    <td className="px-2.5 py-2 align-middle"><Clip>{ticket.assignedName || "Unassigned"}</Clip></td>
+                    <td className="px-2.5 py-2 align-middle text-right whitespace-nowrap">
+                      <span className="tabular-nums text-[12px] text-[#64748B]" title={formatTicketDate(ticket.updatedAt)}>
+                        {relativeTicketTime(ticket.updatedAt)}
+                      </span>
+                    </td>
+                    <td className="overflow-hidden px-2.5 py-2 align-middle">
+                      <span className="flex flex-nowrap items-center gap-1.5">
+                        <span className="inline-flex w-[7.6rem] shrink-0 [&>span]:w-full [&>span]:justify-center">
+                          <TicketStatusBadge value={ticket.status} compact />
+                        </span>
+                        <span className="inline-flex w-[4.6rem] shrink-0">
+                          {overdue ? <OverdueBadge /> : null}
+                        </span>
+                      </span>
+                    </td>
+                    <td className="overflow-visible px-2 py-2 text-right whitespace-nowrap" onClick={(event) => event.stopPropagation()}>
+                      <button
+                        type="button"
+                        className="rounded-md px-2 py-1 text-[11px] font-semibold text-[#64748B] ring-1 ring-[#E2E8F0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802]"
+                        aria-label={`Actions for ${ticket.id}`}
+                        aria-expanded={menu?.id === ticket.id}
+                        onClick={(event) => {
+                          const anchor = event.currentTarget;
+                          setMenu((current) => (current?.id === ticket.id ? null : { id: ticket.id, anchor }));
+                        }}
+                      >
+                        <MoreHorizontal className="h-3.5 w-3.5" />
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })
+            )}
+          </tbody>
+        </table>
+      </div>
+      {menu ? (
+        <TicketActionsMenu
+          ticket={rows.find((row) => row.id === menu.id)}
+          anchor={menu.anchor}
+          onDismiss={() => setMenu(null)}
+          onOpen={onOpen}
+          onAssign={onAssign}
+          onPriority={onPriority}
+          onStatus={onStatus}
+          onClose={onClose}
+        />
+      ) : null}
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
+        <span>
+          {total} ticket{total === 1 ? "" : "s"}
+        </span>
         <div className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-xl bg-leaf-50 text-leaf-700 dark:bg-leaf-950/40 dark:text-leaf-200">
-            <MessageSquareText className="h-4 w-4" />
-          </span>
-          <div>
-            <p className="text-sm font-semibold text-gray-900 dark:text-white">Ticket queue</p>
-            <p className="text-[11px] text-gray-500">Conversation-first helpdesk list</p>
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500">
-          <SortChip label="Updated" active={sortKey === "updatedAt"} dir={sortDir} onClick={() => onSort("updatedAt")} />
-          <SortChip label="Priority" active={sortKey === "priority"} dir={sortDir} onClick={() => onSort("priority")} />
-          <SortChip label="Created" active={sortKey === "createdAt"} dir={sortDir} onClick={() => onSort("createdAt")} />
           <select
-            className="rounded-lg border border-gray-200 bg-white px-2 py-1 dark:border-gray-700 dark:bg-gray-900"
+            className="rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 dark:border-gray-700 dark:bg-gray-950"
             value={pageSize}
             onChange={(event) => onPageSize(Number(event.target.value))}
+            aria-label="Rows per page"
           >
             {[8, 12, 20, 50].map((size) => (
               <option key={size} value={size}>
@@ -66,165 +156,13 @@ export function TicketDataTable({
               </option>
             ))}
           </select>
-        </div>
-      </div>
-
-      <div className="divide-y divide-gray-50 dark:divide-gray-800">
-        {rows.length ? (
-          rows.map((ticket) => {
-            const overdue = isOverdue(ticket);
-            const sla = slaLabel(ticket);
-            const preview = lastMessagePreview(ticket);
-            const msgCount = (ticket.messages || []).filter((row) => !row.internal).length;
-            return (
-              <div
-                key={ticket.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => onOpen(ticket.id)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    onOpen(ticket.id);
-                  }
-                }}
-                className="group relative flex cursor-pointer gap-0 hover:bg-rose-50/40 dark:hover:bg-leaf-950/20"
-              >
-                <span className={`w-1 shrink-0 ${PRIORITY_RAIL[ticket.priority] || PRIORITY_RAIL.Medium}`} />
-                <div className="flex min-w-0 flex-1 flex-col gap-3 px-3 py-3 sm:flex-row sm:items-start sm:gap-4 sm:px-4">
-                  <div className="flex min-w-0 flex-1 gap-3">
-                    <span
-                      className={`mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl text-xs font-semibold ${
-                        ticket.requesterType === "brand"
-                          ? "bg-leaf-100 text-leaf-800 dark:bg-leaf-950/50 dark:text-leaf-200"
-                          : "bg-indigo-100 text-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-200"
-                      }`}
-                    >
-                      {initials(ticket.requesterName)}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-gray-700 dark:bg-gray-800 dark:text-gray-200">
-                          {ticket.id}
-                        </span>
-                        <RequesterTypeBadge value={ticket.requesterType} />
-                        {overdue ? (
-                          <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-semibold text-white">Overdue</span>
-                        ) : null}
-                        {sla ? (
-                          <span
-                            className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                              sla.tone === "rose"
-                                ? "bg-rose-50 text-rose-700"
-                                : sla.tone === "amber"
-                                  ? "bg-amber-50 text-amber-800"
-                                  : "bg-gray-100 text-gray-600"
-                            }`}
-                          >
-                            {sla.label}
-                          </span>
-                        ) : null}
-                      </div>
-                      <p className="mt-1 truncate text-sm font-semibold text-gray-900 group-hover:text-leaf-800 dark:text-white dark:group-hover:text-leaf-200">
-                        {ticket.subject}
-                      </p>
-                      <p className="mt-0.5 line-clamp-1 text-xs text-gray-500">{preview}</p>
-                      <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-gray-500">
-                        <span className="font-medium text-gray-700 dark:text-gray-300">{ticket.requesterName}</span>
-                        <span>·</span>
-                        <span>{ticket.category}</span>
-                        {ticket.relatedOrderId ? (
-                          <>
-                            <span>·</span>
-                            <span className="font-mono">{ticket.relatedOrderId}</span>
-                          </>
-                        ) : null}
-                        <span>·</span>
-                        <span>{msgCount} msg</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex shrink-0 items-center justify-between gap-3 sm:flex-col sm:items-end sm:justify-start">
-                    <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
-                      <TicketPriorityBadge value={ticket.priority} compact />
-                      <TicketStatusBadge value={ticket.status} compact />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {ticket.assignedName ? (
-                        <span
-                          className="grid h-7 w-7 place-items-center rounded-full bg-gray-900 text-[10px] font-semibold text-white dark:bg-gray-100 dark:text-gray-900"
-                          title={ticket.assignedName}
-                        >
-                          {initials(ticket.assignedName)}
-                        </span>
-                      ) : (
-                        <span className="rounded-full border border-dashed border-gray-300 px-2 py-0.5 text-[10px] font-semibold text-gray-400">
-                          Unassigned
-                        </span>
-                      )}
-                      <span className="text-[11px] text-gray-400">{relativeTicketTime(ticket.updatedAt)}</span>
-                      <div className="relative" onClick={(event) => event.stopPropagation()}>
-                        <button
-                          type="button"
-                          className="icon-btn"
-                          aria-label="Ticket actions"
-                          onClick={() => setMenuId((current) => (current === ticket.id ? null : ticket.id))}
-                        >
-                          <MoreHorizontal className="h-4 w-4" />
-                        </button>
-                        {menuId === ticket.id ? (
-                          <div
-                            ref={menuRef}
-                            className="absolute top-9 right-0 z-20 w-44 overflow-hidden rounded-xl border border-gray-200 bg-white py-1 shadow-xl dark:border-gray-700 dark:bg-gray-900"
-                          >
-                            <MenuItem label="Open conversation" onClick={() => { setMenuId(null); onOpen(ticket.id); }} />
-                            <MenuItem label="Assign agent" onClick={() => { setMenuId(null); onAssign(ticket); }} />
-                            <MenuItem label="Change priority" onClick={() => { setMenuId(null); onPriority(ticket); }} />
-                            <MenuItem label="Change status" onClick={() => { setMenuId(null); onStatus(ticket); }} />
-                            <MenuItem label="Close ticket" danger onClick={() => { setMenuId(null); onClose(ticket); }} />
-                          </div>
-                        ) : null}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })
-        ) : (
-          <div className="px-4 py-16 text-center">
-            <div className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-leaf-50 text-leaf-600 dark:bg-leaf-950/40">
-              <MessageSquareText className="h-5 w-5" />
-            </div>
-            <p className="mt-3 text-sm font-semibold text-gray-900 dark:text-white">Queue is clear for these filters</p>
-            <p className="mt-1 text-xs text-gray-500">Try another desk, clear filters, or create a ticket.</p>
-          </div>
-        )}
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 px-3 py-2.5 text-xs text-gray-500 dark:border-gray-800">
-        <span>
-          {total} ticket{total === 1 ? "" : "s"}
-        </span>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className="rounded-lg border border-gray-200 px-2 py-1 font-semibold disabled:opacity-40 dark:border-gray-700"
-            disabled={page <= 1}
-            onClick={() => onPage(page - 1)}
-          >
+          <button type="button" className="rounded-lg px-2 py-1 font-semibold ring-1 ring-[#E2E8F0] disabled:opacity-40" disabled={page <= 1} onClick={() => onPage(page - 1)}>
             Prev
           </button>
           <span className="tabular-nums">
             {page} / {pages}
           </span>
-          <button
-            type="button"
-            className="rounded-lg border border-gray-200 px-2 py-1 font-semibold disabled:opacity-40 dark:border-gray-700"
-            disabled={page >= pages}
-            onClick={() => onPage(page + 1)}
-          >
+          <button type="button" className="rounded-lg px-2 py-1 font-semibold ring-1 ring-[#E2E8F0] disabled:opacity-40" disabled={page >= pages} onClick={() => onPage(page + 1)}>
             Next
           </button>
         </div>
@@ -233,18 +171,71 @@ export function TicketDataTable({
   );
 }
 
-function SortChip({ label, active, dir, onClick }) {
+function Clip({ children }) {
+  const text = children == null || children === "" ? "—" : String(children);
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`rounded-full px-2.5 py-1 font-semibold ${
-        active ? "bg-leaf-500 text-white" : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"
-      }`}
+    <span className="block truncate" title={text}>
+      {text}
+    </span>
+  );
+}
+
+function TicketActionsMenu({ ticket, anchor, onDismiss, onOpen, onAssign, onPriority, onStatus, onClose }) {
+  const menuRef = useRef(null);
+  const [style, setStyle] = useState(null);
+
+  useEffect(() => {
+    if (!anchor) return undefined;
+    const place = () => {
+      const rect = anchor.getBoundingClientRect();
+      const height = 196;
+      const below = window.innerHeight - rect.bottom;
+      const openUp = below < height && rect.top > below;
+      setStyle({
+        top: openUp ? rect.top - height - 4 : rect.bottom + 4,
+        right: Math.max(8, window.innerWidth - rect.right),
+      });
+    };
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [anchor]);
+
+  useEffect(() => {
+    const close = (event) => {
+      if (anchor?.contains(event.target) || menuRef.current?.contains(event.target)) return;
+      onDismiss();
+    };
+    const onKey = (event) => {
+      if (event.key === "Escape") onDismiss();
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [anchor, onDismiss]);
+
+  if (!ticket || !style) return null;
+
+  return createPortal(
+    <div
+      ref={menuRef}
+      style={style}
+      className="fixed z-50 w-44 overflow-hidden rounded-lg border border-[#E2E8F0] bg-white py-1 text-left shadow-lg dark:border-gray-700 dark:bg-gray-900"
     >
-      {label}
-      {active ? <span className="ml-1 opacity-80">{dir === "asc" ? "↑" : "↓"}</span> : null}
-    </button>
+      <MenuItem label="Open" onClick={() => { onDismiss(); onOpen(ticket.id); }} />
+      <MenuItem label="Assign agent" onClick={() => { onDismiss(); onAssign(ticket); }} />
+      <MenuItem label="Change priority" onClick={() => { onDismiss(); onPriority(ticket); }} />
+      <MenuItem label="Change status" onClick={() => { onDismiss(); onStatus(ticket); }} />
+      <MenuItem label="Close ticket" danger onClick={() => { onDismiss(); onClose(ticket); }} />
+    </div>,
+    document.body,
   );
 }
 
@@ -252,9 +243,7 @@ function MenuItem({ label, onClick, danger = false }) {
   return (
     <button
       type="button"
-      className={`block w-full px-3 py-2 text-left text-sm ${
-        danger ? "text-rose-600 hover:bg-rose-50" : "text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-gray-800"
-      }`}
+      className={`block w-full px-3 py-2 text-left text-sm ${danger ? "text-[#9F1239]" : "text-[#161815] dark:text-gray-200"}`}
       onClick={onClick}
     >
       {label}

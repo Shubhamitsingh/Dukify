@@ -4,12 +4,9 @@ import {
   BarChart3,
   Bell,
   Building2,
-  ClipboardCheck,
-  CreditCard,
   Factory,
   FolderTree,
   Gift,
-  Globe,
   GraduationCap,
   Headphones,
   IdCard,
@@ -20,7 +17,6 @@ import {
   LifeBuoy,
   Megaphone,
   MessageSquare,
-  PackageCheck,
   Phone,
   PackageX,
   Plug,
@@ -33,10 +29,10 @@ import {
   Stamp,
   Store,
   Tags,
+  Route,
   Truck,
   Undo2,
   UserRound,
-  Users,
   Wallet,
   Warehouse,
 } from "lucide-react";
@@ -46,11 +42,9 @@ export const navGroups = [
     label: "Command",
     items: [
       { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-      { to: "/approvals", label: "Approvals", icon: ClipboardCheck },
+      { to: "/onboarding", label: "Onboarding", icon: IdCard },
       { to: "/exceptions", label: "Exceptions", icon: AlertTriangle },
       { to: "/brands", label: "Brands", icon: Store },
-      { to: "/partners", label: "Partners", icon: Users },
-      { to: "/websites", label: "Websites", icon: Globe },
     ],
   },
   {
@@ -64,7 +58,7 @@ export const navGroups = [
   {
     label: "Supply",
     items: [
-      { to: "/suppliers", label: "Suppliers", icon: Factory },
+      { to: "/suppliers", label: "Wholesalers", icon: Factory },
       { to: "/purchasing", label: "Purchasing", icon: ShoppingCart },
       { to: "/warehouses", label: "Warehouses", icon: Warehouse },
       { to: "/inventory", label: "Inventory", icon: Layers },
@@ -75,8 +69,8 @@ export const navGroups = [
     label: "Orders",
     items: [
       { to: "/orders", label: "Orders", icon: ShoppingBag },
-      { to: "/fulfilment", label: "Fulfilment", icon: PackageCheck },
       { to: "/shipping", label: "Shipping", icon: Truck },
+      { to: "/shipping/partners", label: "Delivery partners", icon: Route },
       { to: "/ndr", label: "NDR desk", icon: PackageX },
       { to: "/private-label", label: "Private label", icon: Stamp },
       { to: "/packaging", label: "Packaging", icon: Gift },
@@ -87,14 +81,13 @@ export const navGroups = [
     label: "Commercial",
     items: [
       { to: "/customers", label: "Customers", icon: UserRound },
-      { to: "/payments", label: "Payments", icon: CreditCard },
       { to: "/finance", label: "Finance", icon: Landmark },
       { to: "/settlements", label: "Settlements", icon: Wallet },
       { to: "/marketing", label: "Marketing", icon: Megaphone },
     ],
   },
   {
-    label: "Partner success",
+    label: "Seller success",
     items: [
       { to: "/academy", label: "Academy", icon: GraduationCap },
       { to: "/notifications", label: "Notifications", icon: Bell },
@@ -108,7 +101,7 @@ export const navGroups = [
       { to: "/support/brand", label: "Brand Tickets", icon: Building2 },
       { to: "/support/customer", label: "Customer Tickets", icon: Headphones },
       { to: "/support/agents", label: "Support Agents", icon: MessageSquare },
-      { to: "/support/categories", label: "Categories", icon: FolderTree },
+      { to: "/support/categories", label: "Ticket topics", icon: FolderTree },
     ],
   },
   {

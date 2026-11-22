@@ -1,6 +1,5 @@
 import * as XLSX from "xlsx";
 import { downloadBlob } from "../catalogue";
-import { inr } from "../data";
 
 function csvEscape(value) {
   const text = value == null ? "" : String(value);
@@ -12,15 +11,24 @@ function sheetFromObjects(rows, columns) {
   return [columns.map(([, label]) => label), ...rows.map((row) => columns.map(([key]) => row[key] ?? ""))];
 }
 
-export function exportReportsCsv({ summary, brands, products, margins, filename = "dukify-reports.csv" }) {
+export function exportReportsCsv({ summary, brands, products, margins, stages = [], payments = [], returns = [], filename = "dukify-reports.csv" }) {
   const lines = [
     "Section,Metric,Value",
     `Summary,Total Brands,${summary.totalBrands}`,
     `Summary,Total Products,${summary.totalProducts}`,
     `Summary,Total Orders,${summary.totalOrders}`,
     `Summary,Paid Orders,${summary.paidOrders}`,
-    `Summary,Gross Sales,${summary.grossSales}`,
+    `Summary,Booked,${summary.grossSales}`,
+    `Summary,Net,${summary.netSales}`,
+    `Summary,Collected,${summary.collected}`,
+    `Summary,COD pending,${summary.codPending}`,
     `Summary,Refunds,${summary.refunds}`,
+    `Summary,Returns value,${summary.returnValue}`,
+    `Summary,Shipping,${summary.shippingCharges}`,
+    `Summary,Customers,${summary.customers}`,
+    `Summary,Delivered,${summary.deliveredOrders}`,
+    `Summary,NDR,${summary.ndrOrders}`,
+    `Summary,RTO,${summary.rtoOrders}`,
     "",
     "Brand,Total Orders,Delivered Orders,Gross Sales,AOV",
     ...brands.map(
@@ -49,11 +57,20 @@ export function exportReportsCsv({ summary, brands, products, margins, filename 
           .map(csvEscape)
           .join(","),
     ),
+    "",
+    "Stage,Orders,Value",
+    ...stages.map((row) => [row.stage, row.orders, row.value].map(csvEscape).join(",")),
+    "",
+    "Method,Orders,Booked,Collected",
+    ...payments.map((row) => [row.method, row.orders, row.booked, row.collected].map(csvEscape).join(",")),
+    "",
+    "Return,Brand,Order,Reason,Refund,Status",
+    ...returns.map((row) => [row.id, row.brand, row.order, row.reason, row.refund, row.status].map(csvEscape).join(",")),
   ];
   downloadBlob(filename, lines.join("\n"), "text/csv;charset=utf-8");
 }
 
-export function exportReportsXlsx({ summary, brands, products, margins, filename = "dukify-reports.xlsx" }) {
+export function exportReportsXlsx({ summary, brands, products, margins, stages = [], payments = [], returns = [], filename = "dukify-reports.xlsx" }) {
   const book = XLSX.utils.book_new();
 
   const summarySheet = XLSX.utils.aoa_to_sheet([
@@ -62,10 +79,17 @@ export function exportReportsXlsx({ summary, brands, products, margins, filename
     ["Total Products", summary.totalProducts],
     ["Total Orders", summary.totalOrders],
     ["Paid Orders", summary.paidOrders],
-    ["Gross Sales", summary.grossSales],
-    ["Gross Sales (display)", inr(summary.grossSales)],
+    ["Booked", summary.grossSales],
+    ["Net", summary.netSales],
+    ["Collected", summary.collected],
+    ["COD pending", summary.codPending],
     ["Refunds", summary.refunds],
-    ["Refunds (display)", inr(summary.refunds)],
+    ["Returns value", summary.returnValue],
+    ["Shipping", summary.shippingCharges],
+    ["Customers", summary.customers],
+    ["Delivered", summary.deliveredOrders],
+    ["NDR", summary.ndrOrders],
+    ["RTO", summary.rtoOrders],
   ]);
   XLSX.utils.book_append_sheet(book, summarySheet, "Summary");
 
@@ -106,7 +130,31 @@ export function exportReportsXlsx({ summary, brands, products, margins, filename
     ["estimatedBrandPayable", "Estimated Brand Payable"],
     ["platformGrossMargin", "Platform Gross Margin"],
   ];
-  XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet(sheetFromObjects(margins, marginCols)), "Partner Margin");
+  XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet(sheetFromObjects(margins, marginCols)), "Margin");
+  XLSX.utils.book_append_sheet(
+    book,
+    XLSX.utils.aoa_to_sheet(sheetFromObjects(stages, [["stage", "Stage"], ["orders", "Orders"], ["value", "Value"]])),
+    "Fulfilment",
+  );
+  XLSX.utils.book_append_sheet(
+    book,
+    XLSX.utils.aoa_to_sheet(sheetFromObjects(payments, [["method", "Method"], ["orders", "Orders"], ["booked", "Booked"], ["collected", "Collected"]])),
+    "Payments",
+  );
+  XLSX.utils.book_append_sheet(
+    book,
+    XLSX.utils.aoa_to_sheet(
+      sheetFromObjects(returns, [
+        ["id", "Return"],
+        ["brand", "Brand"],
+        ["order", "Order"],
+        ["reason", "Reason"],
+        ["refund", "Refund"],
+        ["status", "Status"],
+      ]),
+    ),
+    "Returns",
+  );
 
   XLSX.writeFile(book, filename);
 }

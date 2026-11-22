@@ -3,25 +3,24 @@ import { Clock3, Paperclip, SendHorizontal, StickyNote } from "lucide-react";
 import { useStore } from "../../store";
 import { formatTicketDate, initials } from "../model";
 
-/** Same sky tokens as Orders / KPIs — no new blues. */
 const CHAT = {
-  canvas: "bg-sky-50/50 dark:bg-gray-950",
-  shell: "border-sky-200 dark:border-sky-900/60",
-  header: "border-sky-200 bg-white dark:border-sky-900/60 dark:bg-gray-900",
-  label: "text-sky-700 dark:text-sky-300",
-  staffBubble: "rounded-tr-md bg-sky-600 text-white",
-  staffAvatar: "bg-sky-600 text-white",
-  brandBubble: "rounded-tl-md border border-gray-200 bg-white text-gray-800 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100",
-  brandAvatar: "bg-gray-600 text-white",
-  customerBubble: "rounded-tl-md border border-indigo-100 bg-indigo-50 text-indigo-950 dark:border-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-100",
-  customerAvatar: "bg-indigo-500 text-white",
-  internalBubble: "rounded-tr-md border border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100",
-  internalAvatar: "bg-amber-400 text-amber-950",
-  waiting: "border-violet-200 bg-violet-50 text-violet-800 dark:border-violet-900 dark:bg-violet-950/30 dark:text-violet-200",
-  send: "inline-flex items-center gap-1.5 rounded-full bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-sky-600/20 transition hover:bg-sky-700 disabled:opacity-40",
-  replyTab: "bg-sky-600 text-white",
-  noteTab: "bg-amber-500 text-white",
-  idleTab: "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300",
+  canvas: "bg-[#F7F9FC] dark:bg-gray-950",
+  shell: "border-[#E2E8F0] dark:border-gray-800",
+  header: "border-[#E2E8F0] bg-white dark:border-gray-800 dark:bg-gray-900",
+  label: "text-[#001E55] dark:text-white",
+  staffBubble: "rounded-tr-md bg-[#001E55] text-white",
+  staffAvatar: "bg-[#001E55] text-white",
+  brandBubble: "rounded-tl-md border border-[#E2E8F0] bg-white text-[#161815] dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100",
+  brandAvatar: "bg-[#334155] text-white",
+  customerBubble: "rounded-tl-md border border-[#F3D7B0] bg-[#FFF6EA] text-[#161815]",
+  customerAvatar: "bg-[#EE8802] text-white",
+  internalBubble: "rounded-tr-md border border-[#F3D7B0] bg-[#FFF6EA] text-[#9A5B00]",
+  internalAvatar: "bg-[#EE8802] text-white",
+  waiting: "border-[#F3D7B0] bg-[#FFF6EA] text-[#9A5B00]",
+  send: "inline-flex items-center gap-1.5 rounded-lg bg-[#EE8802] px-3.5 py-2 text-xs font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#001E55] disabled:opacity-40",
+  replyTab: "bg-[#001E55] text-white",
+  noteTab: "bg-[#EE8802] text-white",
+  idleTab: "text-[#64748B] ring-1 ring-[#E2E8F0]",
 };
 
 export function TicketConversation({ ticket, onReply }) {
@@ -43,10 +42,10 @@ export function TicketConversation({ ticket, onReply }) {
   };
 
   return (
-    <div className={`flex min-h-[32rem] flex-col overflow-hidden rounded-xl border shadow-[var(--app-shadow)] ${CHAT.shell} ${CHAT.canvas}`}>
+    <div className={`flex h-full min-h-0 flex-col overflow-hidden ${CHAT.canvas}`}>
       <div className={`border-b px-4 py-3 ${CHAT.header}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className={`text-[11px] font-semibold tracking-[0.12em] uppercase ${CHAT.label}`}>Conversation desk</p>
+          <p className={`text-sm font-semibold ${CHAT.label}`}>Conversation</p>
           {waiting ? (
             <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${CHAT.waiting}`}>
               <Clock3 className="h-3 w-3" />
@@ -83,13 +82,13 @@ export function TicketConversation({ ticket, onReply }) {
                 <div className={`max-w-[min(100%,28rem)] rounded-xl px-3.5 py-2.5 text-sm shadow-sm ${bubble}`}>
                   <div
                     className={`mb-1 flex flex-wrap items-center gap-2 text-[11px] ${
-                      staff && !message.internal ? "text-sky-50/90" : "opacity-70"
+                      staff && !message.internal ? "text-white/80" : "opacity-70"
                     }`}
                   >
                     <span className="font-semibold">{message.authorName}</span>
                     <span>{formatTicketDate(message.at)}</span>
                     {message.internal ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-200/90 px-1.5 py-0.5 font-semibold text-amber-950">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#EE8802] px-1.5 py-0.5 font-semibold text-white">
                         <StickyNote className="h-3 w-3" />
                         Internal
                       </span>
@@ -108,7 +107,7 @@ export function TicketConversation({ ticket, onReply }) {
         )}
       </div>
 
-      <div className={`border-t bg-white p-3 dark:bg-gray-900 ${waiting ? "border-violet-200 dark:border-violet-900" : "border-sky-200 dark:border-sky-900/60"}`}>
+      <div className={`border-t bg-white p-3 dark:bg-gray-900 ${waiting ? "border-[#F3D7B0]" : "border-[#E2E8F0] dark:border-gray-800"}`}>
         {waiting ? (
           <p className={`mb-2 rounded-xl border px-3 py-2 text-[11px] font-medium ${CHAT.waiting}`}>
             Ticket is waiting for the user — a public reply will move it back to In Progress.
@@ -117,14 +116,14 @@ export function TicketConversation({ ticket, onReply }) {
         <div className="mb-2 flex gap-2">
           <button
             type="button"
-            className={`rounded-full px-3 py-1 text-[11px] font-semibold ${!internal ? CHAT.replyTab : CHAT.idleTab}`}
+            className={`rounded-lg px-3 py-1.5 text-[11px] font-semibold ${!internal ? CHAT.replyTab : CHAT.idleTab}`}
             onClick={() => setInternal(false)}
           >
             Public reply
           </button>
           <button
             type="button"
-            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold ${internal ? CHAT.noteTab : CHAT.idleTab}`}
+            className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-[11px] font-semibold ${internal ? CHAT.noteTab : CHAT.idleTab}`}
             onClick={() => setInternal(true)}
           >
             <StickyNote className="h-3 w-3" />
@@ -132,10 +131,10 @@ export function TicketConversation({ ticket, onReply }) {
           </button>
         </div>
         <textarea
-          className={`input-field min-h-24 !rounded-xl ${
+          className={`min-h-20 w-full rounded-lg border bg-white px-3 py-2 text-sm text-[#161815] outline-none focus:ring-4 dark:bg-gray-950 dark:text-white ${
             internal
-              ? "!border-amber-300 focus:!border-amber-500 focus:!ring-amber-500/20"
-              : "!border-sky-200 focus:!border-sky-500 focus:!ring-sky-500/20"
+              ? "border-[#F3D7B0] focus:border-[#EE8802] focus:ring-[#EE8802]/15"
+              : "border-[#E2E8F0] focus:border-[#001E55] focus:ring-[#001E55]/10"
           }`}
           placeholder={internal ? "Visible only to support staff…" : "Write a reply to the requester…"}
           value={body}
@@ -144,7 +143,7 @@ export function TicketConversation({ ticket, onReply }) {
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3 py-2 text-xs font-semibold text-sky-700 hover:bg-sky-50 dark:border-sky-800 dark:bg-gray-900 dark:text-sky-300"
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-[#64748B] ring-1 ring-[#E2E8F0]"
             onClick={() => {
               const name = `evidence-${attachments.length + 1}.pdf`;
               setAttachments((current) => [...current, name]);

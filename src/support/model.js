@@ -53,7 +53,7 @@ export function filterTickets(tickets, filters = DEFAULT_FILTERS, tab = "all") {
   return (tickets || []).filter((ticket) => {
     if (tab === "brand" && ticket.requesterType !== "brand") return false;
     if (tab === "customer" && ticket.requesterType !== "customer") return false;
-    if (filters.type !== "All" && ticket.requesterType !== filters.type) return false;
+    if (tab === "all" && filters.type !== "All" && ticket.requesterType !== filters.type) return false;
     if (filters.status !== "All" && ticket.status !== filters.status) return false;
     if (filters.priority !== "All" && ticket.priority !== filters.priority) return false;
     if (filters.category !== "All" && ticket.category !== filters.category) return false;
@@ -117,14 +117,69 @@ export function formatTicketDate(value) {
   });
 }
 
+export const AGENT_TEAMS = [
+  "Brand support",
+  "Customer support",
+  "Payments & settlements",
+  "NDR / delivery",
+  "Technical",
+];
+
+export const AGENT_LANGUAGES = ["Hindi", "English", "Hinglish", "Marathi", "Bengali", "Tamil"];
+
+export const AGENT_TIMEZONES = ["Asia/Kolkata", "Asia/Dubai", "UTC"];
+
+export const AGENT_SHIFTS = ["Morning 9–5", "Evening 1–9", "Night 5–1", "Flexible"];
+
+export function emptyAgentDraft() {
+  return {
+    name: "",
+    email: "",
+    phone: "",
+    whatsapp: "",
+    timezone: "Asia/Kolkata",
+    team: "Brand support",
+    skills: [],
+    languages: ["Hindi", "English"],
+    capacity: 20,
+    shift: "Morning 9–5",
+    supervisorId: "",
+    autoAssign: true,
+    notes: "",
+    availability: "Online",
+    inviteStatus: "Not invited",
+  };
+}
+
 export function agentWorkload(agents, tickets) {
   return (agents || []).map((agent) => {
     const mine = (tickets || []).filter((ticket) => ticket.assignedTo === agent.id);
+    const openTickets = mine.filter((ticket) =>
+      ["Open", "In Progress", "Waiting for User"].includes(ticket.status),
+    ).length;
+    const capacity = Number(agent.capacity) > 0 ? Number(agent.capacity) : 20;
+    const recentTickets = [...mine]
+      .sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0))
+      .slice(0, 8);
     return {
       ...agent,
+      team: agent.team || "Brand support",
+      skills: agent.skills || [],
+      languages: agent.languages || [],
+      capacity,
+      phone: agent.phone || "",
+      whatsapp: agent.whatsapp || "",
+      timezone: agent.timezone || "Asia/Kolkata",
+      shift: agent.shift || "Flexible",
+      supervisorId: agent.supervisorId || "",
+      autoAssign: agent.autoAssign !== false,
+      notes: agent.notes || "",
+      inviteStatus: agent.inviteStatus || "Not invited",
       assignedTickets: mine.length,
-      openTickets: mine.filter((ticket) => ["Open", "In Progress", "Waiting for User"].includes(ticket.status)).length,
+      openTickets,
       resolvedTickets: mine.filter((ticket) => ticket.status === "Resolved" || ticket.status === "Closed").length,
+      atCapacity: openTickets >= capacity,
+      recentTickets,
     };
   });
 }
@@ -180,8 +235,7 @@ export function relativeTicketTime(value, now = Date.now()) {
   const hours = Math.floor(mins / 60);
   if (hours < 24) return `${hours}h ago`;
   const days = Math.floor(hours / 24);
-  if (days < 7) return `${days}d ago`;
-  return formatTicketDate(value);
+  return `${days}d ago`;
 }
 
 export function slaLabel(ticket, now = Date.now()) {

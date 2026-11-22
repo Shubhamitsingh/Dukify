@@ -70,18 +70,7 @@ export const menu = [
     id: "store",
     label: "My Store",
     icon: Store,
-    items: [
-      ["overview", "Store Overview"],
-      ["editor", "Storefront Editor"],
-      ["theme", "Theme & Appearance"],
-      ["identity", "Logo & Brand Identity"],
-      ["homepage", "Homepage Sections"],
-      ["banners", "Banners & Promotional Images"],
-      ["navigation", "Navigation & Menus"],
-      ["domain", "Domain Management"],
-      ["preview", "Store Preview"],
-      ["publish", "Publish Store"],
-    ],
+    items: [["overview", "Live storefront"]],
   },
   {
     id: "products",
@@ -228,6 +217,7 @@ export const menu = [
       ["preferences", "Notification Preferences"],
       ["bank", "Bank & Settlement Details"],
       ["legal", "Legal Documents"],
+      ["shipping", "Shipping preferences"],
     ],
   },
 ];

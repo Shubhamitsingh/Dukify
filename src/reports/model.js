@@ -124,6 +124,23 @@ export function reportSummary(db, scopedOrders, filters = DEFAULT_REPORT_FILTERS
   const gross = scopedOrders.filter(isGrossSalesOrder);
   const grossSales = gross.reduce((n, order) => n + (Number(order.value) || 0), 0);
   const refunds = scopedOrders.filter(isRefunded).reduce((n, order) => n + (Number(order.value) || 0), 0);
+  const collected = scopedOrders.filter(isPaidOrder).reduce((n, order) => n + (Number(order.value) || 0), 0);
+  const codPendingOrders = scopedOrders.filter(
+    (order) => (order.method === "COD" || paymentOf(order) === "COD") && !isCancelled(order) && !isFailedPayment(order) && !isRefunded(order),
+  );
+  const people = new Map();
+  scopedOrders.forEach((order) => {
+    const key = order.customerPhone || order.customerEmail || order.customerName || order.customer;
+    if (!key) return;
+    people.set(key, (people.get(key) || 0) + 1);
+  });
+  const scopedIds = new Set(scopedOrders.map((order) => order.id));
+  const returns = (db.returns || []).filter(
+    (row) => scopedIds.has(row.order) && (!brandFiltered || row.brand === filters.brand),
+  );
+  const shippingCharges = (db.shipments || [])
+    .filter((row) => scopedIds.has(row.order))
+    .reduce((n, row) => n + (Number(row.charge) || 0), 0);
 
   return {
     totalBrands,
@@ -131,8 +148,76 @@ export function reportSummary(db, scopedOrders, filters = DEFAULT_REPORT_FILTERS
     totalOrders,
     paidOrders,
     grossSales,
+    netSales: grossSales - refunds,
+    collected,
+    codPending: codPendingOrders.reduce((n, order) => n + (Number(order.value) || 0), 0),
+    codPendingOrders: codPendingOrders.length,
     refunds,
+    customers: people.size,
+    repeatCustomers: [...people.values()].filter((count) => count > 1).length,
+    deliveredOrders: scopedOrders.filter((order) => orderStage(order) === "Delivered").length,
+    ndrOrders: scopedOrders.filter((order) => orderStage(order) === "NDR").length,
+    rtoOrders: scopedOrders.filter((order) => orderStage(order) === "RTO").length,
+    failedOrders: scopedOrders.filter(isFailedPayment).length,
+    cancelledOrders: scopedOrders.filter(isCancelled).length,
+    returnCount: returns.length,
+    returnValue: returns.reduce((n, row) => n + (Number(row.refund) || 0), 0),
+    shippingCharges,
   };
+}
+
+const STAGES = ["Delivered", "In transit", "Not shipped", "NDR", "RTO", "Returned", "Cancelled", "Payment failed"];
+
+export function orderStage(order) {
+  if (isCancelled(order)) return "Cancelled";
+  if (isFailedPayment(order)) return "Payment failed";
+  const ship = order.shippingStatus || "";
+  if (ship === "RTO") return "RTO";
+  if (order.fulfilment === "Returned" || ship === "Returned") return "Returned";
+  if (ship === "NDR" || ship === "Delivery Failed") return "NDR";
+  if (isDelivered(order) || ship === "Delivered") return "Delivered";
+  if (ship === "In Transit" || ship === "Out for Delivery" || order.fulfilment === "Shipped") return "In transit";
+  return "Not shipped";
+}
+
+export function fulfilmentRows(scopedOrders) {
+  return STAGES.map((stage) => {
+    const orders = scopedOrders.filter((order) => orderStage(order) === stage);
+    return {
+      stage,
+      orders: orders.length,
+      value: orders.reduce((n, order) => n + (Number(order.value) || 0), 0),
+    };
+  }).filter((row) => row.orders > 0);
+}
+
+export function paymentMethodRows(scopedOrders) {
+  const grouped = {};
+  scopedOrders.forEach((order) => {
+    const method = order.method || "Unknown";
+    const row = grouped[method] || { method, orders: 0, booked: 0, collected: 0 };
+    row.orders += 1;
+    if (isGrossSalesOrder(order)) row.booked += Number(order.value) || 0;
+    if (isPaidOrder(order)) row.collected += Number(order.value) || 0;
+    grouped[method] = row;
+  });
+  return Object.values(grouped).sort((a, b) => b.booked - a.booked || a.method.localeCompare(b.method));
+}
+
+export function returnRows(db, scopedOrders, filters = DEFAULT_REPORT_FILTERS) {
+  const ids = new Set(scopedOrders.map((order) => order.id));
+  const brand = filters.brand && filters.brand !== "All" ? filters.brand : "";
+  return (db.returns || [])
+    .filter((row) => ids.has(row.order) && (!brand || row.brand === brand))
+    .map((row) => ({
+      id: row.id,
+      brand: row.brand,
+      order: row.order,
+      reason: row.reason,
+      condition: row.condition,
+      refund: Number(row.refund) || 0,
+      status: row.status,
+    }));
 }
 
 export function buildSalesTrend(scopedOrders, today) {
@@ -231,6 +316,7 @@ export function productSalesRows(db, scopedOrders) {
         product: key,
         brand: order.brand,
         sku: catalog?.sku || order.sku || "—",
+        category: catalog?.category || "—",
         unitsSold: 0,
         grossSales: 0,
         supplyCost: 0,

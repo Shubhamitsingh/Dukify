@@ -23,6 +23,26 @@ export function AccessStoreBridge({ children }) {
 
     const stripFinance = !can(PERMISSIONS.SUPPLIER_COST_VIEW);
     const stripMargin = !can(PERMISSIONS.MARGIN_VIEW);
+    const suppliers = (raw.suppliers || []).map((row) => {
+      if (!stripFinance) return row;
+      const next = { ...row };
+      delete next.internalNotes;
+      return next;
+    });
+    const purchases = (raw.purchases || []).map((row) => {
+      if (!stripFinance) return row;
+      const next = { ...row };
+      delete next.cost;
+      delete next.unitPrice;
+      return next;
+    });
+    const supplierProducts = stripFinance ? [] : raw.supplierProducts || [];
+    const supplierInvoices = (raw.supplierInvoices || []).map((row) => {
+      if (!stripFinance) return row;
+      const next = { ...row };
+      delete next.amount;
+      return next;
+    });
 
     const products = (raw.products || [])
       .filter((p) => {
@@ -73,11 +93,35 @@ export function AccessStoreBridge({ children }) {
         if (s.brand) return brandNames.has(s.brand);
         return true;
       }),
+      onlineRecons: (raw.onlineRecons || []).filter((r) => {
+        if (r.brandId) return allowsBrand(r.brandId);
+        if (r.brand) return brandNames.has(r.brand);
+        return true;
+      }),
+      codRemittances: (raw.codRemittances || []).filter((r) => {
+        if (r.brandId) return allowsBrand(r.brandId);
+        if (r.brand) return brandNames.has(r.brand);
+        return true;
+      }),
+      settlementBatches: (raw.settlementBatches || []).filter((b) => {
+        if (b.brandId) return allowsBrand(b.brandId);
+        if (b.brand) return brandNames.has(b.brand);
+        return true;
+      }),
+      settlementAdjustments: (raw.settlementAdjustments || []).filter((a) => {
+        if (a.brandId) return allowsBrand(a.brandId);
+        if (a.brand) return brandNames.has(a.brand);
+        return true;
+      }),
       partners: (raw.partners || []).filter((p) => {
         if (p.brandId) return allowsBrand(p.brandId);
         const linked = raw.brands.find((b) => b.partner === p.name);
         return linked ? brandIds.has(linked.id) : can(PERMISSIONS.BRANDS_VIEW);
       }),
+      suppliers,
+      purchases,
+      supplierProducts,
+      supplierInvoices,
     };
   }, [store.db, scopeRows, scopeOrders, allowsBrand, can]);
 
@@ -110,7 +154,9 @@ export function AccessStoreBridge({ children }) {
                 ? PERMISSIONS.CATALOG_EDIT
                 : collection === "brands"
                   ? PERMISSIONS.BRANDS_EDIT
-                  : PERMISSIONS.SETTINGS_MANAGE;
+                  : ["suppliers", "purchases", "supplierProducts", "supplierInvoices"].includes(collection)
+                    ? PERMISSIONS.PURCHASING_MANAGE
+                    : PERMISSIONS.SETTINGS_MANAGE;
         if (!can(permission, brandId ? { brandId } : {})) {
           deny(`${collection}.update`, brandId);
           return;
@@ -127,7 +173,9 @@ export function AccessStoreBridge({ children }) {
               ? PERMISSIONS.CATALOG_CREATE
               : collection === "orders"
                 ? PERMISSIONS.ORDERS_EDIT
-                : PERMISSIONS.SETTINGS_MANAGE;
+                : ["suppliers", "purchases", "supplierProducts", "supplierInvoices"].includes(collection)
+                  ? PERMISSIONS.PURCHASING_MANAGE
+                  : PERMISSIONS.SETTINGS_MANAGE;
         if (!can(permission, brandId ? { brandId } : {})) {
           deny(`${collection}.create`, brandId);
           return null;

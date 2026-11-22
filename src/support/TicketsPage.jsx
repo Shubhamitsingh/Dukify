@@ -1,14 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { Download, Plus } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { downloadBlob } from "../catalogue";
-import { SoftButton } from "../ui";
 import { AssignAgentModal } from "./components/AssignAgentModal";
 import { CreateTicketModal } from "./components/CreateTicketModal";
 import { TicketDataTable } from "./components/TicketDataTable";
 import { TicketFilters } from "./components/TicketFilters";
-import { TicketStatsCards } from "./components/TicketStatsCards";
-import { TicketTabs } from "./components/TicketTabs";
 import { useSupportActions } from "./hooks";
 import {
   DEFAULT_FILTERS,
@@ -20,12 +16,29 @@ import {
   ticketStats,
 } from "./model";
 
-const STATUS_FILTER_MAP = {
-  open: "Open",
-  inProgress: "In Progress",
-  waiting: "Waiting for User",
-  resolved: "Resolved",
-  overdue: "Overdue",
+const STATUS_CHIPS = ["All", "Open", "In Progress", "Waiting for User", "Resolved", "Closed", "Overdue"];
+
+const chip =
+  "rounded-lg px-3 py-1.5 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802]";
+
+const CHIP_IDLE = {
+  All: "text-[#64748B] ring-1 ring-[#E2E8F0] hover:bg-[#F7F9FC]",
+  Open: "text-[#9A5B00] ring-1 ring-[#F3D7B0] hover:bg-[#FFF6EA]",
+  "In Progress": "text-[#001E55] ring-1 ring-[#C9D6EC] hover:bg-[#E8EEF8]",
+  "Waiting for User": "text-[#9A5B00] ring-1 ring-[#EE8802] hover:bg-[#FFF6EA]",
+  Resolved: "text-[#166534] ring-1 ring-[#C6E8D0] hover:bg-[#E8F6EC]",
+  Closed: "text-[#64748B] ring-1 ring-[#D5DDE8] hover:bg-[#F7F9FC]",
+  Overdue: "text-[#9F1239] ring-1 ring-[#F6D0D0] hover:bg-[#FDECEC]",
+};
+
+const CHIP_ON = {
+  All: "bg-[#001E55] text-white",
+  Open: "bg-[#EE8802] text-white",
+  "In Progress": "bg-[#001E55] text-white",
+  "Waiting for User": "bg-[#9A5B00] text-white",
+  Resolved: "bg-[#166534] text-white",
+  Closed: "bg-[#64748B] text-white",
+  Overdue: "bg-[#9F1239] text-white",
 };
 
 export function TicketsPage({ initialTab = "all" }) {
@@ -65,19 +78,9 @@ export function TicketsPage({ initialTab = "all" }) {
 
   const sorted = useMemo(() => sortTickets(scoped, sortKey, sortDir), [scoped, sortKey, sortDir]);
   const pageData = useMemo(() => paginate(sorted, page, pageSize), [sorted, page, pageSize]);
-  const stats = useMemo(
-    () => ticketStats(filterTickets(tickets, DEFAULT_FILTERS, tab === "all" ? "all" : tab)),
-    [tickets, tab],
-  );
-
-  const counts = useMemo(
-    () => ({
-      all: tickets.length,
-      brand: tickets.filter((row) => row.requesterType === "brand").length,
-      customer: tickets.filter((row) => row.requesterType === "customer").length,
-    }),
-    [tickets],
-  );
+  const desk = useMemo(() => filterTickets(tickets, DEFAULT_FILTERS, tab), [tickets, tab]);
+  const stats = useMemo(() => ticketStats(desk), [desk]);
+  const closedCount = useMemo(() => desk.filter((row) => row.status === "Closed").length, [desk]);
 
   useEffect(() => {
     if (pageData.page !== page) setPage(pageData.page);
@@ -126,87 +129,79 @@ export function TicketsPage({ initialTab = "all" }) {
     downloadBlob(`dukify-tickets-${tab}.csv`, [header.join(","), ...lines].join("\n"), "text/csv;charset=utf-8");
   };
 
-  return (
-    <div className="space-y-4">
-      <TicketStatsCards
-        stats={stats}
-        activeStatus={overdueOnly ? "Overdue" : filters.status}
-        onStatusClick={(key) => {
-          setPage(1);
-          if (key === "overdue") {
-            setOverdueOnly((value) => !value);
-            setFilters({ ...filters, status: "All" });
-            return;
-          }
-          if (key === "all") {
-            setOverdueOnly(false);
-            setFilters({ ...filters, status: "All" });
-            return;
-          }
-          setOverdueOnly(false);
-          const status = STATUS_FILTER_MAP[key];
-          setFilters({
-            ...filters,
-            status: filters.status === status ? "All" : status,
-          });
-        }}
-      />
+  const statusCount = (item) => {
+    if (item === "All") return desk.length;
+    if (item === "Overdue") return stats.overdue;
+    if (item === "Closed") return closedCount;
+    if (item === "Open") return stats.open;
+    if (item === "In Progress") return stats.inProgress;
+    if (item === "Waiting for User") return stats.waiting;
+    if (item === "Resolved") return stats.resolved;
+    return 0;
+  };
 
-      <div className="space-y-3 rounded-xl border border-sky-200/80 bg-white p-3 shadow-[var(--app-shadow)] dark:border-sky-900/60 dark:bg-gray-900 sm:p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <TicketTabs
-            active={tab}
-            counts={counts}
-            onChange={(next) => {
-              setTab(next);
-              setPage(1);
-              navigate(next === "all" ? "/support" : `/support/${next}`);
-            }}
-          />
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
-            <SoftButton onClick={exportCsv}>
-              <Download className="h-3.5 w-3.5" />
-              Export
-            </SoftButton>
-            <button
-              type="button"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-sky-600/20 hover:bg-sky-700"
-              onClick={() => setCreating(true)}
-            >
-              <Plus className="h-3.5 w-3.5" />
-              Create ticket
-            </button>
-          </div>
+  const selectStatus = (item) => {
+    setPage(1);
+    if (item === "Overdue") {
+      setOverdueOnly(true);
+      setFilters({ ...filters, status: "All" });
+      return;
+    }
+    setOverdueOnly(false);
+    setFilters({ ...filters, status: item === "All" ? "All" : item });
+  };
+
+  return (
+    <section>
+      <h2 className="sr-only">{tab === "customer" ? "Customer tickets" : tab === "brand" ? "Brand tickets" : "All tickets"}</h2>
+      <div className="mb-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by status">
+          {STATUS_CHIPS.map((item) => {
+            const selected = item === "Overdue" ? overdueOnly : !overdueOnly && (item === "All" ? filters.status === "All" : filters.status === item);
+            return (
+              <button
+                key={item}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => selectStatus(item)}
+                className={`${chip} ${selected ? CHIP_ON[item] : CHIP_IDLE[item]}`}
+              >
+                {item === "In Progress" ? "In progress" : item === "Waiting for User" ? "Waiting" : item}
+                <span className={`ml-1.5 tabular-nums ${selected ? "text-white/80" : "text-[#94A3B8]"}`}>{statusCount(item)}</span>
+              </button>
+            );
+          })}
         </div>
-        <TicketFilters
-          filters={filters}
-          agents={agents}
-          categories={categories}
-          resultCount={scoped.length}
-          onChange={(next) => {
-            setFilters(next);
-            setOverdueOnly(false);
-            setPage(1);
-          }}
-          onClear={() => {
-            setFilters(DEFAULT_FILTERS);
-            setOverdueOnly(false);
-            setPage(1);
-          }}
-        />
-        {overdueOnly ? (
+        <div className="flex shrink-0 gap-2">
+          <button type="button" className={`${chip} text-[#64748B] ring-1 ring-[#E2E8F0]`} onClick={exportCsv}>
+            CSV
+          </button>
           <button
             type="button"
-            className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-800 ring-1 ring-rose-200"
-            onClick={() => {
-              setOverdueOnly(false);
-              setPage(1);
-            }}
+            className="rounded-lg bg-[#001E55] px-3 py-1.5 text-xs font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802]"
+            onClick={() => setCreating(true)}
           >
-            Overdue SLA only ×
+            Create ticket
           </button>
-        ) : null}
+        </div>
       </div>
+      <TicketFilters
+        filters={filters}
+        agents={agents}
+        categories={categories}
+        scope={tab}
+        onChange={(next) => {
+          setFilters(next);
+          if (next.status !== filters.status) setOverdueOnly(false);
+          setPage(1);
+        }}
+        onClear={() => {
+          setFilters(DEFAULT_FILTERS);
+          setOverdueOnly(false);
+          setPage(1);
+        }}
+      />
 
       <TicketDataTable
         rows={pageData.rows}
@@ -240,6 +235,7 @@ export function TicketsPage({ initialTab = "all" }) {
 
       {creating ? (
         <CreateTicketModal
+          initialType={tab === "customer" ? "customer" : "brand"}
           brands={db.brands}
           agents={agents}
           categories={categories}
@@ -276,6 +272,6 @@ export function TicketsPage({ initialTab = "all" }) {
           }}
         />
       ) : null}
-    </div>
+    </section>
   );
 }

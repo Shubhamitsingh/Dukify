@@ -169,11 +169,11 @@ body {
 .app-rail {
   background: var(--app-navy);
   border: none;
-  /* Same radius as .app-main; inset so all four corners show */
-  top: 8px;
-  bottom: 8px;
-  left: 8px;
-  border-radius: var(--app-radius);
+  /* Same top gap as workspace/topbar; flush left + bottom; soft top-right only */
+  top: 0.5rem;
+  bottom: 0;
+  left: 0;
+  border-radius: 0 var(--app-radius) 0 0;
   color: #ffffff;
   box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
 }
@@ -210,7 +210,7 @@ body {
     bottom: 0;
     left: 0;
     border: none;
-    border-radius: 1rem;
+    border-radius: 0;
     box-shadow: none;
   }
 

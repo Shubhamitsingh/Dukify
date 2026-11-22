@@ -42,7 +42,6 @@ export function FinancePage() {
     return filterLedger(rows, filters);
   }, [ledger, tab, filters]);
 
-  // Tab metrics: only extras not already on the top summary strip
   const collectionMetrics = useMemo(() => {
     const rows = filterLedger(
       ledger.filter((row) => tabScopedTypes("collections").includes(row.type)),
@@ -73,33 +72,25 @@ export function FinancePage() {
   const openOrder = (id) => navigate(`/orders?record=${id}`);
 
   return (
-    <div className="space-y-5">
-      <PageHead
-        title="Finance"
-        description="Platform-wide money view across brands — sales, collections, settlements, expenses and refunds stay separate."
-      />
-
-      <FinanceSummaryCards summary={summary} />
-
+    <div className="space-y-4">
       <div className="space-y-3">
-        <FinanceTabs active={tab} onChange={setTab} />
-
-        {tab !== "expenses" ? (
-          <FinanceFilters
-            filters={filters}
-            brands={db.brands}
-            resultCount={scoped.length}
-            onChange={setFilters}
-            onClear={() => setFilters(DEFAULT_FILTERS)}
-          />
-        ) : (
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-gray-200/80 bg-white px-3 py-3 shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-800">
-            <label className="min-w-[180px]">
-              <span className="mb-1 block text-[11px] font-medium text-gray-500">Brand (summary cards)</span>
+        <PageHead
+          title="Finance"
+          action={
+            tab !== "expenses" ? (
+              <FinanceFilters
+                filters={filters}
+                brands={db.brands}
+                resultCount={scoped.length}
+                onChange={setFilters}
+                onClear={() => setFilters(DEFAULT_FILTERS)}
+              />
+            ) : (
               <select
-                className="input-field"
+                className="h-8 rounded-lg border border-gray-200 bg-white px-2 text-xs outline-none focus:border-leaf-500 focus:ring-2 focus:ring-leaf-500/15 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                 value={filters.brand}
                 onChange={(event) => setFilters((current) => ({ ...current, brand: event.target.value }))}
+                aria-label="Brand for summary cards"
               >
                 <option value="All">All brands</option>
                 {db.brands.map((brand) => (
@@ -108,11 +99,13 @@ export function FinancePage() {
                   </option>
                 ))}
               </select>
-            </label>
-            <p className="pt-4 text-xs text-gray-500">Expense ledger stays platform-wide.</p>
-          </div>
-        )}
+            )
+          }
+        />
+        <FinanceTabs active={tab} onChange={setTab} />
       </div>
+
+      <FinanceSummaryCards summary={summary} />
 
       {tab === "collections" ? (
         <div className="space-y-3">

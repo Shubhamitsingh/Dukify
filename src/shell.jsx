@@ -135,10 +135,14 @@ export function Shell({ children, onLogout, dark, onToggleDark }) {
     const products = db.products
       .filter((product) => `${product.name} ${product.sku} ${product.barcode || ""}`.toLowerCase().includes(needle))
       .map((product) => ({ kind: "Product", label: product.name, to: "/products", record: product.id }));
-    const partners = canPath("/partners")
+    const partners = canPath("/brands")
       ? db.partners
           .filter((partner) => partner.name.toLowerCase().includes(needle))
-          .map((partner) => ({ kind: "Partner", label: partner.name, to: "/partners", record: partner.id }))
+          .map((partner) => {
+            const brand = db.brands.find((item) => item.name === partner.brand || item.partner === partner.name);
+            return brand ? { kind: "Seller", label: `${partner.name} · ${brand.name}`, to: "/brands", record: brand.id } : null;
+          })
+          .filter(Boolean)
       : [];
     const shipments = db.shipments
       .filter((row) => `${row.awb} ${row.order}`.toLowerCase().includes(needle))
@@ -160,8 +164,7 @@ export function Shell({ children, onLogout, dark, onToggleDark }) {
   }, [canPath, db.brands, db.orders, db.partners, db.products, db.shipments, db.tickets, query, visibleNavGroups]);
 
   const width = collapsed ? 64 : 220;
-  const railGap = 0;
-  const workspacePad = width + 16;
+  const workspacePad = width + 12;
 
   return (
     <div className="app-shell">
@@ -172,11 +175,15 @@ export function Shell({ children, onLogout, dark, onToggleDark }) {
         style={{ width }}
       >
         <div className="flex h-14 shrink-0 items-center gap-1 px-2.5">
-          <div className="flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden pl-2">
             {collapsed ? (
-              <img src="/logo/logo-dukify.png" alt="Dukify" className="h-9 w-9 shrink-0 object-contain" />
+              <img src="/logo/logo-dukify.png" alt="Dukify" className="h-9 w-9 shrink-0 object-contain transition-opacity duration-300" />
             ) : (
-              <img src="/logo/logo-ducku-light.png" alt="Dukify" className="h-8 w-auto max-w-[9.5rem] object-contain object-left" />
+              <img
+                src="/logo/logo-ducku-light.png"
+                alt="Dukify"
+                className="h-8 w-auto max-w-[9.5rem] object-contain object-left transition-all duration-300 ease-out"
+              />
             )}
           </div>
           <button
@@ -215,7 +222,7 @@ export function Shell({ children, onLogout, dark, onToggleDark }) {
                 key={item.to}
                 to={item.to}
                 title={item.label}
-                end={item.to === "/support"}
+                end={item.to === "/support" || item.to === "/shipping"}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) => {
                   const supportActive = item.to.startsWith("/support")
@@ -262,17 +269,37 @@ export function Shell({ children, onLogout, dark, onToggleDark }) {
               alt="Dukify"
               className="h-7 w-auto max-w-[7.25rem] shrink-0 object-contain object-left lg:hidden"
             />
-            <p className="hidden min-w-0 truncate text-sm font-bold tracking-tight sm:text-lg lg:block">
-              {(() => {
-                const { when, name } = dayGreeting(principal?.name || roleLabel || "there");
-                return (
-                  <>
-                    <span className="text-gray-900 dark:text-white">{when}, </span>
-                    <span className="font-semibold text-gray-900 dark:text-white">{name}</span>
-                  </>
-                );
-              })()}
-            </p>
+            {/* Desktop: rail collapse → Dukify appears in topbar (greeting fades out) */}
+            <div className="relative hidden h-8 min-w-0 flex-1 overflow-hidden lg:block">
+              <img
+                src="/logo/logo-ducku-2.png"
+                alt="Dukify"
+                aria-hidden={!collapsed}
+                className={`absolute inset-y-0 left-0 my-auto h-7 w-auto max-w-[9rem] object-contain object-left transition-all duration-300 ease-out ${
+                  collapsed
+                    ? "translate-x-0 opacity-100"
+                    : "pointer-events-none -translate-x-3 opacity-0"
+                }`}
+              />
+              <p
+                aria-hidden={collapsed}
+                className={`absolute inset-y-0 left-0 my-auto max-w-full truncate text-sm font-bold tracking-tight transition-all duration-300 ease-out sm:text-lg ${
+                  collapsed
+                    ? "pointer-events-none translate-x-3 opacity-0"
+                    : "translate-x-0 opacity-100"
+                }`}
+              >
+                {(() => {
+                  const { when, name } = dayGreeting(principal?.name || roleLabel || "there");
+                  return (
+                    <>
+                      <span className="text-gray-900 dark:text-white">{when}, </span>
+                      <span className="font-semibold text-gray-900 dark:text-white">{name}</span>
+                    </>
+                  );
+                })()}
+              </p>
+            </div>
           </div>
 
           <div

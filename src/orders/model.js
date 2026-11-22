@@ -60,7 +60,10 @@ export function shippingOf(order, shipment) {
   if (shipment?.status === "NDR") return "NDR";
   if (shipment?.status === "RTO") return "RTO";
   if (shipment?.status === "Delivered") return "Delivered";
-  if (shipment?.status === "In transit") return "In Transit";
+  if (shipment?.status === "In transit" || shipment?.status === "In Transit") return "In Transit";
+  if (shipment?.status === "Out for delivery" || shipment?.status === "Out for Delivery") return "Out for Delivery";
+  if (shipment?.status === "Label ready") return "Label Generated";
+  if (shipment?.status === "Picked up") return "Picked Up";
   if (shipment?.status === "Exception") return "Delivery Failed";
   const map = {
     "Not shipped": "Not Assigned",

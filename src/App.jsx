@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import { LandingPage } from "./LandingPage";
 import { PublicSupportPage } from "./demoRequests";
+import { ApplyPage } from "./onboarding/ApplyPage";
 import { Login } from "./login";
 import { BrandApp, BrandStoreProvider } from "./brand";
 import { SuperAdminApp } from "./SuperAdminApp";
@@ -16,14 +16,18 @@ export default function App({ session, dark, onLogin, onLogout, onToggleDark }) 
     navigate(homeForRole(next.role), { replace: true });
   };
 
-  // Guests: landing at /, dedicated white login page at /login
+  if (location.pathname === "/brand/apply") {
+    return <ApplyPage />;
+  }
+
+  // Platform app only — marketing landing lives in a separate site
   if (!session) {
     return (
       <Routes>
-        <Route path="/" element={<LandingPage />} />
+        <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/support" element={<PublicSupportPage />} />
         <Route path="/login" element={<Login onSuccess={handleLogin} />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     );
   }
@@ -34,7 +38,7 @@ export default function App({ session, dark, onLogin, onLogout, onToggleDark }) 
 
   const handleLogout = () => {
     onLogout();
-    navigate("/", { replace: true });
+    navigate("/login", { replace: true });
   };
 
   return (
@@ -54,7 +58,7 @@ export default function App({ session, dark, onLogin, onLogout, onToggleDark }) 
           <SuperAdminApp onLogout={handleLogout} dark={dark} onToggleDark={onToggleDark} />
         )
       ) : (
-        <Navigate to="/" replace />
+        <Navigate to="/login" replace />
       )}
     </AccessProvider>
   );

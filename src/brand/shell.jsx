@@ -152,7 +152,7 @@ export default function Shell({ children, session, dark, onToggleDark, onLogout 
   const desktopWidth = collapsed ? 64 : 220;
   const drawerWidth = mobileOpen ? 260 : desktopWidth;
   const railGap = 0;
-  const workspacePad = desktopWidth + 16;
+  const workspacePad = desktopWidth + 12;
   const mark = (brand.name || "B").slice(0, 1).toUpperCase();
   const crumbs = findCrumb(location.pathname);
 
@@ -649,7 +649,7 @@ function ProfileMenu({
         onClick={() => {
           setProfileOpen(false);
           onLogout();
-          navigate("/", { replace: true });
+          navigate("/login", { replace: true });
         }}
       >
         <LogOut className="h-4 w-4" />

@@ -1,7 +1,10 @@
 import { REPORT_PERIODS } from "../model";
 
-export function ReportFilters({ filters, brands, orderCount, onChange, onReset }) {
-  const set = (key) => (event) => onChange({ ...filters, [key]: event.target.value });
+const chip =
+  "rounded-lg px-3 py-1.5 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802]";
+
+export function ReportFilters({ filters, brands, orderCount, onChange, onReset, actions }) {
+  const set = (key, value) => onChange({ ...filters, [key]: value });
   const dirty =
     filters.period !== "all" ||
     filters.brand !== "All" ||
@@ -9,55 +12,74 @@ export function ReportFilters({ filters, brands, orderCount, onChange, onReset }
     Boolean(filters.customTo);
 
   return (
-    <div className="rounded-xl border border-gray-200/80 bg-white p-3 shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-800">
-      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-        <label>
-          <span className="mb-1 block text-[11px] font-medium text-gray-500">Date range</span>
-          <select className="input-field" value={filters.period} onChange={set("period")}>
-            {REPORT_PERIODS.map((period) => (
-              <option key={period.id} value={period.id}>
+    <div className="mb-4">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Date range">
+          {REPORT_PERIODS.map((period) => {
+            const selected = filters.period === period.id;
+            return (
+              <button
+                key={period.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => set("period", period.id)}
+                className={`${chip} ${selected ? "bg-[#001E55] text-white" : "text-[#64748B] ring-1 ring-[#E2E8F0] hover:bg-[#F7F9FC] dark:ring-gray-700 dark:hover:bg-gray-800"}`}
+              >
                 {period.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span className="mb-1 block text-[11px] font-medium text-gray-500">Brand</span>
-          <select className="input-field" value={filters.brand} onChange={set("brand")}>
-            <option value="All">All Brands</option>
-            {brands.map((brand) => (
-              <option key={brand.id} value={brand.name}>
-                {brand.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        {filters.period === "custom" ? (
-          <>
-            <label>
-              <span className="mb-1 block text-[11px] font-medium text-gray-500">From</span>
-              <input type="date" className="input-field" value={filters.customFrom} onChange={set("customFrom")} />
-            </label>
-            <label>
-              <span className="mb-1 block text-[11px] font-medium text-gray-500">To</span>
-              <input type="date" className="input-field" value={filters.customTo} onChange={set("customTo")} />
-            </label>
-          </>
-        ) : null}
+              </button>
+            );
+          })}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="text-xs font-medium text-[#64748B]">
+            <span className="sr-only">Brand</span>
+            <select
+              className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#001E55] outline-none focus:border-[#EE8802] focus:ring-4 focus:ring-[#EE8802]/15 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+              value={filters.brand}
+              onChange={(event) => set("brand", event.target.value)}
+            >
+              <option value="All">All brands</option>
+              {brands.map((brand) => (
+                <option key={brand.id} value={brand.name}>
+                  {brand.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <span className="text-xs text-[#64748B]">
+            <span className="font-semibold tabular-nums text-[#001E55] dark:text-white">{orderCount}</span> orders
+          </span>
+          {dirty ? (
+            <button type="button" className={`${chip} text-[#64748B] ring-1 ring-[#E2E8F0]`} onClick={onReset}>
+              Reset
+            </button>
+          ) : null}
+          {actions}
+        </div>
       </div>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-3 dark:border-gray-700">
-        <p className="text-xs text-gray-500">
-          Showing <span className="font-semibold text-gray-800 dark:text-gray-200">{orderCount}</span> orders in range
-        </p>
-        <button
-          type="button"
-          className="text-xs font-semibold text-leaf-700 hover:text-leaf-800 disabled:cursor-not-allowed disabled:opacity-40"
-          disabled={!dirty}
-          onClick={onReset}
-        >
-          Reset Filters
-        </button>
-      </div>
+      {filters.period === "custom" ? (
+        <div className="mt-3 flex flex-wrap gap-2">
+          <label className="text-xs font-medium text-[#64748B]">
+            From
+            <input
+              type="date"
+              className="ml-2 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-sm text-[#001E55] outline-none focus:border-[#EE8802] dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+              value={filters.customFrom}
+              onChange={(event) => set("customFrom", event.target.value)}
+            />
+          </label>
+          <label className="text-xs font-medium text-[#64748B]">
+            To
+            <input
+              type="date"
+              className="ml-2 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-sm text-[#001E55] outline-none focus:border-[#EE8802] dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+              value={filters.customTo}
+              onChange={(event) => set("customTo", event.target.value)}
+            />
+          </label>
+        </div>
+      ) : null}
     </div>
   );
 }

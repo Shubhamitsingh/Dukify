@@ -1,7 +1,11 @@
 export function PageHead({ title, description, action, eyebrow }) {
   return (
-    <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-      <div className="min-w-0">
+    <div
+      className={`mb-3 flex flex-col gap-2 sm:flex-row sm:justify-between ${
+        description ? "sm:items-start" : "sm:items-center"
+      }`}
+    >
+      <div className="min-w-0 shrink-0">
         {eyebrow ? (
           <p className="mb-1 text-[11px] font-semibold tracking-[0.16em] text-leaf-600 uppercase dark:text-leaf-300">
             {eyebrow}
@@ -14,7 +18,7 @@ export function PageHead({ title, description, action, eyebrow }) {
           <p className="mt-1 max-w-3xl text-sm leading-5 text-gray-500 dark:text-gray-400">{description}</p>
         ) : null}
       </div>
-      {action ? <div className="flex shrink-0 flex-wrap items-center gap-2">{action}</div> : null}
+      {action ? <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2 sm:pl-4">{action}</div> : null}
     </div>
   );
 }
@@ -148,6 +152,10 @@ const pillTone = {
   Received: "bg-sky-50 text-sky-800",
   Shipped: "bg-sky-50 text-sky-800",
   "In transit": "bg-sky-50 text-sky-800",
+  "Out for delivery": "bg-sky-50 text-sky-800",
+  "Label ready": "bg-amber-50 text-amber-800",
+  "Picked up": "bg-sky-50 text-sky-800",
+  Exception: "bg-rose-50 text-rose-800",
   Pending: "bg-amber-50 text-amber-800",
   "Pending approval": "bg-amber-50 text-amber-800",
   "COD pending": "bg-amber-50 text-amber-800",
@@ -182,6 +190,17 @@ const pillTone = {
   RTO: "bg-rose-50 text-rose-800",
   "On hold": "bg-rose-50 text-rose-800",
   Low: "bg-rose-50 text-rose-800",
+  Available: "bg-emerald-50 text-emerald-800",
+  "Nothing to settle": "bg-gray-100 text-gray-700",
+  "Pending review": "bg-amber-50 text-amber-800",
+  "Payment pending": "bg-amber-50 text-amber-800",
+  "Gateway settlement pending": "bg-amber-50 text-amber-800",
+  Reconciled: "bg-emerald-50 text-emerald-800",
+  "Awaiting delivery": "bg-amber-50 text-amber-800",
+  "Courier remittance pending": "bg-amber-50 text-amber-800",
+  "Pending approval": "bg-amber-50 text-amber-800",
+  Rejected: "bg-rose-50 text-rose-800",
+  None: "bg-gray-100 text-gray-600",
 };
 
 export function Status({ value }) {
@@ -306,18 +325,27 @@ export function DrawerShell({ title, onClose, children, footer, eyebrow = "Recor
   );
 }
 
-export function ModalShell({ title, onClose, children, footer, eyebrow = "New record", align = "left", size = "lg", className = "" }) {
-  const width = size === "md" ? "max-w-xl" : size === "sm" ? "max-w-lg" : "max-w-3xl";
+export function ModalShell({ title, onClose, children, footer, eyebrow = "New record", align = "left", size = "lg", className = "", flush = false }) {
+  const width =
+    size === "sm" ? "max-w-lg" : size === "md" ? "max-w-xl" : size === "xl" ? "max-w-5xl" : size === "2xl" ? "max-w-6xl" : "max-w-3xl";
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/30 p-3 sm:p-6" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
-        className={`flex max-h-[min(90vh,720px)] w-full ${width} flex-col overflow-hidden rounded-xl border border-gray-200/80 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-950 ${className}`}
+        className={`flex max-h-[min(92vh,820px)] w-full ${width} flex-col overflow-hidden rounded-xl border border-gray-200/80 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-950 ${className}`}
         onClick={(event) => event.stopPropagation()}
       >
         <RecordChrome title={title} onClose={onClose} eyebrow={eyebrow} align={align} />
-        <div className="min-h-0 flex-1 overflow-y-auto bg-white p-5 sm:p-6 dark:bg-gray-950">{children}</div>
+        <div
+          className={
+            flush
+              ? "flex min-h-0 flex-1 flex-col overflow-hidden bg-white dark:bg-gray-950"
+              : "min-h-0 flex-1 overflow-y-auto bg-white p-5 sm:p-6 dark:bg-gray-950"
+          }
+        >
+          {children}
+        </div>
         {footer ? (
           <div className="border-t border-gray-100 bg-white px-5 py-4 sm:px-6 dark:border-gray-800 dark:bg-gray-950">{footer}</div>
         ) : null}
