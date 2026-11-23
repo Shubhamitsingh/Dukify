@@ -6,6 +6,7 @@ import {
   LEGACY_PAYMENT_TO_OMS,
   OMS_TO_LEGACY_FULFILMENT,
   OMS_TO_LEGACY_PAYMENT,
+  PIPELINE,
   SUMMARY_CARDS,
 } from "./constants";
 import { getShipTo } from "./print";
@@ -158,6 +159,67 @@ export function needsAttention(order, fulfillmentStatus, paymentStatus, shipping
   return false;
 }
 
+/** One portal stage per order. Later stages win so a delivered order is not also "in transit". */
+export function pipelineOf(order) {
+  const ful = fulfillmentOf(order);
+  const ship = order.shippingStatus || shippingOf(order);
+  if (ful === "Cancelled") return "cancelled";
+  if (ful === "Returned" || ship === "RTO") return "returned";
+  if (ful === "Delivered" || ship === "Delivered") return "delivered";
+  if (ship === "Out for Delivery") return "out";
+  if (ship === "In Transit" || ful === "Shipped") return "transit";
+  if (
+    ful === "Ready to Ship" ||
+    ship === "Label Generated" ||
+    ship === "Pickup Scheduled" ||
+    ship === "Picked Up"
+  ) {
+    return "pickup";
+  }
+  if (ful === "Processing" || ful === "Confirmed") return "processed";
+  if (ful === "New") return "new";
+  return "other";
+}
+
+export function pipelineCounts(orders) {
+  const counts = Object.fromEntries(PIPELINE.map((stage) => [stage.id, 0]));
+  orders.forEach((order) => {
+    const stage = pipelineOf(order);
+    if (counts[stage] != null) counts[stage] += 1;
+  });
+  return counts;
+}
+
+function hasIncompleteAddress(order) {
+  const ship = order.shipTo || {};
+  const line = `${ship.line1 || ""} ${ship.city || ""} ${ship.pincode || ""} ${order.address || ""}`.trim();
+  return line.length < 8 || !/\d{5,6}/.test(line);
+}
+
+export function matchesQueue(order, queue) {
+  if (!queue || queue === "all") return true;
+  const ful = fulfillmentOf(order);
+  const ship = order.shippingStatus || shippingOf(order);
+  const pay = paymentOf(order);
+  if (queue === "payment") return ["Failed", "Pending"].includes(pay);
+  if (queue === "address") return hasIncompleteAddress(order);
+  if (queue === "customer") return !(order.customerEmail || "").trim() || !(order.customerPhone || "").trim();
+  if (queue === "pickup") return pipelineOf(order) === "pickup";
+  if (queue === "shipping") return ["In Transit", "Out for Delivery", "Picked Up"].includes(ship) || ful === "Shipped";
+  if (queue === "risk") return Boolean(order.needsAttention) || ["NDR", "RTO", "Delivery Failed"].includes(ship);
+  if (queue === "hold") return ful === "On Hold";
+  if (queue === "returns") return ful === "Returned" || ship === "RTO";
+  return true;
+}
+
+export function queueCounts(orders) {
+  const counts = { all: orders.length };
+  ["payment", "address", "customer", "shipping", "pickup", "risk", "hold", "returns"].forEach((id) => {
+    counts[id] = orders.filter((order) => matchesQueue(order, id)).length;
+  });
+  return counts;
+}
+
 export function enrichOrders(db) {
   return (db.orders || []).map((order) =>
     normalizeOrder(order, { brands: db.brands, shipments: db.shipments, customers: db.customers }),
@@ -193,12 +255,19 @@ export function filterOmsOrders(orders, filters, today) {
       if (!matchesAttention(order, filters.attention)) return false;
     }
     if (!needle) return true;
+    const field = filters.searchField || "all";
+    if (field === "id") return String(order.id || "").toLowerCase().includes(needle);
+    if (field === "customer") return String(order.customerName || order.customer || "").toLowerCase().includes(needle);
+    if (field === "email") return String(order.customerEmail || "").toLowerCase().includes(needle);
+    if (field === "phone") return String(order.customerPhone || "").toLowerCase().includes(needle);
+    if (field === "awb") return String(order.awb || "").toLowerCase().includes(needle);
     const hay = [
       order.id,
       order.brand,
       order.customer,
       order.customerName,
       order.customerPhone,
+      order.customerEmail,
       order.product,
       order.sku,
       order.awb,
@@ -324,14 +393,17 @@ export function applyOrderAction(order, actionId, payload = {}) {
     case "assign_courier":
       next.courier = payload.courier || "Shiprocket";
       next.pickupLocationId = payload.pickupLocationId || next.pickupLocationId || "WH-01";
+      next.pickupLocation =
+        payload.pickupLocationId === "WH-02" ? "Returns bay" : next.pickupLocation || "Central warehouse";
       note("Courier Selected", `${next.courier} assigned (mock — no live booking)`);
       break;
     case "generate_awb":
       if (!next.courier) next.courier = "Shiprocket";
-      next.awb = next.awb || `MOCK-${next.id.replace(/\D/g, "")}${Math.floor(Math.random() * 90 + 10)}`;
+      // Demo sample only — never treat as a live courier AWB / tracking id
+      next.awb = next.awb || `MOCK${String(next.id).replace(/\D/g, "")}`;
       next.shippingStatus = "Label Generated";
       next.delivery = "Label ready";
-      note("AWB Generated", `${next.awb} (mock label — not a live courier AWB)`);
+      note("Mock AWB sample", `${next.awb} — UI demo only. Official AWB must come from courier API.`);
       break;
     case "schedule_pickup":
       next.shippingStatus = "Pickup Scheduled";

@@ -1,46 +1,30 @@
-import { Box, CheckCircle2, Package, PackageCheck, Truck, Warehouse } from "lucide-react";
-import { SUMMARY_CARDS } from "../constants";
+import { Info } from "lucide-react";
+import { PIPELINE } from "../constants";
 
-const ICONS = {
-  total: Box,
-  new: Package,
-  processing: Warehouse,
-  ready: PackageCheck,
-  transit: Truck,
-  delivered: CheckCircle2,
-};
-
-export function OrderSummaryCards({ counts, total, active, onSelect }) {
+export function OrderSummaryCards({ counts, active, onSelect }) {
   return (
-    <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-6">
-      {SUMMARY_CARDS.map((card) => {
-        const Icon = ICONS[card.icon] || Box;
-        const value = counts[card.id] ?? 0;
-        const selected = active === card.id;
-        const pct = total ? Math.round((value / total) * 100) : 0;
+    <div className="flex gap-2 overflow-x-auto pb-0.5">
+      {PIPELINE.map((stage) => {
+        const selected = active === stage.id;
+        const value = counts[stage.id] ?? 0;
         return (
           <button
-            key={card.id}
+            key={stage.id}
             type="button"
-            onClick={() => onSelect(card.id)}
-            className={`rounded-xl border px-3 py-3 text-left transition ${
+            onClick={() => onSelect(stage.id)}
+            className={`flex shrink-0 items-center gap-2 rounded-lg border px-3 py-2 text-left transition ${
               selected
-                ? "border-leaf-500 bg-leaf-500 text-white shadow-sm shadow-leaf-500/25"
-                : "border-gray-200/80 bg-white hover:border-leaf-200 dark:border-gray-700 dark:bg-gray-800"
+                ? "border-[#001E55] bg-[#EEF3FA] dark:border-[#EE8802] dark:bg-white/10"
+                : "border-gray-200 bg-white hover:border-gray-300 dark:border-gray-700 dark:bg-[#0b1a33] dark:hover:border-gray-600"
             }`}
           >
-            <div className="flex items-start justify-between gap-2">
-              <p className={`text-[11px] font-semibold tracking-wide uppercase ${selected ? "text-white/80" : "text-gray-400"}`}>
-                {card.label}
-              </p>
-              <Icon className={`h-4 w-4 shrink-0 ${selected ? "text-white/90" : "text-leaf-500"}`} />
-            </div>
-            <p className={`mt-2 text-xl font-semibold tabular-nums ${selected ? "text-white" : "text-gray-900 dark:text-white"}`}>
+            <span className="flex items-center gap-1 text-[12px] font-medium whitespace-nowrap text-[#64748B]">
+              {stage.label}
+              <Info className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" strokeWidth={1.75} />
+            </span>
+            <span className="text-[15px] font-semibold tabular-nums tracking-tight text-[#001E55] dark:text-white">
               {value}
-            </p>
-            <p className={`mt-0.5 text-[11px] ${selected ? "text-white/75" : "text-gray-400"}`}>
-              {card.id === "all" ? "All brands" : `${pct}% of filtered`}
-            </p>
+            </span>
           </button>
         );
       })}

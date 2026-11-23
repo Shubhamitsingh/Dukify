@@ -51,6 +51,39 @@ export const ATTENTION_FILTERS = [
   { id: "admin", label: "Pending admin actions" },
 ];
 
+/** Desk pipeline — one stage per order. Labels follow the fulfilment portal, values come from Dukify statuses. */
+export const PIPELINE = [
+  { id: "new", label: "New" },
+  { id: "processed", label: "Processed" },
+  { id: "pickup", label: "Awaiting Pickup" },
+  { id: "transit", label: "In Transit" },
+  { id: "out", label: "Out for Delivery" },
+  { id: "delivered", label: "Delivered" },
+  { id: "returned", label: "Returned" },
+  { id: "cancelled", label: "Cancelled" },
+];
+
+/** Exception queues on the orders desk. Counts are real matches, not sample portal numbers. */
+export const ORDER_QUEUES = [
+  { id: "all", label: "All orders", tone: "neutral" },
+  { id: "payment", label: "Payment", tone: "warn" },
+  { id: "address", label: "Address", tone: "warn" },
+  { id: "customer", label: "Customer", tone: "warn" },
+  { id: "shipping", label: "Shipping", tone: "warn" },
+  { id: "pickup", label: "Pickup", tone: "ok" },
+  { id: "risk", label: "Risk", tone: "warn" },
+  { id: "hold", label: "Hold", tone: "warn" },
+  { id: "returns", label: "Returns", tone: "warn" },
+];
+
+export const SEARCH_FIELDS = [
+  { id: "id", label: "Order ID" },
+  { id: "customer", label: "Customer" },
+  { id: "email", label: "Email" },
+  { id: "phone", label: "Phone" },
+  { id: "awb", label: "AWB" },
+];
+
 export const SUMMARY_CARDS = [
   { id: "all", label: "Total Orders", fulfillment: null, icon: "total" },
   { id: "new", label: "New Orders", fulfillment: "New", icon: "new" },

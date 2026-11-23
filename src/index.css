@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --app-bg: #f7f9fc;
+  --app-bg: #ffffff;
   --app-panel: #ffffff;
   --app-ink: #1f2937;
   --app-heading: #001e55;
@@ -19,7 +19,7 @@
   --app-pink-soft: var(--app-accent-soft);
   --app-radius: 0.75rem; /* 12px — all panels/cards */
   --app-radius-sm: 0.75rem;
-  --app-shadow: 0 1px 2px rgba(0, 30, 85, 0.04), 0 8px 24px rgba(0, 30, 85, 0.04);
+  --app-shadow: none;
 }
 
 @theme {
@@ -70,7 +70,7 @@ body {
   --app-line: #16356e;
   --app-accent-soft: #fff4e5;
   --app-pink-soft: var(--app-accent-soft);
-  --app-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px rgba(0, 0, 0, 0.22);
+  --app-shadow: none;
 }
 
 .input-field {
@@ -160,9 +160,7 @@ body {
 
 .app-shell {
   min-height: 100vh;
-  background:
-    radial-gradient(1200px 500px at 12% -10%, rgba(0, 30, 85, 0.06), transparent 55%),
-    var(--app-bg);
+  background: var(--app-bg);
   color: var(--app-ink);
 }
 
@@ -175,14 +173,14 @@ body {
   left: 0;
   border-radius: 0 var(--app-radius) 0 0;
   color: #ffffff;
-  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+  box-shadow: none;
 }
 
 .dark .app-rail {
   background: #000814;
   border-right-color: rgba(255, 255, 255, 0.08);
   color: #ffffff;
-  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.28);
+  box-shadow: none;
 }
 
 .app-workspace {
@@ -216,12 +214,12 @@ body {
 
   .app-rail.is-open,
   .dark .app-rail.is-open {
-    box-shadow: 8px 0 28px rgba(0, 0, 0, 0.22);
+    box-shadow: none;
   }
 
   .app-topbar {
     border-radius: 0;
-    box-shadow: 0 1px 0 rgba(17, 24, 39, 0.06);
+    box-shadow: none;
   }
 
   .app-main {
@@ -234,27 +232,27 @@ body {
 
 .app-topbar {
   border-radius: var(--app-radius);
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 22px rgba(17, 24, 39, 0.04);
+  background: #ffffff;
+  box-shadow: none;
 }
 
 .dark .app-topbar {
   background: rgba(17, 24, 39, 0.94);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
 }
 
 .app-main {
   flex: 1;
   min-width: 0;
-  border-radius: var(--app-radius);
+  border-radius: 0;
   background: #ffffff;
   padding: 0.7rem 0.75rem 0.9rem;
-  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03), 0 10px 24px rgba(17, 24, 39, 0.04);
+  box-shadow: none;
 }
 
 .dark .app-main {
-  background: rgba(17, 24, 39, 0.45);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 10px 24px rgba(0, 0, 0, 0.18);
+  background: var(--app-panel);
+  box-shadow: none;
 }
 
 @media (min-width: 1024px) {
@@ -336,7 +334,7 @@ body {
   background: var(--app-accent);
   color: var(--app-navy);
   font-weight: 600;
-  box-shadow: 0 6px 16px rgba(238, 136, 2, 0.28);
+  box-shadow: none;
 }
 
 .nav-link-active::before {

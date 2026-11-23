@@ -62,7 +62,7 @@ const toneMap = {
   hero: {
     dot: "bg-white/80",
     icon: "text-white",
-    wash: "border-transparent bg-gradient-to-br from-leaf-700 via-leaf-500 to-leaf-400 text-white shadow-md shadow-leaf-500/20",
+    wash: "border-transparent bg-gradient-to-br from-leaf-700 via-leaf-500 to-leaf-400 text-white",
   },
 };
 
@@ -78,8 +78,8 @@ export function Kpi({ label, value, note, tone = "slate", icon, trend, onClick }
       className={`flex h-full min-h-[5.25rem] flex-col rounded-xl border px-3 py-2.5 text-left transition sm:min-h-[7.25rem] sm:px-3 sm:py-3 ${
         hero
           ? palette.wash
-          : "border-gray-200/80 bg-white shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-800"
-      } ${onClick ? "hover:-translate-y-0.5 hover:shadow-md" : ""}`}
+          : "border-gray-200/80 bg-white dark:border-gray-700 dark:bg-gray-800"
+      } ${onClick ? "hover:-translate-y-0.5" : ""}`}
     >
       <div className="flex h-8 items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
@@ -214,7 +214,7 @@ export function Status({ value }) {
 export function Surface({ title, action, children, className = "", padded = false }) {
   return (
     <section
-      className={`rounded-xl border border-gray-200/80 bg-white shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-800 ${className.includes("overflow-") ? "" : "overflow-hidden"} ${className}`}
+      className={`rounded-xl border border-gray-200/80 bg-white dark:border-gray-700 dark:bg-gray-800 ${className.includes("overflow-") ? "" : "overflow-hidden"} ${className}`}
     >
       {title ? (
         <div className="flex items-center justify-between gap-2 border-b border-gray-100 px-3 py-2.5 dark:border-gray-700">
@@ -262,7 +262,7 @@ export function FilterChip({ active, children, onClick, count, className = "" })
 
 export function Toolbar({ children, meta }) {
   return (
-    <div className="mb-4 flex flex-col gap-2.5 rounded-xl border border-gray-200/80 bg-white/80 p-3 shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-800/80 sm:flex-row sm:flex-wrap sm:items-center">
+    <div className="mb-4 flex flex-col gap-2.5 rounded-xl border border-gray-200/80 bg-white/80 p-3 dark:border-gray-700 dark:bg-gray-800/80 sm:flex-row sm:flex-wrap sm:items-center">
       <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">{children}</div>
       {meta ? <p className="shrink-0 text-xs text-gray-500 sm:ml-auto">{meta}</p> : null}
     </div>
@@ -314,7 +314,7 @@ function RecordChrome({ title, onClose, eyebrow = "Record", align = "left" }) {
 export function DrawerShell({ title, onClose, children, footer, eyebrow = "Record" }) {
   return (
     <div className="fixed inset-0 z-40 flex justify-end bg-black/20 sm:p-4">
-      <aside className="flex h-full w-full max-w-none flex-col overflow-hidden bg-[#f8fafc] shadow-2xl sm:max-w-md sm:rounded-xl sm:border sm:border-gray-200/80 dark:bg-gray-950 dark:sm:border-gray-700">
+      <aside className="flex h-full w-full max-w-none flex-col overflow-hidden bg-[#f8fafc] sm:max-w-md sm:rounded-xl sm:border sm:border-gray-200/80 dark:bg-gray-950 dark:sm:border-gray-700">
         <RecordChrome title={title} onClose={onClose} eyebrow={eyebrow} />
         <div className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-4">{children}</div>
         {footer ? (
@@ -333,7 +333,7 @@ export function ModalShell({ title, onClose, children, footer, eyebrow = "New re
       <div
         role="dialog"
         aria-modal="true"
-        className={`flex max-h-[min(92vh,820px)] w-full ${width} flex-col overflow-hidden rounded-xl border border-gray-200/80 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-950 ${className}`}
+        className={`flex max-h-[min(92vh,820px)] w-full ${width} flex-col overflow-hidden rounded-xl border border-gray-200/80 bg-white dark:border-gray-700 dark:bg-gray-950 ${className}`}
         onClick={(event) => event.stopPropagation()}
       >
         <RecordChrome title={title} onClose={onClose} eyebrow={eyebrow} align={align} />
