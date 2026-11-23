@@ -527,7 +527,7 @@ function PerformanceChart({ series }) {
       barH: Math.max(day.sales > 0 ? 6 : 3, salesH),
       lineY: pad.top + plotH - ordersH,
       // Always bold by sales strength — not by hover
-      fill: day.sales <= 0 ? "#E2E8F0" : salesRatio >= 0.75 ? "#001E55" : salesRatio >= 0.4 ? "#16356E" : "#A9C0E0",
+      fill: day.sales <= 0 ? "#F3E8D8" : salesRatio >= 0.75 ? "#EE8802" : salesRatio >= 0.4 ? "#F0A33A" : "#F6D0A0",
     };
   });
 
@@ -548,11 +548,11 @@ function PerformanceChart({ series }) {
           <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Performance</h2>
           <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-gray-500">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#001E55]" />
+              <span className="h-2 w-2 rounded-full bg-[#EE8802]" />
               Sales
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#34d399]" />
+              <span className="h-2 w-2 rounded-full bg-[#001E55]" />
               Orders
             </span>
           </div>
@@ -577,8 +577,8 @@ function PerformanceChart({ series }) {
         <svg viewBox={`0 0 ${width} ${height}`} className="h-52 w-full sm:h-auto" role="img" aria-label="Sales and orders performance">
           <defs>
             <linearGradient id="ordersArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#34d399" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="#34d399" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="#001E55" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#001E55" stopOpacity="0.02" />
             </linearGradient>
           </defs>
 
@@ -603,7 +603,7 @@ function PerformanceChart({ series }) {
           })}
 
           {areaPath ? <path d={areaPath} fill="url(#ordersArea)" /> : null}
-          {linePath ? <path d={linePath} fill="none" stroke="#34d399" strokeWidth="2" strokeLinecap="round" /> : null}
+          {linePath ? <path d={linePath} fill="none" stroke="#001E55" strokeWidth="2" strokeLinecap="round" /> : null}
 
           {points.map((point) => {
             const selected = active?.date === point.day.date;
@@ -628,7 +628,7 @@ function PerformanceChart({ series }) {
                   cy={point.lineY}
                   r={selected ? 3.5 : 2.5}
                   fill="#fff"
-                  stroke="#34d399"
+                  stroke="#001E55"
                   strokeWidth="2"
                   className="pointer-events-none"
                 />

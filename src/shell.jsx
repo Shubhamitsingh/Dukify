@@ -29,9 +29,13 @@ function isSupportNavActive(to, pathname) {
 }
 
 function dayGreeting(name = "Platform owner") {
-  const hour = new Date().getHours();
+  const now = new Date();
+  const hour = now.getHours();
   const when = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
-  return { when, name };
+  const dayLine = now
+    .toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })
+    .toUpperCase();
+  return { when, name, dayLine };
 }
 
 export function Shell({ children, onLogout, dark, onToggleDark }) {
@@ -170,22 +174,24 @@ export function Shell({ children, onLogout, dark, onToggleDark }) {
     <div className="app-shell">
       <aside
         className={`app-rail fixed z-40 flex flex-col overflow-hidden transition-[width,transform] duration-200 ${
-          mobileOpen ? "is-open translate-x-0" : "max-lg:-translate-x-[calc(100%+2rem)] lg:translate-x-0"
-        } lg:translate-x-0 max-lg:top-0`}
+          collapsed ? "is-collapsed" : ""
+        } ${mobileOpen ? "is-open translate-x-0" : "max-lg:-translate-x-[calc(100%+2rem)] lg:translate-x-0"} lg:translate-x-0 max-lg:top-0`}
         style={{ width }}
       >
-        <div className="flex h-14 shrink-0 items-center gap-1 px-2.5">
-          <div className="flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden pl-2">
-            {collapsed ? (
-              <img src="/logo/logo-dukify.png" alt="Dukify" className="h-9 w-9 shrink-0 object-contain transition-opacity duration-300" />
-            ) : (
+        <div
+          className={`flex h-14 shrink-0 items-center ${
+            collapsed ? "justify-center px-0" : "gap-1 px-2.5"
+          }`}
+        >
+          {collapsed ? null : (
+            <div className="flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden pl-2">
               <img
                 src="/logo/logo-ducku-light.png"
                 alt="Dukify"
                 className="h-8 w-auto max-w-[9.5rem] object-contain object-left transition-all duration-300 ease-out"
               />
-            )}
-          </div>
+            </div>
+          )}
           <button
             type="button"
             className="icon-btn hidden shrink-0 lg:inline-grid"
@@ -269,36 +275,22 @@ export function Shell({ children, onLogout, dark, onToggleDark }) {
               alt="Dukify"
               className="h-7 w-auto max-w-[7.25rem] shrink-0 object-contain object-left lg:hidden"
             />
-            {/* Desktop: rail collapse → Dukify appears in topbar (greeting fades out) */}
-            <div className="relative hidden h-8 min-w-0 flex-1 overflow-hidden lg:block">
-              <img
-                src="/logo/logo-ducku-2.png"
-                alt="Dukify"
-                aria-hidden={!collapsed}
-                className={`absolute inset-y-0 left-0 my-auto h-7 w-auto max-w-[9rem] object-contain object-left transition-all duration-300 ease-out ${
-                  collapsed
-                    ? "translate-x-0 opacity-100"
-                    : "pointer-events-none -translate-x-3 opacity-0"
-                }`}
-              />
-              <p
-                aria-hidden={collapsed}
-                className={`absolute inset-y-0 left-0 my-auto max-w-full truncate text-sm font-bold tracking-tight transition-all duration-300 ease-out sm:text-lg ${
-                  collapsed
-                    ? "pointer-events-none translate-x-3 opacity-0"
-                    : "translate-x-0 opacity-100"
-                }`}
-              >
-                {(() => {
-                  const { when, name } = dayGreeting(principal?.name || roleLabel || "there");
-                  return (
-                    <>
-                      <span className="text-gray-900 dark:text-white">{when}, </span>
-                      <span className="font-semibold text-gray-900 dark:text-white">{name}</span>
-                    </>
-                  );
-                })()}
-              </p>
+            {/* Desktop: day + greeting stay visible even when rail is collapsed */}
+            <div className="hidden min-w-0 flex-1 flex-col justify-center overflow-hidden lg:flex">
+              {(() => {
+                const { when, name, dayLine } = dayGreeting(principal?.name || roleLabel || "there");
+                return (
+                  <>
+                    <p className="truncate text-[10px] font-semibold tracking-[0.14em] text-gray-500 uppercase dark:text-gray-400">
+                      {dayLine}
+                    </p>
+                    <p className="truncate text-sm font-bold tracking-tight text-gray-900 sm:text-base dark:text-white">
+                      <span>{when}, </span>
+                      <span className="font-semibold">{name}</span>
+                    </p>
+                  </>
+                );
+              })()}
             </div>
           </div>
 
@@ -323,7 +315,7 @@ export function Shell({ children, onLogout, dark, onToggleDark }) {
               className="search-pill"
             />
             {searchOpen && results.length > 0 ? (
-              <div className="absolute top-full right-0 left-0 z-30 mt-2 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-800">
+              <div className="absolute top-full right-0 left-0 z-30 mt-2 overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
                 {results.map((result) => (
                   <button
                     key={`${result.kind}-${result.label}`}

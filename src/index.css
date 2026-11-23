@@ -350,6 +350,31 @@ body {
   color: #ffffff;
 }
 
+/* Collapsed rail: center toggle + nav icons on one vertical axis */
+.app-rail.is-collapsed nav {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.app-rail.is-collapsed nav::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.app-rail.is-collapsed .nav-link {
+  justify-content: center;
+  gap: 0;
+  margin-right: 0.5rem;
+  margin-left: 0.5rem;
+  padding: 0.55rem 0;
+}
+
+.app-rail.is-collapsed .nav-link svg {
+  display: block;
+  margin: 0 auto;
+}
+
 .search-pill {
   height: 2.5rem;
   width: 100%;

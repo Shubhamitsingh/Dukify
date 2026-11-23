@@ -15,7 +15,7 @@ export function TicketDetailPage() {
 
   if (!ticket) {
     return (
-      <div className="space-y-4 rounded-xl border border-gray-200 bg-white p-6 shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-900">
+      <div className="space-y-4 rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-900">
         <p className="text-sm font-semibold text-gray-900 dark:text-white">Ticket not found</p>
         <p className="text-sm text-gray-500">This ticket is not in the current session.</p>
         <SoftButton onClick={() => navigate("/support")}>Back to inbox</SoftButton>

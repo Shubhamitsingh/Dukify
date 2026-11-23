@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { MoreHorizontal } from "lucide-react";
-import { OverdueBadge, TicketPriorityBadge, TicketStatusBadge } from "./TicketBadges";
-import { formatTicketDate, isOverdue, relativeTicketTime } from "../model";
+import { CheckCircle2, MessageSquare, RotateCcw } from "lucide-react";
+import { TicketPriorityBadge, TicketStatusBadge } from "./TicketBadges";
+import { formatTicketStamp } from "../model";
 
-const th = "overflow-hidden px-2.5 py-2 text-left text-[11px] font-semibold tracking-wide whitespace-nowrap text-[#64748B] uppercase";
+const th =
+  "border-b border-[#E2E8F0] px-3 py-2.5 text-left text-[11px] font-semibold tracking-wide whitespace-nowrap text-[#64748B] uppercase dark:border-gray-700";
 
 export function TicketDataTable({
   rows,
@@ -12,10 +11,8 @@ export function TicketDataTable({
   sortDir,
   onSort,
   onOpen,
-  onAssign,
-  onPriority,
-  onStatus,
   onClose,
+  onReopen,
   page,
   pages,
   total,
@@ -23,102 +20,110 @@ export function TicketDataTable({
   onPage,
   onPageSize,
 }) {
-  const [menu, setMenu] = useState(null);
-
-  const sortLabel = (label, key, align = "left") => (
-    <button type="button" className={`font-semibold ${align === "right" ? "w-full text-right" : ""}`} onClick={() => onSort(key)}>
+  const sortLabel = (label, key) => (
+    <button type="button" className="font-semibold" onClick={() => onSort?.(key)}>
       {label}
       {sortKey === key ? <span className="ml-1">{sortDir === "asc" ? "↑" : "↓"}</span> : null}
     </button>
   );
 
+  const solved = (status) => status === "Resolved" || status === "Closed";
+
   return (
-    <div className="mt-3">
-      <div className="overflow-x-auto">
-        <table className="w-full table-fixed border-collapse text-left text-sm">
-          <caption className="sr-only">Tickets</caption>
-          <colgroup>
-            <col className="w-[8%]" />
-            <col className="w-[10%]" />
-            <col className="w-[9%]" />
-            <col className="w-[14%]" />
-            <col className="w-[11%]" />
-            <col className="w-[6%]" />
-            <col className="w-[6%]" />
-            <col className="w-[9%]" />
-            <col className="w-[7%]" />
-            <col className="w-[17%]" />
-            <col className="w-[3%]" />
-          </colgroup>
+    <div>
+      <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white dark:border-gray-700 dark:bg-[#0b1a33]">
+        <table className="w-full min-w-[920px] border-collapse text-left text-sm">
+          <caption className="sr-only">Support tickets</caption>
           <thead>
-            <tr className="border-b border-[#E2E8F0] dark:border-gray-700">
+            <tr>
               <th className={th}>{sortLabel("Ticket", "id")}</th>
-              <th className={th}>From</th>
-              <th className={th}>Brand</th>
               <th className={th}>Subject</th>
-              <th className={th}>Topic</th>
               <th className={th}>Order</th>
+              <th className={th}>Category</th>
               <th className={th}>{sortLabel("Priority", "priority")}</th>
-              <th className={th}>Agent</th>
-              <th className={`${th} text-right`}>{sortLabel("Updated", "updatedAt", "right")}</th>
               <th className={th}>Status</th>
-              <th className={`${th} text-right`}> </th>
+              <th className={th}>{sortLabel("Last update", "updatedAt")}</th>
+              <th className={`${th} text-right`}>Actions</th>
             </tr>
           </thead>
           <tbody>
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={11} className="px-3 py-10 text-center text-sm text-[#64748B]">
-                  No ticket in this filter.
+                <td colSpan={8} className="px-3 py-12 text-center text-sm text-[#64748B]">
+                  No tickets match these filters.
                 </td>
               </tr>
             ) : (
               rows.map((ticket) => {
-                const overdue = isOverdue(ticket);
+                const replies = (ticket.messages || []).length;
                 return (
                   <tr
                     key={ticket.id}
-                    className="cursor-pointer border-b border-[#EEF2F6] hover:bg-[#F7F9FC] dark:border-gray-800 dark:hover:bg-gray-800 [&_td]:overflow-hidden"
+                    className="cursor-pointer border-b border-[#EEF2F6] last:border-0 hover:bg-[#F8FAFC] dark:border-gray-800 dark:hover:bg-gray-800/60"
                     onClick={() => onOpen(ticket.id)}
                   >
-                    <td className="px-2.5 py-2 align-middle font-mono text-xs font-semibold whitespace-nowrap text-[#001E55] dark:text-white">{ticket.id}</td>
-                    <td className="px-2.5 py-2 align-middle font-medium text-[#161815] dark:text-white"><Clip>{ticket.requesterName}</Clip></td>
-                    <td className="px-2.5 py-2 align-middle text-[#334155] dark:text-gray-200"><Clip>{ticket.brandName || "—"}</Clip></td>
-                    <td className="px-2.5 py-2 align-middle text-[#334155] dark:text-gray-200"><Clip>{ticket.subject}</Clip></td>
-                    <td className="px-2.5 py-2 align-middle text-[#334155] dark:text-gray-200"><Clip>{ticket.category}</Clip></td>
-                    <td className="px-2.5 py-2 align-middle font-mono text-xs tabular-nums text-[#334155] dark:text-gray-200"><Clip>{ticket.relatedOrderId || "—"}</Clip></td>
-                    <td className="px-2.5 py-2 align-middle whitespace-nowrap">
+                    <td className="px-3 py-3 align-middle font-mono text-[13px] font-semibold whitespace-nowrap text-[#0F172A] dark:text-white">
+                      {ticket.id}
+                    </td>
+                    <td className="px-3 py-3 align-middle">
+                      <span className="inline-flex max-w-[18rem] items-center gap-1.5">
+                        <span className="truncate text-[13px] text-[#0F172A] dark:text-gray-100">{ticket.subject}</span>
+                        {replies > 0 ? (
+                          <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] text-[#94A3B8]">
+                            <MessageSquare className="h-3 w-3" />
+                            {replies}
+                          </span>
+                        ) : null}
+                      </span>
+                    </td>
+                    <td className="px-3 py-3 align-middle whitespace-nowrap">
+                      {ticket.relatedOrderId ? (
+                        <span
+                          className="text-[13px] font-medium text-[#001E55] underline-offset-2 hover:underline dark:text-leaf-300"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                          }}
+                        >
+                          #{String(ticket.relatedOrderId).replace(/^#/, "")}
+                        </span>
+                      ) : (
+                        <span className="text-[#94A3B8]">—</span>
+                      )}
+                    </td>
+                    <td className="px-3 py-3 align-middle text-[13px] whitespace-nowrap text-[#334155] dark:text-gray-300">
+                      {ticket.category || "—"}
+                    </td>
+                    <td className="px-3 py-3 align-middle whitespace-nowrap">
                       <TicketPriorityBadge value={ticket.priority} compact />
                     </td>
-                    <td className="px-2.5 py-2 align-middle"><Clip>{ticket.assignedName || "Unassigned"}</Clip></td>
-                    <td className="px-2.5 py-2 align-middle text-right whitespace-nowrap">
-                      <span className="tabular-nums text-[12px] text-[#64748B]" title={formatTicketDate(ticket.updatedAt)}>
-                        {relativeTicketTime(ticket.updatedAt)}
-                      </span>
+                    <td className="px-3 py-3 align-middle whitespace-nowrap">
+                      <TicketStatusBadge value={ticket.status} compact />
                     </td>
-                    <td className="overflow-hidden px-2.5 py-2 align-middle">
-                      <span className="flex flex-nowrap items-center gap-1.5">
-                        <span className="inline-flex w-[7.6rem] shrink-0 [&>span]:w-full [&>span]:justify-center">
-                          <TicketStatusBadge value={ticket.status} compact />
-                        </span>
-                        <span className="inline-flex w-[4.6rem] shrink-0">
-                          {overdue ? <OverdueBadge /> : null}
-                        </span>
-                      </span>
+                    <td className="px-3 py-3 align-middle text-[13px] whitespace-nowrap text-[#64748B]">
+                      {formatTicketStamp(ticket.updatedAt)}
                     </td>
-                    <td className="overflow-visible px-2 py-2 text-right whitespace-nowrap" onClick={(event) => event.stopPropagation()}>
-                      <button
-                        type="button"
-                        className="rounded-md px-2 py-1 text-[11px] font-semibold text-[#64748B] ring-1 ring-[#E2E8F0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802]"
-                        aria-label={`Actions for ${ticket.id}`}
-                        aria-expanded={menu?.id === ticket.id}
-                        onClick={(event) => {
-                          const anchor = event.currentTarget;
-                          setMenu((current) => (current?.id === ticket.id ? null : { id: ticket.id, anchor }));
-                        }}
-                      >
-                        <MoreHorizontal className="h-3.5 w-3.5" />
-                      </button>
+                    <td className="px-3 py-3 align-middle text-right" onClick={(event) => event.stopPropagation()}>
+                      {solved(ticket.status) ? (
+                        <button
+                          type="button"
+                          title="Reopen"
+                          aria-label="Reopen"
+                          className="inline-grid h-8 w-8 place-items-center rounded-lg text-[#64748B] ring-1 ring-[#E2E8F0] hover:bg-[#F8FAFC] dark:ring-gray-700"
+                          onClick={() => onReopen?.(ticket)}
+                        >
+                          <RotateCcw className="h-4 w-4" />
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          title="Mark as solved"
+                          aria-label="Mark as solved"
+                          className="inline-grid h-8 w-8 place-items-center rounded-lg text-[#166534] ring-1 ring-[#C6E8D0] hover:bg-[#E8F6EC]"
+                          onClick={() => onClose?.(ticket)}
+                        >
+                          <CheckCircle2 className="h-4 w-4" />
+                        </button>
+                      )}
                     </td>
                   </tr>
                 );
@@ -127,124 +132,46 @@ export function TicketDataTable({
           </tbody>
         </table>
       </div>
-      {menu ? (
-        <TicketActionsMenu
-          ticket={rows.find((row) => row.id === menu.id)}
-          anchor={menu.anchor}
-          onDismiss={() => setMenu(null)}
-          onOpen={onOpen}
-          onAssign={onAssign}
-          onPriority={onPriority}
-          onStatus={onStatus}
-          onClose={onClose}
-        />
-      ) : null}
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
-        <span>
-          {total} ticket{total === 1 ? "" : "s"}
-        </span>
-        <div className="flex items-center gap-2">
-          <select
-            className="rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 dark:border-gray-700 dark:bg-gray-950"
-            value={pageSize}
-            onChange={(event) => onPageSize(Number(event.target.value))}
-            aria-label="Rows per page"
-          >
-            {[8, 12, 20, 50].map((size) => (
-              <option key={size} value={size}>
-                {size} / page
-              </option>
-            ))}
-          </select>
-          <button type="button" className="rounded-lg px-2 py-1 font-semibold ring-1 ring-[#E2E8F0] disabled:opacity-40" disabled={page <= 1} onClick={() => onPage(page - 1)}>
-            Prev
-          </button>
-          <span className="tabular-nums">
-            {page} / {pages}
-          </span>
-          <button type="button" className="rounded-lg px-2 py-1 font-semibold ring-1 ring-[#E2E8F0] disabled:opacity-40" disabled={page >= pages} onClick={() => onPage(page + 1)}>
-            Next
-          </button>
+
+      <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[13px] text-[#64748B]">{total} total rows</p>
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="inline-flex items-center gap-2 text-[13px] text-[#64748B]">
+            Rows per page
+            <select
+              className="rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 text-[13px] text-[#0F172A] outline-none dark:border-gray-700 dark:bg-transparent dark:text-white"
+              value={pageSize}
+              onChange={(event) => onPageSize?.(Number(event.target.value))}
+            >
+              {[10, 12, 20, 30, 50].map((size) => (
+                <option key={size} value={size}>
+                  {size}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className="text-[13px] text-[#64748B]">
+            Page {page} of {pages}
+          </p>
+          <div className="flex items-center gap-1">
+            <PagerBtn disabled={page <= 1} onClick={() => onPage?.(1)} label="«" />
+            <PagerBtn disabled={page <= 1} onClick={() => onPage?.(page - 1)} label="‹" />
+            <PagerBtn disabled={page >= pages} onClick={() => onPage?.(page + 1)} label="›" />
+            <PagerBtn disabled={page >= pages} onClick={() => onPage?.(pages)} label="»" />
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-function Clip({ children }) {
-  const text = children == null || children === "" ? "—" : String(children);
-  return (
-    <span className="block truncate" title={text}>
-      {text}
-    </span>
-  );
-}
-
-function TicketActionsMenu({ ticket, anchor, onDismiss, onOpen, onAssign, onPriority, onStatus, onClose }) {
-  const menuRef = useRef(null);
-  const [style, setStyle] = useState(null);
-
-  useEffect(() => {
-    if (!anchor) return undefined;
-    const place = () => {
-      const rect = anchor.getBoundingClientRect();
-      const height = 196;
-      const below = window.innerHeight - rect.bottom;
-      const openUp = below < height && rect.top > below;
-      setStyle({
-        top: openUp ? rect.top - height - 4 : rect.bottom + 4,
-        right: Math.max(8, window.innerWidth - rect.right),
-      });
-    };
-    place();
-    window.addEventListener("resize", place);
-    window.addEventListener("scroll", place, true);
-    return () => {
-      window.removeEventListener("resize", place);
-      window.removeEventListener("scroll", place, true);
-    };
-  }, [anchor]);
-
-  useEffect(() => {
-    const close = (event) => {
-      if (anchor?.contains(event.target) || menuRef.current?.contains(event.target)) return;
-      onDismiss();
-    };
-    const onKey = (event) => {
-      if (event.key === "Escape") onDismiss();
-    };
-    document.addEventListener("mousedown", close);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", close);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [anchor, onDismiss]);
-
-  if (!ticket || !style) return null;
-
-  return createPortal(
-    <div
-      ref={menuRef}
-      style={style}
-      className="fixed z-50 w-44 overflow-hidden rounded-lg border border-[#E2E8F0] bg-white py-1 text-left shadow-lg dark:border-gray-700 dark:bg-gray-900"
-    >
-      <MenuItem label="Open" onClick={() => { onDismiss(); onOpen(ticket.id); }} />
-      <MenuItem label="Assign agent" onClick={() => { onDismiss(); onAssign(ticket); }} />
-      <MenuItem label="Change priority" onClick={() => { onDismiss(); onPriority(ticket); }} />
-      <MenuItem label="Change status" onClick={() => { onDismiss(); onStatus(ticket); }} />
-      <MenuItem label="Close ticket" danger onClick={() => { onDismiss(); onClose(ticket); }} />
-    </div>,
-    document.body,
-  );
-}
-
-function MenuItem({ label, onClick, danger = false }) {
+function PagerBtn({ disabled, onClick, label }) {
   return (
     <button
       type="button"
-      className={`block w-full px-3 py-2 text-left text-sm ${danger ? "text-[#9F1239]" : "text-[#161815] dark:text-gray-200"}`}
+      disabled={disabled}
       onClick={onClick}
+      className="grid h-8 w-8 place-items-center rounded-lg border border-[#E2E8F0] text-sm text-[#0F172A] disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-white"
     >
       {label}
     </button>
