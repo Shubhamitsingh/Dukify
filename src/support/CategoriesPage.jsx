@@ -94,17 +94,13 @@ export function CategoriesPage() {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-max min-w-full border-collapse text-left text-sm">
+        <table className="app-data-table w-max min-w-full border-collapse text-left text-sm">
           <caption className="sr-only">Ticket topics</caption>
           <thead>
-            <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:border-gray-700">
+            <tr>
               {["Topic", "For", "Open", "Tickets", "Status", ""].map((label) => (
-                <th
-                  key={label || "action"}
-                  scope="col"
-                  className={`px-3 py-2.5 font-semibold whitespace-nowrap first:pl-0 ${label === "Open" || label === "Tickets" ? "text-right" : ""}`}
-                >
-                  {label}
+                <th key={label || "action"} scope="col" className="p-0">
+                  <div className={`th-inner ${label === "Open" || label === "Tickets" ? "justify-end" : ""}`}>{label}</div>
                 </th>
               ))}
             </tr>

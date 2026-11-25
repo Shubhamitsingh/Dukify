@@ -18,9 +18,9 @@ export function PartnerMarginTable({ rows }) {
         </div>
         <TableSearch value={table.query} onChange={table.setQuery} placeholder="Search brands" />
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-max min-w-full border-collapse text-left text-sm">
-          <thead className="border-b border-[#E2E8F0] text-[#64748B] dark:border-gray-700">
+      <div className="app-data-table-shell overflow-x-auto">
+        <table className="app-data-table w-max min-w-full text-sm">
+          <thead>
             <tr>
               <SortTh label="Brand" column="brand" sortKey={table.sortKey} sortDir={table.sortDir} onSort={table.toggleSort} />
               <SortTh label="Seller" column="partner" sortKey={table.sortKey} sortDir={table.sortDir} onSort={table.toggleSort} />

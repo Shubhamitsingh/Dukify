@@ -50,20 +50,22 @@ export function useReportTable(rows, { defaultSort, defaultDir = "desc", pageSiz
   };
 }
 
-export function SortTh({ label, column, sortKey, sortDir, onSort, align = "left" }) {
+export function SortTh({ label, column, sortKey, sortDir, onSort, align = "left", first = false, last = false }) {
   const active = sortKey === column;
   return (
-    <th className={`px-3 py-2.5 whitespace-nowrap ${align === "right" ? "text-right" : "text-left"}`}>
-      <button
-        type="button"
-        className={`inline-flex items-center gap-1 text-[11px] font-semibold tracking-wide uppercase ${
-          active ? "text-leaf-700" : "text-gray-500"
-        }`}
-        onClick={() => onSort(column)}
-      >
-        {label}
-        <span className="text-[10px] opacity-70">{active ? (sortDir === "asc" ? "↑" : "↓") : ""}</span>
-      </button>
+    <th className="p-0">
+      <div className={`th-inner ${first ? "pl-4" : ""} ${last ? "pr-4" : ""} ${align === "right" ? "justify-end" : ""}`}>
+        <button
+          type="button"
+          className={`inline-flex items-center gap-1 text-[13px] font-semibold ${
+            active ? "text-[#001E55] dark:text-white" : "text-[#475569] dark:text-gray-300"
+          }`}
+          onClick={() => onSort(column)}
+        >
+          {label}
+          <span className="text-[10px] opacity-70">{active ? (sortDir === "asc" ? "↑" : "↓") : ""}</span>
+        </button>
+      </div>
     </th>
   );
 }

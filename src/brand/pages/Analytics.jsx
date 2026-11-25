@@ -44,9 +44,16 @@ export default function Analytics() {
       )}
       {(section === "reports" || section === "sales") && (
         <Surface title="Date-wise" className="mb-4">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="text-xs font-semibold tracking-wide text-gray-500 uppercase"><tr><th className="px-4 py-3">Date</th><th className="px-4 py-3">Orders</th><th className="px-4 py-3">Sales</th><th className="px-4 py-3">Earnings</th></tr></thead>
+          <div className="app-data-table-shell overflow-x-auto">
+            <table className="app-data-table w-full text-sm">
+              <thead>
+                <tr>
+                  <th className="p-0"><div className="th-inner">Date</div></th>
+                  <th className="p-0"><div className="th-inner justify-end">Orders</div></th>
+                  <th className="p-0"><div className="th-inner justify-end">Sales</div></th>
+                  <th className="p-0"><div className="th-inner justify-end">Earnings</div></th>
+                </tr>
+              </thead>
               <tbody>
                 {series.filter((day) => day.orders || section === "reports").slice(-14).map((day) => (
                   <tr key={day.date} className="border-t border-gray-100"><td className="px-4 py-2">{formatDate(day.date)}</td><td className="px-4 py-2">{day.orders}</td><td className="px-4 py-2">{inr(day.sales)}</td><td className="px-4 py-2">{inr(day.earnings)}</td></tr>

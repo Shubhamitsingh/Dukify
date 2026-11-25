@@ -153,16 +153,16 @@ export function StaffAccessPage() {
             </li>
           ))}
         </ul>
-        <div className="hidden overflow-x-auto md:block">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-gray-100 bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+        <div className="app-data-table-shell hidden overflow-x-auto md:block">
+        <table className="app-data-table w-full text-sm">
+          <thead>
             <tr>
-              <th className="px-4 py-3 font-medium">User</th>
-              <th className="px-4 py-3 font-medium">Role</th>
-              <th className="px-4 py-3 font-medium">Permissions</th>
-              <th className="px-4 py-3 font-medium">Scope</th>
-              <th className="px-4 py-3 font-medium">Status</th>
-              <th className="px-4 py-3 font-medium" />
+              <th className="p-0"><div className="th-inner">User</div></th>
+              <th className="p-0"><div className="th-inner">Role</div></th>
+              <th className="p-0"><div className="th-inner">Permissions</div></th>
+              <th className="p-0"><div className="th-inner">Scope</div></th>
+              <th className="p-0"><div className="th-inner">Status</div></th>
+              <th className="p-0"><div className="th-inner justify-end" /></th>
             </tr>
           </thead>
           <tbody>

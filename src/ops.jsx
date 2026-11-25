@@ -131,18 +131,14 @@ export function NdrPage() {
         </div>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+      <div className="app-data-table-shell overflow-x-auto">
+        <table className="app-data-table w-full min-w-[720px] border-collapse text-left text-sm">
           <caption className="sr-only">{reason === "All" ? "Open NDR shipments" : `NDR · ${reason}`}</caption>
           <thead>
-            <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:border-gray-700">
+            <tr>
               {["Order", "AWB", "Courier", "Reason", "Attempts", "Actions"].map((column) => (
-                <th
-                  key={column}
-                  scope="col"
-                  className={`px-3 py-2.5 font-semibold whitespace-nowrap first:pl-0 last:pr-0 ${column === "Attempts" || column === "Actions" ? "text-right" : ""}`}
-                >
-                  {column}
+                <th key={column} scope="col" className="p-0">
+                  <div className={`th-inner ${column === "Attempts" || column === "Actions" ? "justify-end" : ""}`}>{column}</div>
                 </th>
               ))}
             </tr>
@@ -251,13 +247,15 @@ export function ExceptionsPage() {
           />
         </label>
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+      <div className="app-data-table-shell overflow-x-auto">
+        <table className="app-data-table w-full min-w-[720px] border-collapse text-left text-sm">
           <caption className="sr-only">Open exceptions</caption>
           <thead>
-            <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:border-gray-700">
+            <tr>
               {["Category", "Issue", "Detail", "Desk", "Priority"].map((column) => (
-                <th key={column} scope="col" className="px-3 py-2.5 font-semibold whitespace-nowrap first:pl-0 last:pr-0">{column}</th>
+                <th key={column} scope="col" className="p-0">
+                  <div className="th-inner">{column}</div>
+                </th>
               ))}
             </tr>
           </thead>

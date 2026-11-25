@@ -9,15 +9,15 @@ export function PlatformEconomicsPanel({ economics }) {
       </p>
       <Surface title="Platform margin">
         <div className="overflow-x-auto">
-          <table className="min-w-full text-left text-sm">
-            <thead className="bg-gray-50 text-[11px] font-semibold tracking-wide text-gray-500 uppercase dark:bg-gray-900">
+          <table className="app-data-table min-w-full text-left text-sm">
+            <thead>
               <tr>
-                <th className="px-4 py-2.5">Brand</th>
-                <th className="px-4 py-2.5">Paid sales</th>
-                <th className="px-4 py-2.5">Supply (procurement)</th>
-                <th className="px-4 py-2.5">Gross margin</th>
-                <th className="px-4 py-2.5">Refunds</th>
-                <th className="px-4 py-2.5">Shipping shown</th>
+                <th className="p-0"><div className="th-inner">Brand</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Paid sales</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Supply (procurement)</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Gross margin</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Refunds</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Shipping shown</div></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-800">

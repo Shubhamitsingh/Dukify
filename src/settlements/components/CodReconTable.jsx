@@ -19,21 +19,21 @@ export function CodReconTable({ rows }) {
         Delivered does not mean reconciled. Cash is reconciled only after courier remittance is confirmed.
       </p>
       <div className="overflow-x-auto">
-        <table className="min-w-[1100px] w-full text-left text-sm">
-          <thead className="bg-gray-50 text-[11px] font-semibold tracking-wide text-gray-500 uppercase dark:bg-gray-900">
+        <table className="app-data-table min-w-[1100px] w-full text-left text-sm">
+          <thead>
             <tr>
-              <th className="px-4 py-2.5">Order / shipment</th>
-              <th className="px-4 py-2.5">Brand</th>
-              <th className="px-4 py-2.5">Courier</th>
-              <th className="px-4 py-2.5">COD amount</th>
-              <th className="px-4 py-2.5">Delivery</th>
-              <th className="px-4 py-2.5">Cash collected</th>
-              <th className="px-4 py-2.5">Remit ref / amt</th>
-              <th className="px-4 py-2.5">Reconciled</th>
-              <th className="px-4 py-2.5">Variance</th>
-              <th className="px-4 py-2.5">Expected</th>
-              <th className="px-4 py-2.5">Status</th>
-              <th className="px-4 py-2.5">Exception</th>
+              <th className="p-0"><div className="th-inner">Order / shipment</div></th>
+              <th className="p-0"><div className="th-inner">Brand</div></th>
+              <th className="p-0"><div className="th-inner">Courier</div></th>
+              <th className="p-0"><div className="th-inner justify-end">COD amount</div></th>
+              <th className="p-0"><div className="th-inner">Delivery</div></th>
+              <th className="p-0"><div className="th-inner">Cash collected</div></th>
+              <th className="p-0"><div className="th-inner">Remit ref / amt</div></th>
+              <th className="p-0"><div className="th-inner justify-end">Reconciled</div></th>
+              <th className="p-0"><div className="th-inner justify-end">Variance</div></th>
+              <th className="p-0"><div className="th-inner">Expected</div></th>
+              <th className="p-0"><div className="th-inner">Status</div></th>
+              <th className="p-0"><div className="th-inner">Exception</div></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100 dark:divide-gray-800">

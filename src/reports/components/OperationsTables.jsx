@@ -4,13 +4,13 @@ export function FulfilmentTable({ rows }) {
   return (
     <section className="mt-6">
       <h3 className="mb-2 text-sm font-semibold text-[#161815] dark:text-white">Fulfilment</h3>
-      <div className="overflow-x-auto">
-        <table className="w-max min-w-full border-collapse text-left text-sm">
+      <div className="app-data-table-shell overflow-x-auto">
+        <table className="app-data-table w-max min-w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:border-gray-700">
-              <th className="px-3 py-2.5 font-semibold whitespace-nowrap">Stage</th>
-              <th className="px-3 py-2.5 text-right font-semibold whitespace-nowrap">Orders</th>
-              <th className="px-3 py-2.5 text-right font-semibold whitespace-nowrap">Value</th>
+            <tr>
+              <th className="p-0"><div className="th-inner">Stage</div></th>
+              <th className="p-0"><div className="th-inner justify-end">Orders</div></th>
+              <th className="p-0"><div className="th-inner justify-end">Value</div></th>
             </tr>
           </thead>
           <tbody>
@@ -38,14 +38,14 @@ export function PaymentMixTable({ rows }) {
   return (
     <section className="mt-6">
       <h3 className="mb-2 text-sm font-semibold text-[#161815] dark:text-white">Payments</h3>
-      <div className="overflow-x-auto">
-        <table className="w-max min-w-full border-collapse text-left text-sm">
+      <div className="app-data-table-shell overflow-x-auto">
+        <table className="app-data-table w-max min-w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:border-gray-700">
-              <th className="px-3 py-2.5 font-semibold whitespace-nowrap">Method</th>
-              <th className="px-3 py-2.5 text-right font-semibold whitespace-nowrap">Orders</th>
-              <th className="px-3 py-2.5 text-right font-semibold whitespace-nowrap">Booked</th>
-              <th className="px-3 py-2.5 text-right font-semibold whitespace-nowrap">Collected</th>
+            <tr>
+              <th className="p-0"><div className="th-inner">Method</div></th>
+              <th className="p-0"><div className="th-inner justify-end">Orders</div></th>
+              <th className="p-0"><div className="th-inner justify-end">Booked</div></th>
+              <th className="p-0"><div className="th-inner justify-end">Collected</div></th>
             </tr>
           </thead>
           <tbody>
@@ -74,13 +74,13 @@ export function ReturnsTable({ rows }) {
   return (
     <section className="mt-6">
       <h3 className="mb-2 text-sm font-semibold text-[#161815] dark:text-white">Returns</h3>
-      <div className="overflow-x-auto">
-        <table className="w-max min-w-full border-collapse text-left text-sm">
+      <div className="app-data-table-shell overflow-x-auto">
+        <table className="app-data-table w-max min-w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:border-gray-700">
+            <tr>
               {["Return", "Brand", "Order", "Reason", "Condition", "Refund", "Status"].map((label) => (
-                <th key={label} className={`px-3 py-2.5 font-semibold whitespace-nowrap ${label === "Refund" ? "text-right" : ""}`}>
-                  {label}
+                <th key={label} className="p-0">
+                  <div className={`th-inner ${label === "Refund" ? "justify-end" : ""}`}>{label}</div>
                 </th>
               ))}
             </tr>

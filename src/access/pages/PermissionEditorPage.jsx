@@ -152,14 +152,14 @@ export function PermissionEditorPage() {
         </label>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-max min-w-full border-collapse text-left text-sm">
+      <div className="app-data-table-shell overflow-x-auto">
+        <table className="app-data-table w-max min-w-full border-collapse text-left text-sm">
           <caption className="sr-only">People who can be granted access</caption>
           <thead>
-            <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:border-gray-700">
+            <tr>
               {["Name", "Email", "Role", "Scope", "Grants"].map((column) => (
-                <th key={column} scope="col" className={`px-3 py-2.5 font-semibold whitespace-nowrap first:pl-0 ${column === "Grants" ? "text-right" : ""}`}>
-                  {column}
+                <th key={column} scope="col" className="p-0">
+                  <div className={`th-inner ${column === "Grants" ? "justify-end" : ""}`}>{column}</div>
                 </th>
               ))}
             </tr>
@@ -287,15 +287,25 @@ export function PermissionEditorPage() {
             })}
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-max min-w-full border-collapse text-left text-sm">
+          <div className="app-data-table-shell overflow-x-auto">
+            <table className="app-data-table w-max min-w-full border-collapse text-left text-sm">
               <caption className="sr-only">Permissions for {selected.name}</caption>
               <thead>
-                <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:border-gray-700">
-                  {groupId === "All" ? <th scope="col" className="py-2.5 pr-3 pl-0 font-semibold whitespace-nowrap">Group</th> : null}
-                  <th scope="col" className="px-3 py-2.5 font-semibold whitespace-nowrap first:pl-0">Permission</th>
-                  <th scope="col" className="px-3 py-2.5 font-semibold whitespace-nowrap">Key</th>
-                  <th scope="col" className="px-3 py-2.5 text-right font-semibold whitespace-nowrap">Grant</th>
+                <tr>
+                  {groupId === "All" ? (
+                    <th scope="col" className="p-0">
+                      <div className="th-inner">Group</div>
+                    </th>
+                  ) : null}
+                  <th scope="col" className="p-0">
+                    <div className="th-inner">Permission</div>
+                  </th>
+                  <th scope="col" className="p-0">
+                    <div className="th-inner">Key</div>
+                  </th>
+                  <th scope="col" className="p-0">
+                    <div className="th-inner justify-end">Grant</div>
+                  </th>
                 </tr>
               </thead>
               <tbody>

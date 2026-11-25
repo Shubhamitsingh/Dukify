@@ -226,13 +226,13 @@ export function DemoRequestsPage() {
             ))}
           </ul>
 
-          <div className="hidden overflow-x-auto md:block">
-            <table className="w-max border-collapse text-left text-sm">
-              <thead className="border-b border-[#EEF2F6] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:border-gray-700">
+          <div className="app-data-table-shell hidden overflow-x-auto md:block">
+            <table className="app-data-table w-max border-collapse text-left text-sm">
+              <thead>
                 <tr>
-                  {["Name", "Phone", "Email", "Brand", "Ticket", "Submitted"].map((label, index, list) => (
-                    <th key={label} className={`py-2.5 pl-0 font-semibold whitespace-nowrap ${index === list.length - 1 ? "pr-0" : "pr-10"}`}>
-                      {label}
+                  {["Name", "Phone", "Email", "Brand", "Ticket", "Submitted"].map((label) => (
+                    <th key={label} className="p-0">
+                      <div className="th-inner">{label}</div>
                     </th>
                   ))}
                 </tr>

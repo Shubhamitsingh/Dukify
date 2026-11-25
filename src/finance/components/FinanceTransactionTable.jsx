@@ -41,19 +41,19 @@ export function FinanceTransactionTable({ rows, onOpenOrder, title = "Transactio
         ))}
       </ul>
       <div className="hidden overflow-x-auto md:block">
-        <table className="min-w-full text-left text-sm">
-          <thead className="bg-gray-50/80 text-[11px] font-semibold tracking-wide text-gray-500 uppercase dark:bg-gray-900 dark:text-gray-400">
+        <table className="app-data-table min-w-full text-left text-sm">
+          <thead>
             <tr>
-              <th className="px-4 py-2.5">Transaction</th>
-              <th className="px-4 py-2.5">Date</th>
-              <th className="px-4 py-2.5">Brand</th>
-              <th className="px-4 py-2.5">Order</th>
-              <th className="px-4 py-2.5">Type</th>
-              <th className="px-4 py-2.5">Method</th>
-              <th className="px-4 py-2.5 text-right">Amount</th>
-              <th className="px-4 py-2.5">Status</th>
-              <th className="px-4 py-2.5">Reference</th>
-              <th className="px-4 py-2.5" />
+              <th className="p-0"><div className="th-inner">Transaction</div></th>
+              <th className="p-0"><div className="th-inner">Date</div></th>
+              <th className="p-0"><div className="th-inner">Brand</div></th>
+              <th className="p-0"><div className="th-inner">Order</div></th>
+              <th className="p-0"><div className="th-inner">Type</div></th>
+              <th className="p-0"><div className="th-inner">Method</div></th>
+              <th className="p-0"><div className="th-inner justify-end">Amount</div></th>
+              <th className="p-0"><div className="th-inner">Status</div></th>
+              <th className="p-0"><div className="th-inner">Reference</div></th>
+              <th className="p-0"><div className="th-inner justify-end" /></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100 dark:divide-gray-700">

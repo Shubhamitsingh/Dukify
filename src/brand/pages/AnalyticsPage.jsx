@@ -230,13 +230,18 @@ function SalesAnalytics({ partner, summary, series, priorSeries, tops, people })
       </section>
 
       <Surface title="Period scorecard">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+        <div className="app-data-table-shell overflow-x-auto">
+          <table className="app-data-table w-full min-w-[520px] text-sm">
+            <thead>
               <tr>
-                {["Metric", "This period", "Previous period", "Change"].map((label) => (
-                  <th key={label} className="px-4 py-3">
-                    {label}
+                {[
+                  ["Metric", false],
+                  ["This period", true],
+                  ["Previous period", true],
+                  ["Change", true],
+                ].map(([label, numeric]) => (
+                  <th key={label} className="p-0">
+                    <div className={`th-inner${numeric ? " justify-end" : ""}`}>{label}</div>
                   </th>
                 ))}
               </tr>
@@ -409,13 +414,18 @@ export default function AnalyticsPage({ section }) {
             <LineChart series={series} field="sales" />
           </Surface>
           <Surface title="Daily report">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left text-sm">
-                <thead className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+            <div className="app-data-table-shell overflow-x-auto">
+              <table className="app-data-table w-full min-w-[640px] text-sm">
+                <thead>
                   <tr>
-                    {["Date", "Orders", "Sales", "Estimated earnings"].map((label) => (
-                      <th key={label} className="px-4 py-3">
-                        {label}
+                    {[
+                      ["Date", false],
+                      ["Orders", true],
+                      ["Sales", true],
+                      ["Estimated earnings", true],
+                    ].map(([label, numeric]) => (
+                      <th key={label} className="p-0">
+                        <div className={`th-inner${numeric ? " justify-end" : ""}`}>{label}</div>
                       </th>
                     ))}
                   </tr>

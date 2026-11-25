@@ -16,19 +16,19 @@ export function OnlineReconTable({ rows }) {
         Flow: Payment pending → Captured → Gateway settlement pending → Reconciled. Refunds tracked separately.
       </p>
       <div className="overflow-x-auto">
-        <table className="min-w-[960px] w-full text-left text-sm">
-          <thead className="bg-gray-50 text-[11px] font-semibold tracking-wide text-gray-500 uppercase dark:bg-gray-900">
+        <table className="app-data-table min-w-[960px] w-full text-left text-sm">
+          <thead>
             <tr>
-              <th className="px-4 py-2.5">Order</th>
-              <th className="px-4 py-2.5">Brand</th>
-              <th className="px-4 py-2.5">Provider</th>
-              <th className="px-4 py-2.5">Captured</th>
-              <th className="px-4 py-2.5">Gateway ref</th>
-              <th className="px-4 py-2.5">Status</th>
-              <th className="px-4 py-2.5">Gateway fee</th>
-              <th className="px-4 py-2.5">Refund</th>
-              <th className="px-4 py-2.5">Recon date</th>
-              <th className="px-4 py-2.5">Exception</th>
+              <th className="p-0"><div className="th-inner">Order</div></th>
+              <th className="p-0"><div className="th-inner">Brand</div></th>
+              <th className="p-0"><div className="th-inner">Provider</div></th>
+              <th className="p-0"><div className="th-inner justify-end">Captured</div></th>
+              <th className="p-0"><div className="th-inner">Gateway ref</div></th>
+              <th className="p-0"><div className="th-inner">Status</div></th>
+              <th className="p-0"><div className="th-inner justify-end">Gateway fee</div></th>
+              <th className="p-0"><div className="th-inner">Refund</div></th>
+              <th className="p-0"><div className="th-inner">Recon date</div></th>
+              <th className="p-0"><div className="th-inner">Exception</div></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100 dark:divide-gray-800">

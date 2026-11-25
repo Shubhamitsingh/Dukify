@@ -24,17 +24,17 @@ export function BatchesPanel({ rows, canManage, onPatch, onOpenBrand }) {
   return (
     <>
       <Surface title="Settlement batches" action={<span className="text-[11px] text-gray-400">{rows.length} batches</span>}>
-        <div className="overflow-x-auto">
-          <table className="min-w-[900px] w-full text-left text-sm">
-            <thead className="bg-gray-50 text-[11px] font-semibold tracking-wide text-gray-500 uppercase dark:bg-gray-900">
+        <div className="app-data-table-shell overflow-x-auto">
+          <table className="app-data-table min-w-[900px] w-full text-sm">
+            <thead>
               <tr>
-                <th className="px-4 py-2.5">Batch</th>
-                <th className="px-4 py-2.5">Brand</th>
-                <th className="px-4 py-2.5">Period</th>
-                <th className="px-4 py-2.5">Net payable</th>
-                <th className="px-4 py-2.5">Expected</th>
-                <th className="px-4 py-2.5">Status</th>
-                <th className="px-4 py-2.5">Actions</th>
+                <th className="p-0"><div className="th-inner">Batch</div></th>
+                <th className="p-0"><div className="th-inner">Brand</div></th>
+                <th className="p-0"><div className="th-inner">Period</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Net payable</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Expected</div></th>
+                <th className="p-0"><div className="th-inner">Status</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Actions</div></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-800">

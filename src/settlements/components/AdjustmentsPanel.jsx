@@ -42,18 +42,18 @@ export function AdjustmentsPanel({ rows, brands, canManage, onAdd, onPatch }) {
           <p className="px-4 py-10 text-center text-sm text-gray-500">No adjustments for this period.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="min-w-[860px] w-full text-left text-sm">
-              <thead className="bg-gray-50 text-[11px] font-semibold tracking-wide text-gray-500 uppercase dark:bg-gray-900">
+            <table className="app-data-table min-w-[860px] w-full text-left text-sm">
+              <thead>
                 <tr>
-                  <th className="px-4 py-2.5">ID</th>
-                  <th className="px-4 py-2.5">Brand</th>
-                  <th className="px-4 py-2.5">Amount</th>
-                  <th className="px-4 py-2.5">Category</th>
-                  <th className="px-4 py-2.5">Related</th>
-                  <th className="px-4 py-2.5">Reason</th>
-                  <th className="px-4 py-2.5">Created</th>
-                  <th className="px-4 py-2.5">Status</th>
-                  <th className="px-4 py-2.5" />
+                  <th className="p-0"><div className="th-inner">ID</div></th>
+                  <th className="p-0"><div className="th-inner">Brand</div></th>
+                  <th className="p-0"><div className="th-inner justify-end">Amount</div></th>
+                  <th className="p-0"><div className="th-inner">Category</div></th>
+                  <th className="p-0"><div className="th-inner">Related</div></th>
+                  <th className="p-0"><div className="th-inner">Reason</div></th>
+                  <th className="p-0"><div className="th-inner">Created</div></th>
+                  <th className="p-0"><div className="th-inner">Status</div></th>
+                  <th className="p-0"><div className="th-inner justify-end" /></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-800">

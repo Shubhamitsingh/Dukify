@@ -135,16 +135,16 @@ export function ExpenseLedger() {
           ))}
         </ul>
         <div className="hidden overflow-x-auto md:block">
-          <table className="min-w-full text-left text-sm">
-            <thead className="bg-gray-50 text-[11px] font-semibold tracking-wide text-gray-500 uppercase dark:bg-gray-900">
+          <table className="app-data-table min-w-full text-left text-sm">
+            <thead>
               <tr>
-                <th className="px-3 py-2.5">ID</th>
-                <th className="px-3 py-2.5">Head</th>
-                <th className="px-3 py-2.5">Category</th>
-                <th className="px-3 py-2.5">Amount</th>
-                <th className="px-3 py-2.5">Month</th>
-                <th className="px-3 py-2.5">Note</th>
-                <th className="px-3 py-2.5">Actions</th>
+                <th className="p-0"><div className="th-inner">ID</div></th>
+                <th className="p-0"><div className="th-inner">Head</div></th>
+                <th className="p-0"><div className="th-inner">Category</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Amount</div></th>
+                <th className="p-0"><div className="th-inner">Month</div></th>
+                <th className="p-0"><div className="th-inner">Note</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Actions</div></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-700">

@@ -68,10 +68,14 @@ export default function ProductDetail() {
             </div>
           </Surface>
           <Surface title="Variants from the central record">
-            <div className="overflow-x-auto">
-            <table className="w-full min-w-[320px] text-left text-sm">
-              <thead className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
-                <tr><th className="px-3 py-3 sm:px-4">Size</th><th className="px-3 py-3 sm:px-4">SKU</th><th className="px-3 py-3 sm:px-4">Units</th></tr>
+            <div className="app-data-table-shell overflow-x-auto">
+            <table className="app-data-table w-full min-w-[320px] text-sm">
+              <thead>
+                <tr>
+                  <th className="p-0"><div className="th-inner">Size</div></th>
+                  <th className="p-0"><div className="th-inner">SKU</div></th>
+                  <th className="p-0"><div className="th-inner justify-end">Units</div></th>
+                </tr>
               </thead>
               <tbody>
                 {product.variants.map((variant) => (

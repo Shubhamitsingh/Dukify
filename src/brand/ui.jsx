@@ -302,20 +302,22 @@ export function Table({ columns, table }) {
           </li>
         ))}
       </ul>
-      <div className="hidden overflow-x-auto overscroll-x-contain md:block">
-        <table className="w-full min-w-[640px] text-left text-sm md:min-w-[720px]">
-          <thead className="border-b border-gray-100 bg-gray-50/80 text-xs font-semibold tracking-wide text-gray-500 uppercase dark:border-gray-700 dark:bg-gray-900/40">
+      <div className="hidden overflow-x-auto overscroll-x-contain rounded-xl border border-gray-200 md:block dark:border-gray-700">
+        <table className="app-data-table w-full min-w-[640px] text-sm md:min-w-[720px]">
+          <thead>
             <tr>
-              {columns.map((column) => (
-                <th key={column.key} className="whitespace-nowrap px-3 py-3 font-semibold sm:px-4">
-                  {column.sort === false ? (
-                    column.label
-                  ) : (
-                    <button type="button" className="inline-flex items-center gap-1" onClick={() => table.toggle(column.key)}>
-                      {column.label}
-                      {table.sort.key === column.key ? <span>{table.sort.dir === "asc" ? "↑" : "↓"}</span> : null}
-                    </button>
-                  )}
+              {columns.map((column, index) => (
+                <th key={column.key} className="p-0">
+                  <div className={`th-inner ${index === columns.length - 1 ? "justify-end" : ""}`}>
+                    {column.sort === false ? (
+                      column.label
+                    ) : (
+                      <button type="button" className="inline-flex items-center gap-1" onClick={() => table.toggle(column.key)}>
+                        {column.label}
+                        {table.sort.key === column.key ? <span>{table.sort.dir === "asc" ? "↑" : "↓"}</span> : null}
+                      </button>
+                    )}
+                  </div>
                 </th>
               ))}
             </tr>

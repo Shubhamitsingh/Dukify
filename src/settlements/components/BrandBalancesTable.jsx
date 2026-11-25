@@ -33,16 +33,16 @@ export function BrandBalancesTable({ rows, onOpen }) {
         ))}
       </ul>
       <div className="hidden overflow-x-auto md:block">
-        <table className="min-w-full text-left text-sm">
-          <thead className="bg-gray-50 text-[11px] font-semibold tracking-wide text-gray-500 uppercase dark:bg-gray-900">
+        <table className="app-data-table min-w-full text-left text-sm">
+          <thead>
             <tr>
-              <th className="px-4 py-2.5">Brand</th>
-              <th className="px-4 py-2.5">Eligible orders</th>
-              <th className="px-4 py-2.5">Eligible sales</th>
-              <th className="px-4 py-2.5">Net payable</th>
-              <th className="px-4 py-2.5">Next payout</th>
-              <th className="px-4 py-2.5">Status</th>
-              <th className="px-4 py-2.5" />
+              <th className="p-0"><div className="th-inner">Brand</div></th>
+              <th className="p-0"><div className="th-inner justify-end">Eligible orders</div></th>
+              <th className="p-0"><div className="th-inner justify-end">Eligible sales</div></th>
+              <th className="p-0"><div className="th-inner justify-end">Net payable</div></th>
+              <th className="p-0"><div className="th-inner">Next payout</div></th>
+              <th className="p-0"><div className="th-inner">Status</div></th>
+              <th className="p-0"><div className="th-inner justify-end" /></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100 dark:divide-gray-800">

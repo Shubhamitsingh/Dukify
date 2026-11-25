@@ -37,8 +37,15 @@ export default function Earnings() {
       {(section === "history" || section === "overview") && (
         <Surface title="Settlement history" className="mb-4">
           {books.history.length === 0 ? <Empty title="No completed month yet" body="Completed rows appear for delivered, paid orders before November 2026." /> : (
-            <table className="w-full text-left text-sm">
-              <thead className="text-xs font-semibold tracking-wide text-gray-500 uppercase"><tr><th className="px-4 py-3">Month</th><th className="px-4 py-3">Orders</th><th className="px-4 py-3">Sales</th><th className="px-4 py-3">Payable</th></tr></thead>
+            <table className="app-data-table w-full text-sm">
+              <thead>
+                <tr>
+                  <th className="p-0"><div className="th-inner">Month</div></th>
+                  <th className="p-0"><div className="th-inner justify-end">Orders</div></th>
+                  <th className="p-0"><div className="th-inner justify-end">Sales</div></th>
+                  <th className="p-0"><div className="th-inner justify-end">Payable</div></th>
+                </tr>
+              </thead>
               <tbody>
                 {books.history.map((row) => (
                   <tr key={row.month} className="border-t border-gray-100"><td className="px-4 py-3">{row.month}</td><td className="px-4 py-3">{row.orders}</td><td className="px-4 py-3">{inr(row.sales)}</td><td className="px-4 py-3">{inr(row.payable)}</td></tr>
@@ -60,11 +67,24 @@ export default function Earnings() {
         </Surface>
       ) : (
         <Surface title={section === "gross" ? "Gross sales" : section === "margin" ? "Gross margin" : section === "commission" ? "Commission" : section === "deductions" ? "Deductions" : "Order economics"}>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+          <div className="app-data-table-shell overflow-x-auto">
+            <table className="app-data-table w-full min-w-[760px] text-sm">
+              <thead>
                 <tr>
-                  {["Order", "Date", "Sales", "Margin", "Commission", "Gateway", "Shipping", "Estimated"].map((label) => <th key={label} className="px-4 py-3">{label}</th>)}
+                  {[
+                    ["Order", false],
+                    ["Date", false],
+                    ["Sales", true],
+                    ["Margin", true],
+                    ["Commission", true],
+                    ["Gateway", true],
+                    ["Shipping", true],
+                    ["Estimated", true],
+                  ].map(([label, numeric]) => (
+                    <th key={label} className="p-0">
+                      <div className={`th-inner${numeric ? " justify-end" : ""}`}>{label}</div>
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>

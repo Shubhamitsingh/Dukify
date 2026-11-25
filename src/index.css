@@ -231,12 +231,14 @@ body {
 }
 
 .app-topbar {
+  border: 1px solid var(--app-line, #e5e7eb);
   border-radius: var(--app-radius);
   background: #ffffff;
   box-shadow: none;
 }
 
 .dark .app-topbar {
+  border-color: rgba(255, 255, 255, 0.1);
   background: rgba(17, 24, 39, 0.94);
   box-shadow: none;
 }
@@ -264,6 +266,7 @@ body {
 @media (max-width: 1023px) {
   .app-topbar,
   .dark .app-topbar {
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 1rem;
     background: #001e55;
     color: #fff;
@@ -423,4 +426,128 @@ body {
     background: #1f2937;
     color: #fff;
   }
+}
+
+/* Shared data-table system — Orders desk chrome across admin + brand */
+.app-data-table-shell {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.dark .app-data-table-shell {
+  border-color: rgb(55 65 81);
+  background: #0b1a33;
+}
+
+.app-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.app-data-table thead,
+.app-data-table thead tr {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dark .app-data-table thead,
+.dark .app-data-table thead tr {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-bottom-color: rgb(55 65 81);
+}
+
+.app-data-table thead th {
+  padding: 0 !important;
+  vertical-align: middle;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  color: #475569 !important;
+  white-space: nowrap;
+}
+
+.dark .app-data-table thead th {
+  color: #d1d5db !important;
+}
+
+.app-data-table thead th .th-inner {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  white-space: nowrap;
+}
+
+.app-data-table thead th:first-child .th-inner {
+  padding-left: 1rem;
+}
+
+.app-data-table thead th:last-child .th-inner {
+  padding-right: 1rem;
+}
+
+.app-data-table thead th + th .th-inner {
+  border-left: 1px solid #e5e7eb;
+}
+
+.dark .app-data-table thead th + th .th-inner {
+  border-left-color: rgb(55 65 81);
+}
+
+.app-data-table thead th:not(:has(.th-inner)) {
+  height: 2.5rem;
+  padding: 0.625rem 0.75rem !important;
+}
+
+.app-data-table thead th + th:not(:has(.th-inner)) {
+  border-left: 1px solid #e5e7eb;
+}
+
+.dark .app-data-table thead th + th:not(:has(.th-inner)) {
+  border-left-color: rgb(55 65 81);
+}
+
+.app-data-table tbody tr {
+  border-bottom: 1px solid #f3f4f6 !important;
+  transition: background-color 0.12s ease;
+}
+
+.app-data-table tbody tr:last-child {
+  border-bottom: 0 !important;
+}
+
+.app-data-table tbody tr:hover {
+  background: #f8fafc !important;
+}
+
+.dark .app-data-table tbody tr {
+  border-bottom-color: rgb(31 41 55) !important;
+}
+
+.dark .app-data-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+.app-data-table tbody td {
+  padding: 0.625rem 0.75rem !important;
+  vertical-align: middle;
+  font-size: 13px !important;
+  color: #0f172a;
+}
+
+.dark .app-data-table tbody td {
+  color: #e5e7eb;
+}
+
+.app-data-table tbody td:first-child {
+  padding-left: 1rem !important;
+}
+
+.app-data-table tbody td:last-child {
+  padding-right: 1rem !important;
 }

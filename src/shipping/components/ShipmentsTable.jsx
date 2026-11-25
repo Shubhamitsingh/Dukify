@@ -9,13 +9,13 @@ export function ShipmentsTable({ rows, onOpen, onCopyAwb, onNdrDesk }) {
   return (
     <>
       <div className="hidden overflow-x-auto md:block">
-        <table className="w-max min-w-full border-collapse text-left text-sm">
+        <table className="app-data-table w-max min-w-full border-collapse text-left text-sm">
           <caption className="sr-only">Shipments</caption>
           <thead>
-            <tr className="border-b border-gray-100 text-[11px] font-semibold tracking-wide text-gray-500 uppercase dark:border-gray-700">
+            <tr>
               {["Order", "Brand", "Courier", "AWB", "Destination", "Payment", "Attempts", "Updated", "Status", ""].map((label) => (
-                <th key={label || "actions"} className="px-3 py-2.5 font-semibold whitespace-nowrap">
-                  {label}
+                <th key={label || "actions"} className="p-0">
+                  <div className="th-inner">{label}</div>
                 </th>
               ))}
             </tr>

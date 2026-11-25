@@ -33,9 +33,9 @@ export function ProductSalesTable({ rows, onSelect }) {
           </li>
         ))}
       </ul>
-      <div className="hidden overflow-x-auto md:block">
-        <table className="w-max min-w-full border-collapse text-left text-sm">
-          <thead className="border-b border-[#E2E8F0] text-[#64748B] dark:border-gray-700">
+      <div className="app-data-table-shell hidden overflow-x-auto md:block">
+        <table className="app-data-table w-max min-w-full text-sm">
+          <thead>
             <tr>
               <SortTh label="Product" column="product" sortKey={table.sortKey} sortDir={table.sortDir} onSort={table.toggleSort} />
               <SortTh label="SKU" column="sku" sortKey={table.sortKey} sortDir={table.sortDir} onSort={table.toggleSort} />

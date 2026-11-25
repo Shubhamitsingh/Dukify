@@ -48,14 +48,14 @@ export function BrandDetailModal({ row, onClose }) {
         <div>
           <p className="mb-2 text-xs font-semibold tracking-wide text-gray-500 uppercase">Orders in range</p>
           <div className="max-h-64 overflow-auto rounded-xl border border-gray-100 dark:border-gray-700">
-            <table className="min-w-full text-left text-sm">
-              <thead className="bg-gray-50 text-[11px] text-gray-500 dark:bg-gray-900">
+            <table className="app-data-table min-w-full text-left text-sm">
+              <thead>
                 <tr>
-                  <th className="px-3 py-2">Order</th>
-                  <th className="px-3 py-2">Product</th>
-                  <th className="px-3 py-2">Payment</th>
-                  <th className="px-3 py-2">Fulfilment</th>
-                  <th className="px-3 py-2 text-right">Value</th>
+                  <th className="p-0"><div className="th-inner">Order</div></th>
+                  <th className="p-0"><div className="th-inner">Product</div></th>
+                  <th className="p-0"><div className="th-inner">Payment</div></th>
+                  <th className="p-0"><div className="th-inner">Fulfilment</div></th>
+                  <th className="p-0"><div className="th-inner justify-end">Value</div></th>
                 </tr>
               </thead>
               <tbody>
@@ -124,14 +124,14 @@ export function ProductDetailModal({ row, orders = [], onClose }) {
         <div>
           <p className="mb-2 text-xs font-semibold tracking-wide text-gray-500 uppercase">Contributing orders</p>
           <div className="max-h-64 overflow-auto rounded-xl border border-gray-100 dark:border-gray-700">
-            <table className="min-w-full text-left text-sm">
-              <thead className="bg-gray-50 text-[11px] text-gray-500 dark:bg-gray-900">
+            <table className="app-data-table min-w-full text-left text-sm">
+              <thead>
                 <tr>
-                  <th className="px-3 py-2">Order</th>
-                  <th className="px-3 py-2">Brand</th>
-                  <th className="px-3 py-2">Date</th>
-                  <th className="px-3 py-2 text-right">Value</th>
-                  <th className="px-3 py-2 text-right">Supply</th>
+                  <th className="p-0"><div className="th-inner">Order</div></th>
+                  <th className="p-0"><div className="th-inner">Brand</div></th>
+                  <th className="p-0"><div className="th-inner">Date</div></th>
+                  <th className="p-0"><div className="th-inner justify-end">Value</div></th>
+                  <th className="p-0"><div className="th-inner justify-end">Supply</div></th>
                 </tr>
               </thead>
               <tbody>

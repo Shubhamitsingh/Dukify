@@ -2,9 +2,6 @@ import { CheckCircle2, MessageSquare, RotateCcw } from "lucide-react";
 import { TicketPriorityBadge, TicketStatusBadge } from "./TicketBadges";
 import { formatTicketStamp } from "../model";
 
-const th =
-  "border-b border-[#E2E8F0] px-3 py-2.5 text-left text-[11px] font-semibold tracking-wide whitespace-nowrap text-[#64748B] uppercase dark:border-gray-700";
-
 export function TicketDataTable({
   rows,
   sortKey,
@@ -31,19 +28,19 @@ export function TicketDataTable({
 
   return (
     <div>
-      <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white dark:border-gray-700 dark:bg-[#0b1a33]">
-        <table className="w-full min-w-[920px] border-collapse text-left text-sm">
+      <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-[#0b1a33]">
+        <table className="app-data-table w-full min-w-[920px] text-sm">
           <caption className="sr-only">Support tickets</caption>
           <thead>
             <tr>
-              <th className={th}>{sortLabel("Ticket", "id")}</th>
-              <th className={th}>Subject</th>
-              <th className={th}>Order</th>
-              <th className={th}>Category</th>
-              <th className={th}>{sortLabel("Priority", "priority")}</th>
-              <th className={th}>Status</th>
-              <th className={th}>{sortLabel("Last update", "updatedAt")}</th>
-              <th className={`${th} text-right`}>Actions</th>
+              <th className="p-0"><div className="th-inner">{sortLabel("Ticket", "id")}</div></th>
+              <th className="p-0"><div className="th-inner">Subject</div></th>
+              <th className="p-0"><div className="th-inner">Order</div></th>
+              <th className="p-0"><div className="th-inner">Category</div></th>
+              <th className="p-0"><div className="th-inner">{sortLabel("Priority", "priority")}</div></th>
+              <th className="p-0"><div className="th-inner">Status</div></th>
+              <th className="p-0"><div className="th-inner">{sortLabel("Last update", "updatedAt")}</div></th>
+              <th className="p-0"><div className="th-inner justify-end">Actions</div></th>
             </tr>
           </thead>
           <tbody>

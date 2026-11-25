@@ -138,13 +138,13 @@ export function AgentsPage() {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-max min-w-full border-collapse text-left text-sm">
+        <table className="app-data-table w-max min-w-full border-collapse text-left text-sm">
           <caption className="sr-only">Support agents roster</caption>
           <thead>
-            <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:border-gray-700">
+            <tr>
               {["Agent", "Team", "Skills", "Capacity", "Availability", "Invite", "Status", ""].map((label) => (
-                <th key={label || "action"} scope="col" className="px-3 py-2.5 font-semibold whitespace-nowrap first:pl-0">
-                  {label}
+                <th key={label || "action"} scope="col" className="p-0">
+                  <div className="th-inner">{label}</div>
                 </th>
               ))}
             </tr>

@@ -168,25 +168,27 @@ export function OrdersTable({
       </ul>
 
       <div className="hidden overflow-x-auto md:block">
-        <table className="min-w-full text-left">
+        <table className="app-data-table min-w-full">
           <thead>
-            <tr className="border-b border-gray-100 text-[13px] font-medium text-[#64748B] dark:border-gray-700">
-              <th className="w-10 px-4 py-2.5">
-                <input
-                  type="checkbox"
-                  className="h-4 w-4 rounded border-gray-300 accent-[#001E55]"
-                  checked={allVisibleSelected}
-                  onChange={(event) => onToggleAll(pageRows.map((row) => row.id), event.target.checked)}
-                  aria-label="Select orders on this page"
-                />
+            <tr>
+              <th className="w-10 p-0">
+                <div className="th-inner pl-4">
+                  <input
+                    type="checkbox"
+                    className="h-4 w-4 rounded border-gray-300 accent-[#001E55]"
+                    checked={allVisibleSelected}
+                    onChange={(event) => onToggleAll(pageRows.map((row) => row.id), event.target.checked)}
+                    aria-label="Select orders on this page"
+                  />
+                </div>
               </th>
-              <th className="whitespace-nowrap px-3 py-2.5">Order ID</th>
-              <th className="whitespace-nowrap px-3 py-2.5">Status</th>
-              <th className="whitespace-nowrap px-3 py-2.5">Items</th>
-              <th className="whitespace-nowrap px-3 py-2.5">Customer name</th>
-              <th className="whitespace-nowrap px-3 py-2.5">Customer email</th>
-              <th className="whitespace-nowrap px-3 py-2.5">Order date</th>
-              <th className="whitespace-nowrap px-4 py-2.5 text-right">Actions</th>
+              <th className="p-0"><div className="th-inner">Order ID</div></th>
+              <th className="p-0"><div className="th-inner">Status</div></th>
+              <th className="p-0"><div className="th-inner">Items</div></th>
+              <th className="p-0"><div className="th-inner">Customer name</div></th>
+              <th className="p-0"><div className="th-inner">Customer email</div></th>
+              <th className="p-0"><div className="th-inner">Order date</div></th>
+              <th className="p-0"><div className="th-inner justify-end pr-4">Actions</div></th>
             </tr>
           </thead>
           <tbody>

@@ -35,17 +35,17 @@ export function BrandSettlementsPanel({ rows }) {
           ))}
         </ul>
         <div className="hidden overflow-x-auto md:block">
-          <table className="min-w-full text-left text-sm">
-            <thead className="bg-gray-50 text-[11px] font-semibold tracking-wide text-gray-500 uppercase dark:bg-gray-900">
+          <table className="app-data-table min-w-full text-left text-sm">
+            <thead>
               <tr>
-                <th className="px-3 py-2.5">ID</th>
-                <th className="px-3 py-2.5">Brand</th>
-                <th className="px-3 py-2.5">Sales</th>
-                <th className="px-3 py-2.5">Payable</th>
-                <th className="px-3 py-2.5">Commission</th>
-                <th className="px-3 py-2.5">Deductions</th>
-                <th className="px-3 py-2.5">Status</th>
-                <th className="px-3 py-2.5">Date</th>
+                <th className="p-0"><div className="th-inner">ID</div></th>
+                <th className="p-0"><div className="th-inner">Brand</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Sales</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Payable</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Commission</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Deductions</div></th>
+                <th className="p-0"><div className="th-inner">Status</div></th>
+                <th className="p-0"><div className="th-inner">Date</div></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-700">

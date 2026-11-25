@@ -374,20 +374,22 @@ export function PricingPage() {
           )}
         </ul>
         <div className="hidden overflow-x-auto md:block">
-          <table className="w-full min-w-[960px] text-left text-sm">
-            <thead className="border-b border-gray-100 bg-gray-50/80 text-xs font-semibold tracking-wide text-gray-500 uppercase dark:border-gray-700 dark:bg-gray-900/40">
+          <table className="app-data-table w-full min-w-[960px] text-left text-sm">
+            <thead>
               <tr>
-                <th className="px-3 py-3">
-                  <input type="checkbox" checked={rows.length > 0 && selected.size === rows.length} onChange={toggleAll} />
+                <th className="w-10 p-0">
+                  <div className="th-inner">
+                    <input type="checkbox" checked={rows.length > 0 && selected.size === rows.length} onChange={toggleAll} />
+                  </div>
                 </th>
-                <th className="px-3 py-3">Image</th>
-                <th className="px-3 py-3">Product</th>
-                <th className="px-3 py-3">SKU</th>
-                <th className="px-3 py-3">Cost</th>
-                <th className="px-3 py-3">Supply</th>
-                <th className="px-3 py-3">Retail</th>
-                <th className="px-3 py-3">Margin</th>
-                <th className="px-3 py-3">Status</th>
+                <th className="p-0"><div className="th-inner">Image</div></th>
+                <th className="p-0"><div className="th-inner">Product</div></th>
+                <th className="p-0"><div className="th-inner">SKU</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Cost</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Supply</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Retail</div></th>
+                <th className="p-0"><div className="th-inner justify-end">Margin</div></th>
+                <th className="p-0"><div className="th-inner">Status</div></th>
               </tr>
             </thead>
             <tbody>
@@ -665,11 +667,13 @@ export function PricingPage() {
                 <div className="space-y-3">
                   <p className="text-sm text-gray-600">Edit cells before commit. Re-validate after changes.</p>
                   <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
-                    <table className="w-full min-w-[880px] text-left text-xs">
-                      <thead className="bg-gray-50 text-gray-500 dark:bg-gray-800">
+                    <table className="app-data-table w-full min-w-[880px] text-left text-xs">
+                      <thead>
                         <tr>
                           {["Row", "Name", "SKU", "Cost", "Supply", "Retail", "Status", "Qty", "Img"].map((label) => (
-                            <th key={label} className="px-2 py-2">{label}</th>
+                            <th key={label} className="p-0">
+                              <div className={`th-inner ${["Cost", "Supply", "Retail", "Qty"].includes(label) ? "justify-end" : ""}`}>{label}</div>
+                            </th>
                           ))}
                         </tr>
                       </thead>

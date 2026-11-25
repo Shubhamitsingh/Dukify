@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { LogIn } from "lucide-react";
 import { authenticate } from "./auth";
 import { DEMO_USERS, isDemoMode } from "./access";
@@ -15,59 +15,30 @@ const DEMO_PICKS = [
   { label: "Brand Staff", email: "staff@aisa.demo", password: "BrandStaff!2026" },
 ];
 
-const LOOKS = [
-  { src: "/landing/lp-d2c-flatlay.webp", alt: "Shirt on a studio stand" },
-  { src: "/landing/lp-d2c-rack.webp", alt: "Clothing on a store rack" },
-  { src: "/landing/lp-d2c-store.webp", alt: "Clothes hanging in a shop" },
-];
-
-/** Icon file ships on a black canvas. Knock out near-black so the mark can sit on a photo. */
-function DukifyMark({ className }) {
-  const [src, setSrc] = useState("");
-
-  useEffect(() => {
-    const image = new Image();
-    image.onload = () => {
-      const canvas = document.createElement("canvas");
-      canvas.width = image.width;
-      canvas.height = image.height;
-      const context = canvas.getContext("2d");
-      if (!context) return;
-      context.drawImage(image, 0, 0);
-      const frame = context.getImageData(0, 0, canvas.width, canvas.height);
-      const pixels = frame.data;
-      for (let index = 0; index < pixels.length; index += 4) {
-        if (pixels[index] < 24 && pixels[index + 1] < 24 && pixels[index + 2] < 24) {
-          pixels[index + 3] = 0;
-        }
-      }
-      context.putImageData(frame, 0, 0);
-      let minX = canvas.width;
-      let minY = canvas.height;
-      let maxX = 0;
-      let maxY = 0;
-      for (let y = 0; y < canvas.height; y += 1) {
-        for (let x = 0; x < canvas.width; x += 1) {
-          if (pixels[(y * canvas.width + x) * 4 + 3] < 16) continue;
-          if (x < minX) minX = x;
-          if (y < minY) minY = y;
-          if (x > maxX) maxX = x;
-          if (y > maxY) maxY = y;
-        }
-      }
-      const cropWidth = Math.max(1, maxX - minX + 1);
-      const cropHeight = Math.max(1, maxY - minY + 1);
-      const cropped = document.createElement("canvas");
-      cropped.width = cropWidth;
-      cropped.height = cropHeight;
-      cropped.getContext("2d").drawImage(canvas, minX, minY, cropWidth, cropHeight, 0, 0, cropWidth, cropHeight);
-      setSrc(cropped.toDataURL("image/png"));
-    };
-    image.src = "/logo/logo-dukify.png";
-  }, []);
-
-  if (!src) return <span className={`inline-block ${className}`} aria-hidden="true" />;
-  return <img src={src} alt="Dukify" className={className} />;
+/** Desktop left panel art only — not shown on phone. */
+function BrandPanelArt() {
+  return (
+    <svg viewBox="0 0 320 260" className="w-full max-w-[19rem]" aria-hidden="true">
+      <ellipse cx="160" cy="238" rx="118" ry="14" fill="#001E55" opacity="0.08" />
+      <rect x="58" y="48" width="10" height="170" rx="4" fill="#001E55" />
+      <rect x="252" y="48" width="10" height="170" rx="4" fill="#001E55" />
+      <rect x="58" y="48" width="204" height="12" rx="6" fill="#001E55" />
+      <path d="M88 78h28l6 78H82z" fill="#EE8802" opacity="0.9" />
+      <path d="M128 72h30l5 84h-40z" fill="#001E55" />
+      <path d="M168 80h28l7 76h-42z" fill="#F0A33A" />
+      <path d="M206 74h30l6 82h-42z" fill="#16356E" />
+      <path d="M102 68c0-8 8-14 14-14s14 6 14 14" fill="none" stroke="#94A3B8" strokeWidth="3" />
+      <path d="M143 64c0-8 8-14 14-14s14 6 14 14" fill="none" stroke="#94A3B8" strokeWidth="3" />
+      <path d="M182 70c0-8 8-14 14-14s14 6 14 14" fill="none" stroke="#94A3B8" strokeWidth="3" />
+      <path d="M221 66c0-8 8-14 14-14s14 6 14 14" fill="none" stroke="#94A3B8" strokeWidth="3" />
+      <rect x="28" y="178" width="28" height="36" rx="6" fill="#EE8802" opacity="0.35" />
+      <path d="M42 178c-10-22 2-40 2-40s14 16 8 40" fill="#001E55" opacity="0.55" />
+      <path d="M42 178c10-24-2-42-2-42s-12 18-6 42" fill="#001E55" opacity="0.4" />
+      <rect x="264" y="178" width="28" height="36" rx="6" fill="#EE8802" opacity="0.35" />
+      <path d="M278 178c-10-22 2-40 2-40s14 16 8 40" fill="#001E55" opacity="0.55" />
+      <path d="M278 178c10-24-2-42-2-42s-12 18-6 42" fill="#001E55" opacity="0.4" />
+    </svg>
+  );
 }
 
 export function LoginForm({ onSuccess }) {
@@ -187,38 +158,30 @@ export function LoginForm({ onSuccess }) {
   );
 }
 
-/** Split sign-in: campaign photo + one form. */
+/** Desktop: cream left brand panel. Phone: form only (aside hidden). */
 export function Login({ onSuccess }) {
   return (
     <div className="grid min-h-[100svh] bg-white lg:grid-cols-[minmax(0,1.15fr)_minmax(22rem,0.85fr)]">
-      <aside className="relative hidden min-h-[100svh] lg:block">
-        <img
-          src="/landing/lp-creator.webp"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#001E55] via-[#001E55]/25 to-[#001E55]/10" />
-        <div className="relative flex h-full flex-col justify-between p-10 xl:p-14">
-          <span className="inline-flex w-fit rounded-2xl bg-white p-2.5 shadow-lg shadow-[#001E55]/25">
-            <DukifyMark className="h-11 w-11 object-contain" />
-          </span>
-          <div className="max-w-lg">
-            <div className="mb-6 flex gap-2">
-              {LOOKS.map((look) => (
-                <img
-                  key={look.src}
-                  src={look.src}
-                  alt={look.alt}
-                  className="h-16 w-16 rounded-2xl object-cover ring-2 ring-white/80 sm:h-[4.5rem] sm:w-[4.5rem]"
-                />
-              ))}
+      <aside className="relative hidden min-h-[100svh] flex-col bg-[#FFF4E8] lg:flex">
+        <div className="shrink-0 px-12 pt-10 xl:px-16 xl:pt-12">
+          <img
+            src="/logo/logo-ducku-2.png"
+            alt="Dukify"
+            className="h-9 w-auto max-w-[9.5rem] object-contain object-left"
+          />
+        </div>
+        <div className="flex flex-1 items-center px-12 pb-12 xl:px-16 xl:pb-14">
+          <div className="w-full max-w-[22rem]">
+            <h2 className="text-[2rem] leading-[1.12] font-bold tracking-tight text-[#001E55] xl:text-[2.35rem]">
+              Unlock your brand
+              <span className="mt-1 block text-[#EE8802]">workspace</span>
+            </h2>
+            <p className="mt-4 max-w-[20rem] text-sm leading-relaxed text-[#64748B]">
+              Catalogue, storefront, and orders for every label on one desk.
+            </p>
+            <div className="mt-10">
+              <BrandPanelArt />
             </div>
-            <p className="text-4xl leading-[1.05] font-bold tracking-tight text-white xl:text-5xl">
-              Your brand workspace, in one place.
-            </p>
-            <p className="mt-4 max-w-sm text-base leading-relaxed text-white/80">
-              Catalogue, storefront, and orders for every label on the desk.
-            </p>
           </div>
         </div>
       </aside>

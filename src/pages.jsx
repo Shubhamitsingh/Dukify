@@ -1060,12 +1060,14 @@ function Table({ columns, rows, onRow }) {
           </li>
         ))}
       </ul>
-      <div className="hidden overflow-x-auto md:block">
-      <table className="w-full min-w-[640px] text-left text-sm">
-        <thead className="border-b border-gray-100 bg-gray-50/80 text-xs font-semibold tracking-wide text-gray-500 uppercase dark:border-gray-700 dark:bg-gray-900/40">
+      <div className="app-data-table-shell hidden overflow-x-auto md:block">
+      <table className="app-data-table w-full min-w-[640px] text-sm">
+        <thead>
           <tr>
             {columns.map((column) => (
-              <th key={column} className="px-4 py-3 font-semibold">{column}</th>
+              <th key={column} className="p-0">
+                <div className="th-inner">{column}</div>
+              </th>
             ))}
           </tr>
         </thead>
@@ -1913,8 +1915,16 @@ export function ModulePage({ id }) {
             })
           )}
         </ul>
-        <div className="hidden overflow-x-auto md:block">
-          <table className={`${isPurchasing ? "w-full table-fixed" : isBrands || isProducts || isSuppliers ? "w-max min-w-full" : "w-full min-w-[760px]"} border-collapse text-left text-sm`}>
+        <div className="app-data-table-shell hidden overflow-x-auto md:block">
+          <table
+            className={`app-data-table text-sm ${
+              isPurchasing
+                ? "w-full table-fixed"
+                : isBrands || isProducts || isSuppliers
+                  ? "w-max min-w-full"
+                  : "w-full min-w-[760px]"
+            }`}
+          >
             {isPurchasing ? (
               <colgroup>
                 <col style={{ width: "10%" }} />
@@ -1927,12 +1937,16 @@ export function ModulePage({ id }) {
                 <col style={{ width: "14%" }} />
               </colgroup>
             ) : null}
-            <thead className="border-b border-gray-100 text-[11px] font-semibold tracking-wide text-gray-500 uppercase dark:border-gray-700">
+            <thead>
               <tr>
                 {spec.columns.map(([key, label]) => {
-                  const numericHead = (isPurchasing && ["qty", "qtyReceived", "cost"].includes(key)) || (isBrands && ["partners", "customers", "orders", "owners"].includes(key));
+                  const numericHead =
+                    (isPurchasing && ["qty", "qtyReceived", "cost"].includes(key)) ||
+                    (isBrands && ["partners", "customers", "orders", "owners"].includes(key));
                   return (
-                    <th key={label} className={`px-3 py-2.5 font-semibold whitespace-nowrap align-middle ${numericHead ? "text-right" : ""}`}>{label}</th>
+                    <th key={label} className="p-0">
+                      <div className={`th-inner ${numericHead ? "justify-end" : ""}`}>{label}</div>
+                    </th>
                   );
                 })}
               </tr>
@@ -2612,8 +2626,8 @@ function BrandOrdersTable({ matrix, onBrand, compact = false }) {
           </li>
         ))}
       </ul>
-      <div className="hidden w-full overflow-x-auto md:block">
-      <table className="w-full table-fixed text-left text-sm">
+      <div className="app-data-table-shell hidden w-full overflow-x-auto md:block">
+      <table className="app-data-table w-full table-fixed text-sm">
         <colgroup>
           <col className="w-[22%]" />
           <col className="w-[9%]" />
@@ -2624,16 +2638,16 @@ function BrandOrdersTable({ matrix, onBrand, compact = false }) {
           <col className="w-[11%]" />
           <col className="w-[18%]" />
         </colgroup>
-        <thead className="border-b border-gray-100 text-xs font-semibold text-gray-500 dark:border-gray-700">
+        <thead>
           <tr>
-            <th className="px-3 py-2">Brand</th>
-            <th className="px-2 py-2 text-right">Today</th>
-            <th className="px-2 py-2 text-right">In period</th>
-            <th className="px-2 py-2 text-right">Total</th>
-            <th className="px-2 py-2 text-right">Pending</th>
-            <th className="px-2 py-2 text-right">Shipped</th>
-            <th className="px-2 py-2 text-right">Delivered</th>
-            <th className="px-3 py-2 text-right">Sales</th>
+            <th className="p-0"><div className="th-inner">Brand</div></th>
+            <th className="p-0"><div className="th-inner justify-end">Today</div></th>
+            <th className="p-0"><div className="th-inner justify-end">In period</div></th>
+            <th className="p-0"><div className="th-inner justify-end">Total</div></th>
+            <th className="p-0"><div className="th-inner justify-end">Pending</div></th>
+            <th className="p-0"><div className="th-inner justify-end">Shipped</div></th>
+            <th className="p-0"><div className="th-inner justify-end">Delivered</div></th>
+            <th className="p-0"><div className="th-inner justify-end">Sales</div></th>
           </tr>
         </thead>
         <tbody>

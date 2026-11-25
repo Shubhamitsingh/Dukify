@@ -88,14 +88,14 @@ export function BrandApplicationsPanel() {
         </label>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[1280px] border-collapse text-left text-sm">
+      <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-[#0b1a33]">
+        <table className="app-data-table w-max text-sm">
           <caption className="sr-only">Brand onboarding applications</caption>
           <thead>
-            <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:border-gray-700">
+            <tr>
               {COLUMNS.map((column) => (
-                <th key={column} scope="col" className="px-3 py-2.5 font-semibold whitespace-nowrap first:pl-0 last:pr-0">
-                  {column}
+                <th key={column} scope="col" className="p-0">
+                  <div className="th-inner w-max">{column}</div>
                 </th>
               ))}
             </tr>
@@ -111,42 +111,72 @@ export function BrandApplicationsPanel() {
               </tr>
             ) : (
               visible.map((row) => (
-                  <tr key={row.id} className="border-b border-[#EEF2F6] align-top dark:border-gray-800">
-                    <td className="py-3 pr-3 pl-0">
-                      <span className="font-mono text-xs font-semibold text-[#001E55] dark:text-white">{row.id}</span>
-                      {row.sample ? <span className="mt-0.5 block text-[10px] font-semibold tracking-wide text-[#64748B] uppercase">Sample</span> : null}
-                    </td>
-                    <td className="px-3 py-3 font-semibold text-[#161815] dark:text-white">{row.brandName}</td>
-                    <td className="px-3 py-3 text-[#334155] dark:text-gray-200">
-                      <span className="block">{row.contactName}</span>
-                      <span className="block text-xs text-[#64748B]">{row.designation}</span>
-                    </td>
-                    <td className="px-3 py-3 text-[#001E55] dark:text-white">{row.email}</td>
-                    <td className="px-3 py-3 whitespace-nowrap text-[#334155] dark:text-gray-200">{row.phone}</td>
-                    <td className="px-3 py-3 text-[#334155] dark:text-gray-200">{row.category}</td>
-                    <td className="px-3 py-3 text-[#334155] dark:text-gray-200">{row.city}</td>
-                    <td className="px-3 py-3 text-[#334155] dark:text-gray-200">{row.entityType || "—"}</td>
-                    <td className="px-3 py-3 text-[#334155] dark:text-gray-200">{row.sellModel || "—"}</td>
-                    <td className="px-3 py-3 whitespace-nowrap text-[#64748B]">{when(row.submittedAt)}</td>
-                    <td className="px-3 py-3">
-                      <StatusMark value={row.status} />
-                      {row.status === "Approved" ? (
-                        <p className="mt-1 max-w-[11rem] text-[11px] leading-4 text-[#64748B]">
-                          Login {row.email}. Scope {row.brandName} only. No email sent.
-                        </p>
-                      ) : null}
+                  <tr key={row.id} className="border-b border-[#EEF2F6] align-top last:border-b-0 dark:border-gray-800">
+                    <td className="py-3 pr-3 pl-4">
+                      <div className="w-max">
+                        <span className="font-mono text-xs font-semibold text-[#001E55] dark:text-white">{row.id}</span>
+                        {row.sample ? <span className="mt-0.5 block text-[10px] font-semibold tracking-wide text-[#64748B] uppercase">Sample</span> : null}
+                      </div>
                     </td>
                     <td className="px-3 py-3">
-                      <button type="button" className={`${cellButton} border border-[#E2E8F0] text-[#001E55] dark:border-gray-700 dark:text-white`} onClick={() => act(row.id, { status: "Under review" })}>Review</button>
+                      <div className="w-max max-w-[10rem] font-semibold text-[#161815] dark:text-white">{row.brandName}</div>
                     </td>
                     <td className="px-3 py-3">
-                      <button type="button" className={`${cellButton} border border-[#E2E8F0] text-[#001E55] dark:border-gray-700 dark:text-white`} onClick={() => act(row.id, { status: "More info requested" })}>Ask</button>
+                      <div className="w-max max-w-[9rem] text-[#334155] dark:text-gray-200">
+                        <span className="block">{row.contactName}</span>
+                        <span className="block text-xs text-[#64748B]">{row.designation}</span>
+                      </div>
                     </td>
                     <td className="px-3 py-3">
-                      <button type="button" className={`${cellButton} bg-[#166534] text-white`} onClick={() => act(row.id, { status: "Approved", rejectReason: "", invitePreview: true })}>Approve</button>
+                      <div className="w-max max-w-[12rem] truncate text-[#001E55] dark:text-white" title={row.email}>{row.email}</div>
                     </td>
-                    <td className="py-3 pr-0 pl-3">
-                      <button type="button" className={`${cellButton} bg-[#9F1239] text-white`} onClick={() => act(row.id, { status: "Rejected" })}>Reject</button>
+                    <td className="px-3 py-3">
+                      <div className="w-max whitespace-nowrap text-[#334155] dark:text-gray-200">{row.phone}</div>
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="w-max max-w-[8rem] text-[#334155] dark:text-gray-200">{row.category}</div>
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="w-max text-[#334155] dark:text-gray-200">{row.city}</div>
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="w-max max-w-[8rem] text-[#334155] dark:text-gray-200">{row.entityType || "—"}</div>
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="w-max max-w-[8rem] text-[#334155] dark:text-gray-200">{row.sellModel || "—"}</div>
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="w-max whitespace-nowrap text-[#64748B]">{when(row.submittedAt)}</div>
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="w-max max-w-[11rem]">
+                        <StatusMark value={row.status} />
+                        {row.status === "Approved" ? (
+                          <p className="mt-1 text-[11px] leading-4 text-[#64748B]">
+                            Login {row.email}. Scope {row.brandName} only. No email sent.
+                          </p>
+                        ) : null}
+                      </div>
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="w-max">
+                        <button type="button" className={`${cellButton} border border-[#E2E8F0] text-[#001E55] dark:border-gray-700 dark:text-white`} onClick={() => act(row.id, { status: "Under review" })}>Review</button>
+                      </div>
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="w-max">
+                        <button type="button" className={`${cellButton} border border-[#E2E8F0] text-[#001E55] dark:border-gray-700 dark:text-white`} onClick={() => act(row.id, { status: "More info requested" })}>Ask</button>
+                      </div>
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="w-max">
+                        <button type="button" className={`${cellButton} bg-[#166534] text-white`} onClick={() => act(row.id, { status: "Approved", rejectReason: "", invitePreview: true })}>Approve</button>
+                      </div>
+                    </td>
+                    <td className="py-3 pr-4 pl-3">
+                      <div className="w-max">
+                        <button type="button" className={`${cellButton} bg-[#9F1239] text-white`} onClick={() => act(row.id, { status: "Rejected" })}>Reject</button>
+                      </div>
                     </td>
                   </tr>
               ))
