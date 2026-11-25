@@ -18,6 +18,7 @@ import { AccessAuditPage } from "./access/pages/AccessAuditPage";
 import { WholesalerDetailPage } from "./wholesalers/WholesalerDetailPage";
 import { DeliveryPartnersPage } from "./delivery/DeliveryPartnersPage";
 import { ShippingPage } from "./shipping";
+import { InventoryPage } from "./inventory";
 
 const moduleIds = [
   "brands",
@@ -28,7 +29,6 @@ const moduleIds = [
   "suppliers",
   "purchasing",
   "warehouses",
-  "inventory",
   "private-label",
   "packaging",
   "returns",
@@ -62,6 +62,7 @@ function SuperAdminRoutes() {
       <Route path="/settings" element={<Gate><SettingsPage /></Gate>} />
       <Route path="/pricing" element={<Gate><PricingPage /></Gate>} />
       <Route path="/orders" element={<Gate><OrdersPage /></Gate>} />
+      <Route path="/inventory" element={<Gate><InventoryPage /></Gate>} />
       <Route path="/fulfilment" element={<Navigate to="/orders" replace />} />
       <Route path="/fulfillment" element={<Navigate to="/orders" replace />} />
       <Route path="/shipping" element={<Gate><ShippingPage /></Gate>} />

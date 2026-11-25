@@ -116,7 +116,7 @@ export const blanks = {
     date: "10 Nov 2026",
   },
   warehouses: { name: "", city: "Gurugram", bins: 0, inbound: 0, outbound: 0, status: "Operating" },
-  inventory: { sku: "", product: "", size: "M", color: "", warehouse: "Central warehouse", onHand: 0, reserved: 0, available: 0, damaged: 0, reorderAt: 12 },
+  inventory: { sku: "", product: "", size: "M", color: "", warehouse: "Central warehouse", onHand: 0, reserved: 0, available: 0, damaged: 0, reorderAt: 12, tags: [] },
   orders: {
     brand: "Aisa Clothing",
     brandId: "BRD-1001",
@@ -338,54 +338,115 @@ function noteReceipt(db, before, after) {
     date: "18 Nov 2026",
     note: "Session demo created when goods were confirmed. Not sent and not a tax invoice.",
   };
+  let next = {
+    ...db,
+    inventory,
+    supplierInvoices: [invoice, ...invoices],
+    suppliers: supplier
+      ? bump(db.suppliers, supplier.id, { invoices: (Number(supplier.invoices) || 0) + 1 })
+      : db.suppliers,
+  };
+  next = pushLedger(next, {
+    sku: after.sku || "",
+    product: after.product,
+    warehouse: after.warehouse || "Central warehouse",
+    mode: "receive",
+    qty: delta,
+    reason: `PO ${after.id} received`,
+  });
   return {
-    db: {
-      ...db,
-      inventory,
-      supplierInvoices: [invoice, ...invoices],
-      suppliers: supplier
-        ? bump(db.suppliers, supplier.id, { invoices: (Number(supplier.invoices) || 0) + 1 })
-        : db.suppliers,
-    },
+    db: next,
     note: `Added ${delta} sellable ${after.product} at ${after.warehouse || "Central warehouse"}. Session stock only.`,
+  };
+}
+
+function pushLedger(db, entry) {
+  const list = db.inventoryLedger || [];
+  return {
+    ...db,
+    inventoryLedger: [
+      {
+        id: nextId(list.length ? list : [{ id: "LED-00" }]),
+        when: "Just now",
+        ...entry,
+      },
+      ...list,
+    ],
   };
 }
 
 function moveStock(db, sku, qty, mode) {
   const bin = db.inventory.find((item) => item.sku === sku);
-  if (!bin) return { inventory: db.inventory, note: "No matching SKU, stock unchanged." };
+  if (!bin) return { inventory: db.inventory, note: "No matching SKU, stock unchanged.", ledger: null };
+  const amount = Math.max(0, Number(qty) || 0);
   if (mode === "reserve") {
-    if (bin.available < qty) return { inventory: db.inventory, note: "Not enough available stock to reserve." };
+    if (bin.available < amount) return { inventory: db.inventory, note: "Not enough available stock to reserve.", ledger: null };
     return {
-      inventory: bump(db.inventory, bin.id, { available: bin.available - qty, reserved: bin.reserved + qty }),
-      note: `Reserved ${qty} of ${sku}.`,
+      inventory: bump(db.inventory, bin.id, { available: bin.available - amount, reserved: bin.reserved + amount }),
+      note: `Reserved ${amount} of ${sku}.`,
+      ledger: { sku, product: bin.product, warehouse: bin.warehouse, mode: "reserve", qty: amount, reason: "Order packing" },
+    };
+  }
+  if (mode === "release") {
+    const freed = Math.min(bin.reserved, amount);
+    if (freed <= 0) return { inventory: db.inventory, note: `No reserved units to release for ${sku}.`, ledger: null };
+    return {
+      inventory: bump(db.inventory, bin.id, { reserved: bin.reserved - freed, available: bin.available + freed }),
+      note: `Released ${freed} of ${sku}.`,
+      ledger: { sku, product: bin.product, warehouse: bin.warehouse, mode: "release", qty: freed, reason: "Order cancelled" },
     };
   }
   if (mode === "ship") {
-    const fromReserved = Math.min(bin.reserved, qty);
-    const fromAvailable = Math.min(bin.available, qty - fromReserved);
+    const fromReserved = Math.min(bin.reserved, amount);
+    const fromAvailable = Math.min(bin.available, amount - fromReserved);
+    const shipped = fromReserved + fromAvailable;
     return {
       inventory: bump(db.inventory, bin.id, {
         reserved: bin.reserved - fromReserved,
         available: bin.available - fromAvailable,
-        onHand: Math.max(0, bin.onHand - fromReserved - fromAvailable),
+        onHand: Math.max(0, bin.onHand - shipped),
       }),
-      note: `Shipped ${fromReserved + fromAvailable} of ${sku}.`,
+      note: `Shipped ${shipped} of ${sku}.`,
+      ledger: { sku, product: bin.product, warehouse: bin.warehouse, mode: "ship", qty: shipped, reason: "Order shipped" },
     };
   }
   return {
     inventory: bump(db.inventory, bin.id, {
-      onHand: bin.onHand + qty,
-      available: bin.available + qty,
+      onHand: bin.onHand + amount,
+      available: bin.available + amount,
     }),
-    note: `Restocked ${qty}.`,
+    note: `Restocked ${amount}.`,
+    ledger: { sku, product: bin.product, warehouse: bin.warehouse, mode: "restock", qty: amount, reason: "Return restock" },
   };
+}
+
+function applyStockMove(db, sku, qty, mode) {
+  const moved = moveStock(db, sku, qty, mode);
+  let next = { ...db, inventory: moved.inventory };
+  if (moved.ledger) next = pushLedger(next, moved.ledger);
+  return { db: next, note: moved.note };
 }
 
 export function cascade(db, collection, before, after) {
   let next = db;
   const notes = [];
   const changed = (key) => before?.[key] !== after?.[key];
+
+  if (collection === "inventory" && before && after) {
+    const qtyKeys = ["onHand", "reserved", "available", "damaged", "reorderAt", "warehouse"];
+    const touched = qtyKeys.some((key) => changed(key)) || JSON.stringify(before.tags || []) !== JSON.stringify(after.tags || []);
+    if (touched) {
+      next = pushLedger(next, {
+        sku: after.sku,
+        product: after.product,
+        warehouse: after.warehouse,
+        mode: "adjust",
+        qty: Number(after.onHand) - Number(before.onHand) || Number(after.available) - Number(before.available) || 0,
+        reason: "Manual inventory edit",
+      });
+      notes.push(`Inventory ${after.sku} adjusted.`);
+    }
+  }
 
   if (collection === "purchases") {
     const receipt = noteReceipt(next, before, after);
@@ -491,23 +552,28 @@ export function cascade(db, collection, before, after) {
     if (task) {
       next = { ...next, fulfilment: bump(next.fulfilment, task.id, { status: after.fulfilment === "Confirmed" ? "Waiting payment check" : after.fulfilment }) };
     }
-    if (after.fulfilment === "Packing") {
-      const moved = moveStock(next, after.sku, Number(after.qty) || 1, "reserve");
-      next = { ...next, inventory: moved.inventory };
+    const reservedStates = new Set(["Packing", "Ready to ship"]);
+    if (after.fulfilment === "Packing" && before.fulfilment !== "Packing" && before.fulfilment !== "Ready to ship") {
+      const moved = applyStockMove(next, after.sku, Number(after.qty) || 1, "reserve");
+      next = moved.db;
+      notes.push(moved.note);
+    }
+    if (after.fulfilment === "Cancelled" && reservedStates.has(before.fulfilment)) {
+      const moved = applyStockMove(next, after.sku, Number(after.qty) || 1, "release");
+      next = moved.db;
       notes.push(moved.note);
     }
     if (after.fulfilment === "Shipped") {
-      const moved = moveStock(next, after.sku, Number(after.qty) || 1, "ship");
+      const moved = applyStockMove(next, after.sku, Number(after.qty) || 1, "ship");
       const exists = next.shipments.some((item) => item.order === after.id);
       next = {
-        ...next,
-        inventory: moved.inventory,
-        orders: bump(next.orders, after.id, { delivery: "In transit" }),
+        ...moved.db,
+        orders: bump(moved.db.orders, after.id, { delivery: "In transit" }),
         shipments: exists
-          ? next.shipments
+          ? moved.db.shipments
           : [
               {
-                id: nextId(next.shipments),
+                id: nextId(moved.db.shipments),
                 order: after.id,
                 courier: after.courier || "Delhivery",
                 awb: after.awb || `LOCAL${after.id.slice(-4)}`,
@@ -524,7 +590,7 @@ export function cascade(db, collection, before, after) {
                 updatedAt: new Date().toISOString(),
                 events: [{ id: `EVT-${Date.now()}`, text: "Opened from fulfilment Shipped", at: new Date().toISOString(), actor: "System" }],
               },
-              ...next.shipments,
+              ...moved.db.shipments,
             ],
       };
       notes.push(moved.note);
@@ -535,8 +601,8 @@ export function cascade(db, collection, before, after) {
   if (collection === "returns" && changed("status") && after.status === "Restock approved") {
     const order = next.orders.find((item) => item.id === after.order);
     if (order) {
-      const moved = moveStock(next, order.sku, 1, "restock");
-      next = { ...next, inventory: moved.inventory };
+      const moved = applyStockMove(next, order.sku, 1, "restock");
+      next = moved.db;
       notes.push(moved.note);
     } else {
       notes.push("That order is not in this sample, so stock was left as it is.");
