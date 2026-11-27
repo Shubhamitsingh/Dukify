@@ -122,7 +122,7 @@ export function Kpi({ label, value, note, tone = "slate", icon, trend, onClick }
 
 const pills = {
   Active: "bg-emerald-50 text-emerald-800",
-  Live: "bg-emerald-50 text-emerald-800",
+  Live: "bg-emerald-50 text-emerald-800 dark:bg-[#166534] dark:text-white",
   Approved: "bg-emerald-50 text-emerald-800",
   Paid: "bg-emerald-50 text-emerald-800",
   Delivered: "bg-emerald-50 text-emerald-800",
@@ -306,13 +306,13 @@ export function Table({ columns, table }) {
         <table className="app-data-table w-full min-w-[640px] text-sm md:min-w-[720px]">
           <thead>
             <tr>
-              {columns.map((column, index) => (
+              {columns.map((column) => (
                 <th key={column.key} className="p-0">
-                  <div className={`th-inner ${index === columns.length - 1 ? "justify-end" : ""}`}>
+                  <div className="th-inner justify-center">
                     {column.sort === false ? (
                       column.label
                     ) : (
-                      <button type="button" className="inline-flex items-center gap-1" onClick={() => table.toggle(column.key)}>
+                      <button type="button" className="inline-flex items-center justify-center gap-1" onClick={() => table.toggle(column.key)}>
                         {column.label}
                         {table.sort.key === column.key ? <span>{table.sort.dir === "asc" ? "↑" : "↓"}</span> : null}
                       </button>
@@ -1067,8 +1067,8 @@ export function FilterChip({ active, children, onClick, count }) {
       onClick={onClick}
       className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
         active
-          ? "border-leaf-500 bg-leaf-50 text-leaf-800 dark:bg-leaf-950/40 dark:text-leaf-200"
-          : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
+          ? "border-[#001E55] bg-[#001E55] text-white dark:border-[#EE8802] dark:bg-[#EE8802] dark:text-[#1A1208]"
+          : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
       }`}
     >
       <span>{children}</span>

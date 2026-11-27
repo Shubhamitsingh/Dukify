@@ -66,7 +66,11 @@ export default function Shell({ children, session, dark, onToggleDark, onLogout 
   const isDashboard = location.pathname.startsWith("/brand/dashboard");
   const hello = greeting(brand.contactName || brand.name);
   const sectionMenu = menu.find((group) => group.id === activeModule);
-  const showSectionChips = Boolean(sectionMenu?.items?.length) && !location.pathname.includes("/item/");
+  const showSectionChips =
+    Boolean(sectionMenu?.items?.length > 1) &&
+    !location.pathname.includes("/item/") &&
+    activeModule !== "settings" &&
+    activeModule !== "customers";
   const unread = notifications.filter((note) => !note.read);
   const recentNotices = useMemo(
     () =>
@@ -151,34 +155,35 @@ export default function Shell({ children, session, dark, onToggleDark, onLogout 
 
   const desktopWidth = collapsed ? 64 : 220;
   const drawerWidth = mobileOpen ? 260 : desktopWidth;
-  const railGap = 0;
   const workspacePad = desktopWidth + 12;
   const mark = (brand.name || "B").slice(0, 1).toUpperCase();
   const crumbs = findCrumb(location.pathname);
+  const railCollapsed = collapsed && !mobileOpen;
 
   return (
     <div className="app-shell">
       <aside
         className={`app-rail fixed z-40 flex flex-col overflow-hidden transition-[width,transform] duration-200 ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full max-lg:pointer-events-none max-lg:invisible"
+          railCollapsed ? "is-collapsed" : ""
+        } ${
+          mobileOpen ? "is-open translate-x-0" : "-translate-x-full max-lg:pointer-events-none max-lg:invisible"
         } lg:visible lg:translate-x-0 lg:pointer-events-auto max-lg:top-0`}
         style={{ width: drawerWidth }}
       >
-        <div className="flex h-[4.25rem] shrink-0 items-center gap-1 px-3">
-          <div className="flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden">
-            <div
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-xs font-semibold text-white shadow-sm shadow-leaf-500/30"
-              style={{ background: brand.color || "#001E55" }}
-            >
-              {mark}
+        <div
+          className={`flex h-14 shrink-0 items-center ${
+            railCollapsed ? "justify-center px-0" : "gap-1 px-2.5"
+          }`}
+        >
+          {railCollapsed ? null : (
+            <div className="flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden pl-2">
+              <img
+                src="/logo/logo-ducku-light.png"
+                alt="Dukify"
+                className="h-8 w-auto max-w-[9.5rem] object-contain object-left"
+              />
             </div>
-            {collapsed && !mobileOpen ? null : (
-              <div className="min-w-0">
-                <span className="block truncate text-sm font-semibold whitespace-nowrap text-white">{brand.name}</span>
-                <span className="block truncate text-[11px] text-white/55">Brand Partner</span>
-              </div>
-            )}
-          </div>
+          )}
           <button
             type="button"
             className="icon-btn hidden shrink-0 lg:inline-grid"
@@ -192,43 +197,35 @@ export default function Shell({ children, session, dark, onToggleDark, onLogout 
             <X className="h-4 w-4" />
           </button>
         </div>
+
         <nav className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain py-2 pb-3">
-          {visibleNavGroups.map((group) => (
-            <div key={group.label} className="mb-1.5">
-              {collapsed && !mobileOpen ? null : (
-                <p className="px-4 pt-2.5 pb-1.5 text-[10px] font-semibold tracking-[0.14em] text-white/40 uppercase">
-                  {group.label}
-                </p>
-              )}
-              {group.items.map((item) => {
-                const Icon = item.icon;
-                const active = activeModule === item.id;
-                const badge =
-                  item.id === "support"
-                    ? openTickets
-                    : item.id === "notifications"
-                      ? unread.length
-                      : 0;
-                return (
-                  <NavLink
-                    key={item.id}
-                    to={item.to}
-                    title={item.label}
-                    onClick={() => setMobileOpen(false)}
-                    className={() => `nav-link ${active ? "nav-link-active" : ""}`}
-                  >
-                    <Icon className="h-4 w-4 shrink-0" />
-                    {collapsed && !mobileOpen ? null : <span className="min-w-0 truncate">{item.label}</span>}
-                    {!(collapsed && !mobileOpen) && badge > 0 ? (
-                      <span className="ml-auto shrink-0 rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                        {badge}
-                      </span>
-                    ) : null}
-                  </NavLink>
-                );
-              })}
-            </div>
-          ))}
+          {visibleNavGroups.flatMap((group) => group.items).map((item) => {
+            const Icon = item.icon;
+            const active = activeModule === item.id;
+            const badge =
+              item.id === "support"
+                ? openTickets
+                : item.id === "notifications"
+                  ? unread.length
+                  : 0;
+            return (
+              <NavLink
+                key={item.id}
+                to={item.to}
+                title={item.label}
+                onClick={() => setMobileOpen(false)}
+                className={() => `nav-link ${active ? "nav-link-active" : ""}`}
+              >
+                <Icon className="h-4 w-4 shrink-0" />
+                {railCollapsed ? null : <span className="min-w-0 truncate">{item.label}</span>}
+                {!railCollapsed && badge > 0 ? (
+                  <span className="ml-auto shrink-0 rounded-full bg-[#EE8802] px-1.5 py-0.5 text-[10px] font-semibold text-[#001E55]">
+                    {badge}
+                  </span>
+                ) : null}
+              </NavLink>
+            );
+          })}
         </nav>
       </aside>
 
@@ -242,15 +239,25 @@ export default function Shell({ children, session, dark, onToggleDark, onLogout 
             <button type="button" className="icon-btn inline-grid shrink-0 lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Open menu">
               <Menu className="h-5 w-5" />
             </button>
+            <img
+              src="/logo/logo-ducku-light.png"
+              alt="Dukify"
+              className="h-7 w-auto max-w-[7.25rem] shrink-0 object-contain object-left lg:hidden"
+            />
             {isDashboard ? (
-              <p className="min-w-0 truncate text-sm font-bold tracking-tight sm:text-base lg:text-lg">
-                <span className="text-white lg:text-gray-900 dark:text-white">{hello.when}, </span>
-                <span className="font-semibold text-white lg:text-gray-900 dark:text-white">{hello.name.split(" ")[0]}</span>
-              </p>
+              <div className="hidden min-w-0 flex-1 flex-col justify-center overflow-hidden lg:flex">
+                <p className="truncate text-[10px] font-semibold tracking-[0.14em] text-gray-500 uppercase dark:text-gray-400">
+                  {hello.dayLine}
+                </p>
+                <p className="truncate text-sm font-bold tracking-tight text-gray-900 sm:text-base dark:text-white">
+                  <span>{hello.when}, </span>
+                  <span className="font-semibold">{hello.name.split(" ")[0]}</span>
+                </p>
+              </div>
             ) : (
-              <div className="min-w-0">
-                <p className="hidden truncate text-[11px] text-white/70 sm:block sm:text-xs lg:text-gray-500">{crumbs.join(" / ")}</p>
-                <p className="truncate text-sm font-semibold text-white lg:text-gray-900">{crumbs[crumbs.length - 1] || brand.name}</p>
+              <div className="hidden min-w-0 lg:block">
+                <p className="truncate text-[11px] text-gray-500">{crumbs.join(" / ")}</p>
+                <p className="truncate text-sm font-semibold text-gray-900 dark:text-white">{crumbs[crumbs.length - 1] || brand.name}</p>
               </div>
             )}
           </div>
@@ -399,8 +406,14 @@ export default function Shell({ children, session, dark, onToggleDark, onLogout 
                 aria-haspopup="menu"
                 aria-label="Account menu"
               >
-                <span className="grid place-items-center lg:h-8 lg:w-8 lg:rounded-full lg:bg-[#EEF3FA] lg:text-[#001E55]">
-                  <UserRound className="h-4 w-4" strokeWidth={2} />
+                <span
+                  className="grid place-items-center lg:h-8 lg:w-8 lg:rounded-full lg:text-[11px] lg:font-semibold lg:text-white"
+                  style={{ background: brand.color || undefined }}
+                >
+                  <span className="lg:hidden">
+                    <UserRound className="h-4 w-4" strokeWidth={2} />
+                  </span>
+                  <span className="hidden lg:grid lg:h-full lg:w-full lg:place-items-center">{mark}</span>
                 </span>
                 <span className="hidden text-left xl:block">
                   <span className="block text-[13px] leading-4 font-semibold text-gray-900 dark:text-white">

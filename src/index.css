@@ -430,7 +430,9 @@ body {
 
 /* Shared data-table system — Orders desk chrome across admin + brand */
 .app-data-table-shell {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   border-radius: 0.75rem;
   border: 1px solid #e5e7eb;
   background: #ffffff;
@@ -444,7 +446,7 @@ body {
 .app-data-table {
   width: 100%;
   border-collapse: collapse;
-  text-align: left;
+  text-align: center;
 }
 
 .app-data-table thead,
@@ -477,10 +479,13 @@ body {
 .app-data-table thead th .th-inner {
   display: flex;
   align-items: center;
+  justify-content: center !important;
   box-sizing: border-box;
+  width: 100%;
   height: 2.5rem;
   padding: 0 0.75rem;
   white-space: nowrap;
+  text-align: center;
 }
 
 .app-data-table thead th:first-child .th-inner {
@@ -491,17 +496,19 @@ body {
   padding-right: 1rem;
 }
 
-.app-data-table thead th + th .th-inner {
+/* Divider sits on the column edge (th), not inset inside padded title text */
+.app-data-table thead th + th {
   border-left: 1px solid #e5e7eb;
 }
 
-.dark .app-data-table thead th + th .th-inner {
+.dark .app-data-table thead th + th {
   border-left-color: rgb(55 65 81);
 }
 
 .app-data-table thead th:not(:has(.th-inner)) {
   height: 2.5rem;
   padding: 0.625rem 0.75rem !important;
+  text-align: center;
 }
 
 .app-data-table thead th + th:not(:has(.th-inner)) {
@@ -536,8 +543,18 @@ body {
 .app-data-table tbody td {
   padding: 0.625rem 0.75rem !important;
   vertical-align: middle;
+  text-align: center !important;
   font-size: 13px !important;
   color: #0f172a;
+}
+
+/* Keep action clusters / badges centered under titles */
+.app-data-table tbody td > .flex {
+  justify-content: center !important;
+}
+
+.app-data-table thead th .th-inner > button {
+  margin-inline: auto;
 }
 
 .dark .app-data-table tbody td {
