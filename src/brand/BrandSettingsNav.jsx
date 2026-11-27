@@ -103,7 +103,7 @@ export default function BrandSettingsNav({ section }) {
         <div className="sticky top-4 space-y-4 border-r border-gray-200/80 pr-4 dark:border-gray-800">
           {GROUPS.map((group) => (
             <div key={group.label}>
-              <p className="mb-1 px-2 text-[11px] font-medium text-gray-400 dark:text-gray-500">{group.label}</p>
+              <p className="mb-1 px-2 text-[12px] font-medium text-gray-400 dark:text-gray-500">{group.label}</p>
               <ul className="space-y-0.5">
                 {group.items.map(([id, label, Icon]) => (
                   <li key={id}>

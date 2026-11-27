@@ -120,7 +120,7 @@ export function buildShippingLabelHtml(order, settings = {}) {
   </div>`;
 
   const extraCss = `
-    .label { padding: 0.12in; display: flex; flex-direction: column; gap: 0.08in; font-size: 9.5px; line-height: 1.25; }
+    .label { padding: 0.12in; display: flex; flex-direction: column; gap: 0.08in; font-size: 10px; line-height: 1.25; }
     .mock-banner { background: #000; color: #fff; text-align: center; font-size: 8px; font-weight: 700; letter-spacing: 0.04em; padding: 3px 4px; }
     .header { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 4px; }
     .courier { font-size: 14px; font-weight: 800; text-transform: uppercase; }
@@ -147,7 +147,7 @@ export function buildShippingLabelHtml(order, settings = {}) {
     .sub { font-size: 8px; }
     .ship-from { border-top: 1px solid #000; padding-top: 3px; font-size: 8px; }
     .products { border-top: 1px dashed #000; padding-top: 3px; }
-    .line { display: grid; grid-template-columns: 0.9fr 1.4fr auto; gap: 4px; font-size: 7.5px; }
+    .line { display: grid; grid-template-columns: 0.9fr 1.4fr auto; gap: 4px; font-size: 8px; }
   `;
 
   return baseShell({

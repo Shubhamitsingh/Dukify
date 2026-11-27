@@ -18,7 +18,7 @@ export function TicketInformationPanel({ ticket, agents, onPatch }) {
 
   return (
     <section className="px-4 py-4">
-      <p className="text-[11px] font-semibold tracking-[0.14em] text-[#9A5B00] uppercase">Details</p>
+      <p className="text-[12px] font-semibold tracking-[0.14em] text-[#9A5B00] uppercase">Details</p>
       <p className="mt-1 text-sm font-semibold text-[#161815] dark:text-white">{ticket.requesterName}</p>
       <dl className="mt-3">
         {facts.map(([label, value]) => (
@@ -30,7 +30,7 @@ export function TicketInformationPanel({ ticket, agents, onPatch }) {
       </dl>
 
       <div className="mt-4 space-y-3 border-t border-[#E6E1D8] pt-4 dark:border-gray-800">
-        <label className="block text-[11px] font-semibold tracking-wide text-[#64748B] uppercase">
+        <label className="block text-[12px] font-semibold tracking-wide text-[#64748B] uppercase">
           Status
           <select className={field} value={ticket.status} onChange={(event) => onPatch({ status: event.target.value }, `Status → ${event.target.value}`)}>
             {TICKET_STATUSES.map((status) => (
@@ -38,7 +38,7 @@ export function TicketInformationPanel({ ticket, agents, onPatch }) {
             ))}
           </select>
         </label>
-        <label className="block text-[11px] font-semibold tracking-wide text-[#64748B] uppercase">
+        <label className="block text-[12px] font-semibold tracking-wide text-[#64748B] uppercase">
           Priority
           <select className={field} value={ticket.priority} onChange={(event) => onPatch({ priority: event.target.value }, `Priority → ${event.target.value}`)}>
             {TICKET_PRIORITIES.map((priority) => (
@@ -46,7 +46,7 @@ export function TicketInformationPanel({ ticket, agents, onPatch }) {
             ))}
           </select>
         </label>
-        <label className="block text-[11px] font-semibold tracking-wide text-[#64748B] uppercase">
+        <label className="block text-[12px] font-semibold tracking-wide text-[#64748B] uppercase">
           Agent
           <select
             className={field}

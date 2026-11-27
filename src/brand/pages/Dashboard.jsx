@@ -312,8 +312,8 @@ export default function Dashboard({ section }) {
         <section className="space-y-2.5">
           <div className="flex w-full flex-col gap-2 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="shrink-0 text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Brand orders</p>
-              <button type="button" className="btn-primary px-2.5 py-1.5 text-[11px] lg:hidden" onClick={() => navigate("/brand/orders/all")}>
+              <p className="shrink-0 text-[12px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Brand orders</p>
+              <button type="button" className="btn-primary px-2.5 py-1.5 text-[12px] lg:hidden" onClick={() => navigate("/brand/orders/all")}>
                 Orders desk
               </button>
             </div>
@@ -323,7 +323,7 @@ export default function Dashboard({ section }) {
                   {label}
                 </FilterChip>
               ))}
-              <button type="button" className="btn-primary hidden shrink-0 px-2.5 py-1.5 text-[11px] lg:inline-flex" onClick={() => navigate("/brand/orders/all")}>
+              <button type="button" className="btn-primary hidden shrink-0 px-2.5 py-1.5 text-[12px] lg:inline-flex" onClick={() => navigate("/brand/orders/all")}>
                 Orders desk
               </button>
             </div>
@@ -339,7 +339,7 @@ export default function Dashboard({ section }) {
                 key={label}
                 className="rounded-xl border border-gray-200/80 bg-white px-3 py-2.5 shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-800"
               >
-                <p className="text-[11px] font-medium text-gray-500">{label}</p>
+                <p className="text-[12px] font-medium text-gray-500">{label}</p>
                 <p
                   className={`mt-1 text-base font-semibold tabular-nums ${
                     tone === "amber" ? "text-amber-700" : tone === "pink" ? "text-leaf-700" : "text-gray-900 dark:text-white"
@@ -353,7 +353,7 @@ export default function Dashboard({ section }) {
         </section>
 
         <section>
-          <p className="mb-2.5 text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Every desk</p>
+          <p className="mb-2.5 text-[12px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Every desk</p>
           <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {deskCards.map((item) => {
               const Icon = item.Icon;
@@ -373,7 +373,7 @@ export default function Dashboard({ section }) {
                     </span>
                   </span>
                   <span className="mt-2 block truncate text-xs font-semibold text-gray-800 dark:text-gray-100">{item.label}</span>
-                  <span className="block truncate text-[11px] text-gray-500">{item.note}</span>
+                  <span className="block truncate text-[12px] text-gray-500">{item.note}</span>
                 </button>
               );
             })}
@@ -654,7 +654,7 @@ function ActivityPage({ feed, unread, openTickets, pending, navigate }) {
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-2">
                         <span className="text-sm font-semibold text-gray-900 dark:text-white">{item.title}</span>
-                        <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-gray-500 uppercase dark:bg-gray-800">
+                        <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[12px] font-semibold tracking-wide text-gray-500 uppercase dark:bg-gray-800">
                           {meta.label}
                         </span>
                         {item.unread ? <span className="h-1.5 w-1.5 rounded-full bg-rose-500" /> : null}
@@ -662,9 +662,9 @@ function ActivityPage({ feed, unread, openTickets, pending, navigate }) {
                       <span className="mt-0.5 block text-xs leading-4 text-gray-500">{item.body}</span>
                       <span className="mt-1.5 flex flex-wrap items-center gap-2">
                         {item.kind === "order" || item.kind === "ticket" ? <Status value={item.meta} /> : (
-                          <span className="text-[11px] capitalize text-gray-400">{item.meta}</span>
+                          <span className="text-[12px] capitalize text-gray-400">{item.meta}</span>
                         )}
-                        <span className="text-[11px] text-gray-400">{formatDate(item.at.slice(0, 10))}</span>
+                        <span className="text-[12px] text-gray-400">{formatDate(item.at.slice(0, 10))}</span>
                       </span>
                     </span>
                   </button>

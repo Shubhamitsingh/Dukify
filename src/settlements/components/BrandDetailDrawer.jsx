@@ -52,7 +52,7 @@ export function BrandDetailDrawer({ row, history = [], onClose }) {
         </p>
 
         <section>
-          <h3 className="mb-2 text-[11px] font-semibold tracking-[0.08em] text-gray-500 uppercase">Calculation</h3>
+          <h3 className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-gray-500 uppercase">Calculation</h3>
           <ul className="divide-y divide-gray-100 border-y border-gray-100 dark:divide-gray-800 dark:border-gray-800">
             {row.formula
               .filter((line) => line.emphasize || line.label === "Eligible sales" || Math.abs(line.amount) > 0)
@@ -73,14 +73,14 @@ export function BrandDetailDrawer({ row, history = [], onClose }) {
 
         <div className="grid gap-5 sm:grid-cols-2">
           <section>
-            <h3 className="mb-2 text-[11px] font-semibold tracking-[0.08em] text-gray-500 uppercase">Eligible orders</h3>
+            <h3 className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-gray-500 uppercase">Eligible orders</h3>
             {row.orderLines.length ? (
               <ul className="space-y-2">
                 {row.orderLines.map((line) => (
                   <li key={line.id} className="flex items-baseline justify-between gap-3 text-sm">
                     <div className="min-w-0">
                       <p className="font-medium text-gray-900 dark:text-white">{line.id}</p>
-                      <p className="text-[11px] text-gray-500">
+                      <p className="text-[12px] text-gray-500">
                         {line.channel} · {line.method} · {line.date}
                       </p>
                     </div>
@@ -94,14 +94,14 @@ export function BrandDetailDrawer({ row, history = [], onClose }) {
           </section>
 
           <section>
-            <h3 className="mb-2 text-[11px] font-semibold tracking-[0.08em] text-gray-500 uppercase">History</h3>
+            <h3 className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-gray-500 uppercase">History</h3>
             {history.length ? (
               <ul className="space-y-2">
                 {history.map((batch) => (
                   <li key={batch.id} className="flex items-baseline justify-between gap-3 text-sm">
                     <div className="min-w-0">
                       <p className="font-medium text-gray-900 dark:text-white">{batch.id}</p>
-                      <p className="text-[11px] text-gray-500">
+                      <p className="text-[12px] text-gray-500">
                         {batch.periodLabel} · {batch.status}
                       </p>
                     </div>

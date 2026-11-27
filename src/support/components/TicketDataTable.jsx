@@ -66,7 +66,7 @@ export function TicketDataTable({
                       <span className="inline-flex max-w-[18rem] items-center gap-1.5">
                         <span className="truncate text-[13px] text-[#0F172A] dark:text-gray-100">{ticket.subject}</span>
                         {replies > 0 ? (
-                          <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] text-[#94A3B8]">
+                          <span className="inline-flex shrink-0 items-center gap-0.5 text-[12px] text-[#94A3B8]">
                             <MessageSquare className="h-3 w-3" />
                             {replies}
                           </span>

@@ -26,7 +26,7 @@ function Section({ title, action, children }) {
 function Field({ label, children }) {
   return (
     <div>
-      <p className="mb-0.5 text-[11px] font-medium text-[#94A3B8]">{label}</p>
+      <p className="mb-0.5 text-[12px] font-medium text-[#94A3B8]">{label}</p>
       <div className="text-sm leading-5 text-[#161815] dark:text-white">{children}</div>
     </div>
   );

@@ -12,7 +12,7 @@ export function BrandBalancesTable({ rows, onOpen }) {
   }
 
   return (
-    <Surface title="Brand balances" action={<span className="text-[11px] text-gray-400">{rows.length} brands</span>}>
+    <Surface title="Brand balances" action={<span className="text-[12px] text-gray-400">{rows.length} brands</span>}>
       <ul className="divide-y divide-gray-100 md:hidden dark:divide-gray-800">
         {rows.map((row) => (
           <li key={row.brand}>
@@ -27,7 +27,7 @@ export function BrandBalancesTable({ rows, onOpen }) {
                 <Status value={row.status} />
               </div>
               <p className="mt-2 text-sm font-semibold tabular-nums text-gray-900 dark:text-white">{inr(row.netPayable)}</p>
-              <p className="mt-0.5 text-[11px] text-gray-400">{row.expectedPayoutDate}</p>
+              <p className="mt-0.5 text-[12px] text-gray-400">{row.expectedPayoutDate}</p>
             </button>
           </li>
         ))}
@@ -66,7 +66,7 @@ export function BrandBalancesTable({ rows, onOpen }) {
           </tbody>
         </table>
       </div>
-      <p className="border-t border-gray-100 px-4 py-2 text-[11px] text-gray-400 dark:border-gray-700">
+      <p className="border-t border-gray-100 px-4 py-2 text-[12px] text-gray-400 dark:border-gray-700">
         Eligible sales ≠ funds remitted. Full fee / refund / hold breakdown opens in brand detail. Supply cost is not deducted here.
       </p>
     </Surface>

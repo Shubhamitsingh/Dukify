@@ -28,12 +28,12 @@ export function FinanceSummaryCards({ summary }) {
         >
           <div className="flex items-center gap-2">
             <span className={`h-1.5 w-1.5 rounded-full ${TONES[card.tone]}`} />
-            <p className="text-[11px] font-semibold tracking-[0.04em] text-gray-500 uppercase">{card.label}</p>
+            <p className="text-[12px] font-semibold tracking-[0.04em] text-gray-500 uppercase">{card.label}</p>
           </div>
-          <p className="mt-3 text-[1.35rem] font-semibold tracking-tight tabular-nums text-gray-900 dark:text-white">
+          <p className="mt-3 text-[24px] font-semibold tracking-tight tabular-nums text-gray-900 dark:text-white">
             {inr(summary[card.key] || 0)}
           </p>
-          <p className="mt-1 text-[11px] leading-4 text-gray-400">{card.note}</p>
+          <p className="mt-1 text-[12px] leading-4 text-gray-400">{card.note}</p>
         </div>
       ))}
     </div>

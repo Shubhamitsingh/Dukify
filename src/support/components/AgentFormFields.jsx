@@ -9,7 +9,7 @@ const field =
   "w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#001E55] outline-none focus:border-[#EE8802] focus:ring-4 focus:ring-[#EE8802]/15 dark:border-gray-700 dark:bg-gray-950 dark:text-white";
 
 const chip =
-  "rounded-lg px-2.5 py-1 text-[11px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802]";
+  "rounded-lg px-2.5 py-1 text-[12px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802]";
 const chipOn = "bg-[#001E55] text-white";
 const chipOff = "text-[#64748B] ring-1 ring-[#E2E8F0] hover:bg-[#F7F9FC] dark:ring-gray-700 dark:hover:bg-gray-800";
 
@@ -106,7 +106,7 @@ export function AgentFormFields({ draft, onChange, skillOptions = [], agents = [
       </div>
 
       <div>
-        <p className="mb-1.5 text-[11px] font-medium text-[#64748B]">Skills / ticket topics</p>
+        <p className="mb-1.5 text-[12px] font-medium text-[#64748B]">Skills / ticket topics</p>
         <div className="flex flex-wrap gap-1.5">
           {skillOptions.length ? (
             skillOptions.map((skill) => {
@@ -130,7 +130,7 @@ export function AgentFormFields({ draft, onChange, skillOptions = [], agents = [
       </div>
 
       <div>
-        <p className="mb-1.5 text-[11px] font-medium text-[#64748B]">Languages</p>
+        <p className="mb-1.5 text-[12px] font-medium text-[#64748B]">Languages</p>
         <div className="flex flex-wrap gap-1.5">
           {AGENT_LANGUAGES.map((lang) => {
             const on = (draft.languages || []).includes(lang);
@@ -173,7 +173,7 @@ export function AgentFormFields({ draft, onChange, skillOptions = [], agents = [
 function Field({ label, required, children }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-[11px] font-medium text-[#64748B]">
+      <span className="mb-1 block text-[12px] font-medium text-[#64748B]">
         {label}
         {required ? <span className="text-rose-500"> *</span> : null}
       </span>

@@ -7,7 +7,7 @@ const HEALTH_TONE = {
 
 function HealthBadge({ value }) {
   return (
-    <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ring-1 ring-inset ${HEALTH_TONE[value] || HEALTH_TONE.Damaged}`}>
+    <span className={`inline-flex rounded-full px-2 py-0.5 text-[12px] font-semibold ring-1 ring-inset ${HEALTH_TONE[value] || HEALTH_TONE.Damaged}`}>
       {value}
     </span>
   );
@@ -42,9 +42,9 @@ export function InventoryTable({ rows, selected, onToggle, onToggleAll, onOpen }
                     <HealthBadge value={row.health} />
                   </div>
                   <dl className="mt-2 grid grid-cols-3 gap-x-3 gap-y-1.5 text-xs">
-                    <div><dt className="text-[10px] font-semibold text-gray-400 uppercase">Avail</dt><dd className="tabular-nums">{row.available}</dd></div>
-                    <div><dt className="text-[10px] font-semibold text-gray-400 uppercase">Incoming</dt><dd className="tabular-nums">{row.incoming}</dd></div>
-                    <div><dt className="text-[10px] font-semibold text-gray-400 uppercase">Runway</dt><dd className="tabular-nums">{row.runwayLabel}</dd></div>
+                    <div><dt className="text-[12px] font-semibold text-gray-400 uppercase">Avail</dt><dd className="tabular-nums">{row.available}</dd></div>
+                    <div><dt className="text-[12px] font-semibold text-gray-400 uppercase">Incoming</dt><dd className="tabular-nums">{row.incoming}</dd></div>
+                    <div><dt className="text-[12px] font-semibold text-gray-400 uppercase">Runway</dt><dd className="tabular-nums">{row.runwayLabel}</dd></div>
                   </dl>
                 </button>
               </div>
@@ -102,7 +102,7 @@ export function InventoryTable({ rows, selected, onToggle, onToggleAll, onOpen }
                   <td className="px-3 py-2.5 whitespace-nowrap font-mono text-xs font-semibold text-[#001E55] dark:text-white">{row.sku}</td>
                   <td className="px-3 py-2.5 whitespace-nowrap">
                     <span className="block font-medium text-[#161815] dark:text-white">{row.product}</span>
-                    <span className="block text-[11px] text-[#64748B]">{row.size} · {row.color}</span>
+                    <span className="block text-[12px] text-[#64748B]">{row.size} · {row.color}</span>
                   </td>
                   <td className="px-3 py-2.5 whitespace-nowrap text-[#334155] dark:text-gray-200">{row.warehouse}</td>
                   <td className="px-3 py-2.5 text-right tabular-nums">{row.onHand}</td>

@@ -162,22 +162,22 @@ export function AgentsPage() {
                   <td className="py-2.5 pr-3 pl-0 whitespace-nowrap">
                     <button type="button" className="text-left" onClick={() => openAgent(agent)}>
                       <p className="font-medium text-[#161815] dark:text-white">{agent.name}</p>
-                      <p className="text-[11px] text-[#64748B]">{agent.email}</p>
+                      <p className="text-[12px] text-[#64748B]">{agent.email}</p>
                     </button>
                   </td>
                   <td className="px-3 py-2.5 whitespace-nowrap text-[#334155] dark:text-gray-200">{agent.team}</td>
-                  <td className="max-w-[14rem] px-3 py-2.5 text-[11px] text-[#64748B]">
+                  <td className="max-w-[14rem] px-3 py-2.5 text-[12px] text-[#64748B]">
                     {(agent.skills || []).slice(0, 3).join(" · ") || "—"}
                     {(agent.skills || []).length > 3 ? ` +${agent.skills.length - 3}` : ""}
                   </td>
                   <td className="px-3 py-2.5 whitespace-nowrap tabular-nums text-[#334155] dark:text-gray-200">
                     {agent.openTickets}/{agent.capacity}
                     {agent.atCapacity ? (
-                      <span className="ml-1 text-[11px] font-semibold text-amber-700">Full</span>
+                      <span className="ml-1 text-[12px] font-semibold text-amber-700">Full</span>
                     ) : null}
                   </td>
                   <td className="px-3 py-2.5 whitespace-nowrap text-[#334155] dark:text-gray-200">{agent.availability}</td>
-                  <td className="px-3 py-2.5 whitespace-nowrap text-[11px] text-[#64748B]">{agent.inviteStatus}</td>
+                  <td className="px-3 py-2.5 whitespace-nowrap text-[12px] text-[#64748B]">{agent.inviteStatus}</td>
                   <td className="px-3 py-2.5 whitespace-nowrap">
                     <Status value={agent.status} />
                   </td>

@@ -164,7 +164,7 @@ export function ApplyPage() {
 
         {saved ? (
           <div className="mt-8">
-            <h1 className="text-[1.7rem] font-bold tracking-tight text-[#001E55]">Application received</h1>
+            <h1 className="text-[24px] font-bold tracking-tight text-[#001E55]">Application received</h1>
             <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
               Reference <span className="font-semibold text-[#001E55]">{saved.id}</span>. Our team will contact you
               about next steps. This screen does not mean the brand is approved.
@@ -181,7 +181,7 @@ export function ApplyPage() {
           </div>
         ) : (
           <form className="mt-8" onSubmit={submit} noValidate>
-            <h1 className="text-[1.7rem] font-bold tracking-tight text-[#001E55]">Apply to onboard your brand</h1>
+            <h1 className="text-[24px] font-bold tracking-tight text-[#001E55]">Apply to onboard your brand</h1>
             <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
               Tell us about the brand. Bank details, passwords, and mandatory tax IDs are not part of this form.
             </p>
@@ -189,7 +189,7 @@ export function ApplyPage() {
               {STEPS.map((label, index) => (
                 <li key={label}>
                   <span className={`block h-1.5 rounded-full ${index <= step ? "bg-[#EE8802]" : "bg-[#E2E8F0]"}`} />
-                  <span className={`mt-1 block text-[11px] font-semibold ${index === step ? "text-[#001E55]" : "text-[#64748B]"}`}>
+                  <span className={`mt-1 block text-[12px] font-semibold ${index === step ? "text-[#001E55]" : "text-[#64748B]"}`}>
                     {index + 1}. {label}
                   </span>
                 </li>

@@ -320,7 +320,7 @@ export function Dashboard() {
       </div>
 
       <section>
-        <p className="mb-2 text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Every desk</p>
+        <p className="mb-2 text-[12px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Every desk</p>
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 xl:grid-cols-7">
           {navGroups.flatMap((group) => group.items).filter((item) => item.to !== "/dashboard").map((item) => {
             const signal = item.to === "/onboarding"
@@ -342,7 +342,7 @@ export function Dashboard() {
                   <span className={`text-sm font-semibold tabular-nums ${signal.problem ? "text-rose-600" : "text-gray-900 dark:text-white"}`}>{signal.value}</span>
                 </span>
                 <span className="mt-2 block truncate text-xs font-semibold text-gray-800 dark:text-gray-100">{item.label}</span>
-                <span className="block truncate text-[11px] text-gray-500">{signal.note}</span>
+                <span className="block truncate text-[12px] text-gray-500">{signal.note}</span>
               </button>
             );
           })}
@@ -546,7 +546,7 @@ function PerformanceChart({ series }) {
       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
           <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Performance</h2>
-          <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-gray-500">
+          <div className="flex flex-wrap items-center gap-2.5 text-[12px] text-gray-500">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-[#EE8802]" />
               Sales
@@ -561,7 +561,7 @@ function PerformanceChart({ series }) {
           <select
             value={rangeId}
             onChange={(event) => setRangeId(event.target.value)}
-            className="appearance-none rounded-full border border-gray-200 bg-white py-1 pr-7 pl-2.5 text-[11px] font-semibold text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"
+            className="appearance-none rounded-full border border-gray-200 bg-white py-1 pr-7 pl-2.5 text-[12px] font-semibold text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"
           >
             {ranges.map((item) => (
               <option key={item.id} value={item.id}>
@@ -595,7 +595,7 @@ function PerformanceChart({ series }) {
                   strokeDasharray="2 4"
                   strokeWidth="1"
                 />
-                <text x={pad.left - 6} y={y + 3} textAnchor="end" fill="#9ca3af" fontSize="9">
+                <text x={pad.left - 6} y={y + 3} textAnchor="end" fill="#9ca3af" fontSize="12">
                   {formatAxisMoney(tick)}
                 </text>
               </g>
@@ -636,7 +636,7 @@ function PerformanceChart({ series }) {
                   x={point.x}
                   y={height - 8}
                   textAnchor="middle"
-                  fontSize="9"
+                  fontSize="12"
                   fontWeight={selected ? 600 : 500}
                   fill={selected ? "#111827" : "#9ca3af"}
                 >
@@ -659,16 +659,16 @@ function PerformanceChart({ series }) {
           {active && activePoint ? (
             <g className="pointer-events-none">
               <rect x={tipX} y={tipY} width={tipW} height={tipH} rx="8" fill="#fff" stroke="#e5e7eb" />
-              <text x={tipX + 10} y={tipY + 16} fill="#6b7280" fontSize="9">
+              <text x={tipX + 10} y={tipY + 16} fill="#6b7280" fontSize="12">
                 Sales
               </text>
-              <text x={tipX + tipW - 10} y={tipY + 16} textAnchor="end" fill="#111827" fontSize="10" fontWeight="600">
+              <text x={tipX + tipW - 10} y={tipY + 16} textAnchor="end" fill="#111827" fontSize="12" fontWeight="600">
                 {inr(active.sales)}
               </text>
-              <text x={tipX + 10} y={tipY + 30} fill="#6b7280" fontSize="9">
+              <text x={tipX + 10} y={tipY + 30} fill="#6b7280" fontSize="12">
                 Orders
               </text>
-              <text x={tipX + tipW - 10} y={tipY + 30} textAnchor="end" fill="#111827" fontSize="10" fontWeight="600">
+              <text x={tipX + tipW - 10} y={tipY + 30} textAnchor="end" fill="#111827" fontSize="12" fontWeight="600">
                 {active.orderCount}
               </text>
             </g>
@@ -714,7 +714,7 @@ function DeliveryRateCard({ pipeline, total }) {
             <text x="70" y="58" textAnchor="middle" className="fill-gray-900 dark:fill-white" fontSize="24" fontWeight="700">
               {pct >= 10 ? `${Math.round(pct)}%` : `${pct.toFixed(1)}%`}
             </text>
-            <text x="70" y="74" textAnchor="middle" className="fill-gray-400" fontSize="10" fontWeight="600">
+            <text x="70" y="74" textAnchor="middle" className="fill-gray-400" fontSize="12" fontWeight="600">
               Delivered
             </text>
           </svg>
@@ -722,7 +722,7 @@ function DeliveryRateCard({ pipeline, total }) {
             {stats.map((stat) => (
               <li key={stat.label} className="min-w-0 text-center">
                 <p className="text-sm font-semibold tabular-nums text-gray-900 dark:text-gray-100">{stat.value}</p>
-                <p className="mt-0.5 inline-flex items-center justify-center gap-1 text-[10px] font-medium text-gray-500">
+                <p className="mt-0.5 inline-flex items-center justify-center gap-1 text-[12px] font-medium text-gray-500">
                   <span className="h-1.5 w-1.5 rounded-full" style={{ background: stat.color }} />
                   <span className="truncate">{stat.label}</span>
                 </p>
@@ -785,7 +785,7 @@ function MoneyCompareCard({ sales, margin, supply }) {
               <text x="60" y="58" textAnchor="middle" className="fill-gray-900 dark:fill-white" fontSize="14" fontWeight="700">
                 {marginPct == null ? "—" : `${marginPct}%`}
               </text>
-              <text x="60" y="72" textAnchor="middle" className="fill-gray-400" fontSize="9" fontWeight="600">
+              <text x="60" y="72" textAnchor="middle" className="fill-gray-400" fontSize="12" fontWeight="600">
                 margin
               </text>
             </svg>
@@ -848,7 +848,7 @@ function PaymentMixCard({ orders }) {
               <text x="50" y="48" textAnchor="middle" className="fill-gray-900 dark:fill-white" fontSize="16" fontWeight="700">
                 {orders.length}
               </text>
-              <text x="50" y="62" textAnchor="middle" className="fill-gray-400" fontSize="9" fontWeight="600">
+              <text x="50" y="62" textAnchor="middle" className="fill-gray-400" fontSize="12" fontWeight="600">
                 payments
               </text>
             </svg>
@@ -937,7 +937,7 @@ function OrderMixRow({ step, align = "left", total, active, onHover }) {
         <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: color }} />
         <span className="min-w-0 flex-1 truncate text-xs text-gray-600 dark:text-gray-300">{step.name}</span>
         <span className="shrink-0 text-xs font-semibold tabular-nums text-gray-900 dark:text-white">{step.count}</span>
-        <span className="hidden shrink-0 text-[10px] tabular-nums text-gray-400 sm:inline">{orderMixPct(step.count, total)}</span>
+        <span className="hidden shrink-0 text-[12px] tabular-nums text-gray-400 sm:inline">{orderMixPct(step.count, total)}</span>
       </button>
     </li>
   );
@@ -990,7 +990,7 @@ function MixRing({ steps, total, activeStatus, onHover }) {
             <span className="h-2 w-2 rounded-full" style={{ background: orderMixColors[hovered.name] || "#52525b" }} />
             <p className="text-xs font-semibold text-gray-900 dark:text-white">{hovered.name}</p>
           </div>
-          <p className="mt-1 text-[11px] text-gray-500">
+          <p className="mt-1 text-[12px] text-gray-500">
             <span className="font-semibold tabular-nums text-gray-900 dark:text-gray-100">{orderMixPct(hovered.count, total)}</span>
             {" · "}
             {hovered.count} of {total} orders
@@ -1050,7 +1050,7 @@ function Table({ columns, rows, onRow }) {
                   if (index + 1 === statusIndex) return null;
                   return (
                     <div key={column} className="min-w-0">
-                      <dt className="text-[10px] font-semibold tracking-wide text-gray-400 uppercase">{column}</dt>
+                      <dt className="text-[12px] font-semibold tracking-wide text-gray-400 uppercase">{column}</dt>
                       <dd className="mt-0.5 truncate text-xs text-gray-800 dark:text-gray-100">{row[index + 1]}</dd>
                     </div>
                   );
@@ -1891,7 +1891,7 @@ export function ModulePage({ id }) {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-[10px] font-semibold tracking-wide text-gray-400 uppercase">{primaryLabel}</p>
+                        <p className="text-[12px] font-semibold tracking-wide text-gray-400 uppercase">{primaryLabel}</p>
                         <p className="mt-0.5 truncate text-sm font-semibold text-gray-900 dark:text-white">{row[primaryKey]}</p>
                       </div>
                       {spec.statusKey && row[spec.statusKey] != null ? (isPurchasing ? <PoStatus value={row[spec.statusKey]} /> : <Status value={row[spec.statusKey]} />) : null}
@@ -1901,7 +1901,7 @@ export function ModulePage({ id }) {
                         if (key === spec.statusKey || key === "status") return null;
                         return (
                           <div key={key} className="min-w-0">
-                            <dt className="text-[10px] font-semibold tracking-wide text-gray-400 uppercase">{label}</dt>
+                            <dt className="text-[12px] font-semibold tracking-wide text-gray-400 uppercase">{label}</dt>
                             <dd className="mt-0.5 truncate text-xs text-gray-800 dark:text-gray-100">
                               {key === "payment" ? <Status value={row[key]} /> : row[key]}
                             </dd>
@@ -1980,7 +1980,7 @@ export function ModulePage({ id }) {
                           {isProducts && key === "name" ? (
                             <span className="block">
                               <span className="block font-medium text-[#161815] dark:text-white">{row.name}</span>
-                              <span className="block font-mono text-[11px] text-[#64748B]">{row.sku}</span>
+                              <span className="block font-mono text-[12px] text-[#64748B]">{row.sku}</span>
                             </span>
                           ) : isProducts && key === "stockLabel" ? (
                             <StockLabel state={row.stockState} available={row.available} />
@@ -2004,7 +2004,7 @@ export function ModulePage({ id }) {
                             <span className={`text-xs font-semibold tabular-nums ${row.outstanding > 0 ? "text-[#9A5B00]" : "text-[#64748B]"}`}>
                               {row.outstandingLabel}
                               {row.unpaidCount > 0 ? (
-                                <span className="mt-0.5 block text-[10px] font-medium text-[#94A3B8]">
+                                <span className="mt-0.5 block text-[12px] font-medium text-[#94A3B8]">
                                   {row.unpaidCount} unpaid
                                 </span>
                               ) : null}
@@ -2023,7 +2023,7 @@ export function ModulePage({ id }) {
                               View
                             </button>
                           ) : isSuppliers && key === "status" ? (
-                            <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ring-1 ring-inset ${row.status === "Active" ? "bg-[#EAF7EE] text-[#166534] ring-[#C6E8D0]" : row.status === "Inactive" ? "bg-[#F7F9FC] text-[#64748B] ring-[#D5DDE8]" : "bg-[#FFF6EA] text-[#9A5B00] ring-[#F3D7B0]"}`}>{row.status}</span>
+                            <span className={`inline-flex rounded-full px-2 py-0.5 text-[12px] font-semibold ring-1 ring-inset ${row.status === "Active" ? "bg-[#EAF7EE] text-[#166534] ring-[#C6E8D0]" : row.status === "Inactive" ? "bg-[#F7F9FC] text-[#64748B] ring-[#D5DDE8]" : "bg-[#FFF6EA] text-[#9A5B00] ring-[#F3D7B0]"}`}>{row.status}</span>
                           ) : isPurchasing && key === "id" ? (
                             <span className="font-mono text-[13px] font-semibold text-[#001E55]">{row.id}</span>
                           ) : isPurchasing && key === "date" ? (
@@ -2295,7 +2295,7 @@ function RecordDrawer({ title, draft, creating, collection, statusKey, statuses,
         {brandPerf ? (
           <section className="rounded-xl border border-gray-200/80 bg-white p-3 shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-900">
             <div className="mb-2 flex items-center justify-between gap-2">
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Order performance</p>
+              <p className="text-[12px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Order performance</p>
               <button type="button" className="text-xs font-semibold text-leaf-700" onClick={() => navigate(`/orders?brand=${encodeURIComponent(draft.name)}`)}>
                 Open brand orders
               </button>
@@ -2318,14 +2318,14 @@ function RecordDrawer({ title, draft, creating, collection, statusKey, statuses,
                 ["Avg order", money(brandPerf.aov)],
               ].map(([label, value]) => (
                 <div key={label} className="rounded-xl border border-gray-200/70 bg-gray-50 px-2.5 py-2 dark:border-gray-700 dark:bg-gray-800">
-                  <p className="text-[11px] text-gray-500">{label}</p>
+                  <p className="text-[12px] text-gray-500">{label}</p>
                   <p className="text-sm font-semibold tabular-nums">{value}</p>
                 </div>
               ))}
             </div>
             {brandPerf.products.length ? (
               <div className="mt-3">
-                <p className="mb-1 text-[11px] font-medium text-gray-500">Top products</p>
+                <p className="mb-1 text-[12px] font-medium text-gray-500">Top products</p>
                 <ul className="space-y-1">
                   {brandPerf.products.map((product) => (
                     <li key={product.product} className="flex justify-between gap-2 text-xs">
@@ -2344,13 +2344,13 @@ function RecordDrawer({ title, draft, creating, collection, statusKey, statuses,
         <section className={`rounded-xl border border-gray-200/80 bg-white shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-900 ${creating ? "p-4" : "p-3"}`}>
           <div className={creating ? "mb-4 flex items-end justify-between gap-3" : "mb-3"}>
             <div>
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Details</p>
+              <p className="text-[12px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Details</p>
               {creating ? (
                 <p className="mt-1 text-xs text-gray-500">Fill the fields below. Placeholders show the expected format.</p>
               ) : null}
             </div>
             {creating && collection === "websites" && draft.color ? (
-              <span className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1 text-[11px] font-medium text-gray-600 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
+              <span className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1 text-[12px] font-medium text-gray-600 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
                 <span className="h-3 w-3 rounded-full border border-black/10" style={{ background: draft.color }} />
                 Accent preview
               </span>
@@ -2365,7 +2365,7 @@ function RecordDrawer({ title, draft, creating, collection, statusKey, statuses,
                 <label key={key} className={`block text-sm ${wide ? "sm:col-span-2" : ""}`}>
                   <span className="mb-1.5 flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-gray-600 dark:text-gray-300">{fieldLabel(key)}</span>
-                    {creating && meta.hint ? <span className="truncate text-[10px] font-medium text-gray-400">{meta.hint}</span> : null}
+                    {creating && meta.hint ? <span className="truncate text-[12px] font-medium text-gray-400">{meta.hint}</span> : null}
                   </span>
                   <span className={isColor ? "flex items-center gap-2" : "block"}>
                     {isColor ? (
@@ -2403,7 +2403,7 @@ function RecordDrawer({ title, draft, creating, collection, statusKey, statuses,
 
         {items.length ? (
           <section className="rounded-xl border border-gray-200/80 bg-white p-3 shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-900">
-            <p className="mb-3 text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Line items</p>
+            <p className="mb-3 text-[12px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Line items</p>
             <ul className="space-y-1.5 text-sm">
               {items.map((item, index) => (
                 <li
@@ -2422,7 +2422,7 @@ function RecordDrawer({ title, draft, creating, collection, statusKey, statuses,
 
         {statuses ? (
           <section className={`rounded-xl border border-gray-200/80 bg-white shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-900 ${creating ? "p-4" : "p-3"}`}>
-            <p className="mb-3 text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Status</p>
+            <p className="mb-3 text-[12px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Status</p>
             <label className="block text-sm">
               <span className="mb-1.5 block text-xs font-semibold text-gray-600 dark:text-gray-300">Publish state</span>
               <select className="input-field" value={draft[statusKey] || statuses[0]} onChange={(event) => onStatus(event.target.value)}>
@@ -2431,7 +2431,7 @@ function RecordDrawer({ title, draft, creating, collection, statusKey, statuses,
                 ))}
               </select>
               {creating ? (
-                <span className="mt-1.5 block text-[11px] text-gray-400">Start as Draft until the domain and SSL are ready.</span>
+                <span className="mt-1.5 block text-[12px] text-gray-400">Start as Draft until the domain and SSL are ready.</span>
               ) : null}
             </label>
           </section>
@@ -2442,7 +2442,7 @@ function RecordDrawer({ title, draft, creating, collection, statusKey, statuses,
             key={group.title}
             className="rounded-xl border border-gray-200/80 bg-white p-3 shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-900"
           >
-            <p className="mb-3 text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase">{group.title}</p>
+            <p className="mb-3 text-[12px] font-semibold tracking-[0.14em] text-gray-400 uppercase">{group.title}</p>
             <div className="space-y-1.5">
               {group.rows.map((item) => (
                 <button
@@ -2532,7 +2532,7 @@ function CentralOrdersPanel({ compact = false, period = "today", onPeriod, brand
   return (
     <div className={`w-full ${compact ? "space-y-3" : "mb-3 space-y-3"}`}>
       <div className="flex w-full flex-col gap-2 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
-        <p className={`shrink-0 ${compact ? "text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase" : "text-sm font-semibold text-gray-900 dark:text-white"}`}>
+        <p className={`shrink-0 ${compact ? "text-[12px] font-semibold tracking-[0.14em] text-gray-400 uppercase" : "text-sm font-semibold text-gray-900 dark:text-white"}`}>
           {compact ? "Central orders" : "Central order overview"}
         </p>
         <div className="flex flex-wrap items-center justify-start gap-1.5 lg:justify-end">
@@ -2542,7 +2542,7 @@ function CentralOrdersPanel({ compact = false, period = "today", onPeriod, brand
             </FilterChip>
           ))}
           {compact ? (
-            <button type="button" className="btn-primary px-2.5 py-1.5 text-[11px]" onClick={() => navigate("/orders")}>
+            <button type="button" className="btn-primary px-2.5 py-1.5 text-[12px]" onClick={() => navigate("/orders")}>
               Orders desk
             </button>
           ) : null}
@@ -2551,7 +2551,7 @@ function CentralOrdersPanel({ compact = false, period = "today", onPeriod, brand
       <div className={`grid gap-2.5 ${compact ? "grid-cols-2 md:grid-cols-4" : "grid-cols-2 md:grid-cols-4 xl:grid-cols-8"}`}>
         {showCards.map(([label, value, tone]) => (
           <div key={label} className="rounded-xl border border-gray-200/80 bg-white px-3 py-2.5 shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-800">
-            <p className="text-[11px] font-medium text-gray-500">{label}</p>
+            <p className="text-[12px] font-medium text-gray-500">{label}</p>
             <p className={`mt-1 text-base font-semibold tabular-nums ${tone === "rose" ? "text-rose-600" : tone === "amber" ? "text-amber-700" : "text-gray-900 dark:text-white"}`}>
               {value}
             </p>
@@ -3066,7 +3066,7 @@ function ProductStatus({ value }) {
     Hidden: "bg-[#F7F9FC] text-[#334155] ring-[#D5DDE8]",
     Draft: "bg-[#FFF6EA] text-[#9A5B00] ring-[#F3D7B0]",
   }[value] || "bg-[#F7F9FC] text-[#64748B] ring-[#D5DDE8]";
-  return <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ring-1 ring-inset ${tone}`}>{value}</span>;
+  return <span className={`inline-flex rounded-full px-2 py-0.5 text-[12px] font-semibold ring-1 ring-inset ${tone}`}>{value}</span>;
 }
 
 function PoStatus({ value }) {
@@ -3079,7 +3079,7 @@ function PoStatus({ value }) {
     Received: "bg-[#EAF7EE] text-[#166534] ring-[#C6E8D0]",
     Cancelled: "bg-[#F7F9FC] text-[#64748B] ring-[#D5DDE8]",
   }[value] || "bg-[#F7F9FC] text-[#64748B] ring-[#D5DDE8]";
-  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold leading-none whitespace-nowrap ring-1 ring-inset ${tone}`}>{value}</span>;
+  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[12px] font-semibold leading-none whitespace-nowrap ring-1 ring-inset ${tone}`}>{value}</span>;
 }
 
 function PurchasingDesk({ purchases, status, query, onStatus, onQuery, onCreate, onExport, onExportXlsx }) {

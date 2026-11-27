@@ -14,7 +14,7 @@ export function ProductSalesTable({ rows, onSelect }) {
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold text-[#161815] dark:text-white">Product sales</h3>
-          <p className="text-[11px] text-[#64748B]">Supply cost is the price on the order, not today’s catalogue price.</p>
+          <p className="text-[12px] text-[#64748B]">Supply cost is the price on the order, not today’s catalogue price.</p>
         </div>
         <TableSearch value={table.query} onChange={table.setQuery} placeholder="Search products" />
       </div>

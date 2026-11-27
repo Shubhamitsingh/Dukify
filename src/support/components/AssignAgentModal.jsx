@@ -40,7 +40,7 @@ export function AssignAgentModal({ ticket, agents, mode = "assign", onClose, onS
       <div className="space-y-3">
         {(mode === "assign" || mode === "all") && (
           <label className="block">
-            <span className="mb-1 block text-[11px] font-medium text-gray-500">Support agent</span>
+            <span className="mb-1 block text-[12px] font-medium text-gray-500">Support agent</span>
             <select className="input-field" value={agentId} onChange={(event) => setAgentId(event.target.value)}>
               <option value="">Unassigned</option>
               {agents.map((agent) => (
@@ -53,7 +53,7 @@ export function AssignAgentModal({ ticket, agents, mode = "assign", onClose, onS
         )}
         {(mode === "priority" || mode === "all") && (
           <label className="block">
-            <span className="mb-1 block text-[11px] font-medium text-gray-500">Priority</span>
+            <span className="mb-1 block text-[12px] font-medium text-gray-500">Priority</span>
             <select className="input-field" value={priority} onChange={(event) => setPriority(event.target.value)}>
               {TICKET_PRIORITIES.map((item) => (
                 <option key={item} value={item}>
@@ -65,7 +65,7 @@ export function AssignAgentModal({ ticket, agents, mode = "assign", onClose, onS
         )}
         {(mode === "status" || mode === "all") && (
           <label className="block">
-            <span className="mb-1 block text-[11px] font-medium text-gray-500">Status</span>
+            <span className="mb-1 block text-[12px] font-medium text-gray-500">Status</span>
             <select className="input-field" value={status} onChange={(event) => setStatus(event.target.value)}>
               {TICKET_STATUSES.map((item) => (
                 <option key={item} value={item}>

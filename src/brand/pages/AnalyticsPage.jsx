@@ -87,11 +87,11 @@ function MetricCompare({ label, current, prior, money = false }) {
   const change = delta(current, prior);
   return (
     <div className="rounded-xl border border-gray-100 px-3.5 py-3 dark:border-gray-800">
-      <p className="text-[11px] font-medium tracking-wide text-gray-500 uppercase">{label}</p>
+      <p className="text-[12px] font-medium tracking-wide text-gray-500 uppercase">{label}</p>
       <p className="mt-1.5 text-xl font-semibold tracking-tight tabular-nums text-gray-900 dark:text-white">
         {money ? inr(current) : current}
       </p>
-      <div className="mt-2 flex items-center justify-between gap-2 text-[11px]">
+      <div className="mt-2 flex items-center justify-between gap-2 text-[12px]">
         <span className="text-gray-400">Prior {money ? inr(prior) : prior}</span>
         {change ? (
           <span className={`font-semibold tabular-nums ${change.up ? "text-emerald-600" : "text-rose-600"}`}>

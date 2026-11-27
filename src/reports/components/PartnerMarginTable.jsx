@@ -14,7 +14,7 @@ export function PartnerMarginTable({ rows }) {
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold text-[#161815] dark:text-white">Margin</h3>
-          <p className="text-[11px] text-[#64748B]">Estimated from these orders. Settled payouts stay in Finance.</p>
+          <p className="text-[12px] text-[#64748B]">Estimated from these orders. Settled payouts stay in Finance.</p>
         </div>
         <TableSearch value={table.query} onChange={table.setQuery} placeholder="Search brands" />
       </div>

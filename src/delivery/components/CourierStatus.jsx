@@ -8,7 +8,7 @@ const tones = {
 export function CourierStatus({ value }) {
   const tone = tones[value] || tones["Not Connected"];
   return (
-    <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ring-1 ring-inset ${tone}`}>
+    <span className={`inline-flex rounded-full px-2 py-0.5 text-[12px] font-semibold ring-1 ring-inset ${tone}`}>
       {value || "Not Connected"}
     </span>
   );

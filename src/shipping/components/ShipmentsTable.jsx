@@ -27,7 +27,7 @@ export function ShipmentsTable({ rows, onOpen, onCopyAwb, onNdrDesk }) {
                   <button type="button" className="text-left font-medium text-[#001E55] dark:text-white" onClick={() => onOpen(row)}>
                     {row.order}
                   </button>
-                  <p className="text-[11px] text-gray-400">{row.id}</p>
+                  <p className="text-[12px] text-gray-400">{row.id}</p>
                 </td>
                 <td className="px-3 py-2.5 whitespace-nowrap text-gray-700 dark:text-gray-200">{row.brand || "—"}</td>
                 <td className="px-3 py-2.5 whitespace-nowrap">{row.courier}</td>
@@ -43,7 +43,7 @@ export function ShipmentsTable({ rows, onOpen, onCopyAwb, onNdrDesk }) {
                   <div className="flex flex-wrap gap-1.5">
                     <button
                       type="button"
-                      className="rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[#001E55] ring-1 ring-[#C9D6EC]"
+                      className="rounded-lg px-2.5 py-1 text-[12px] font-semibold text-[#001E55] ring-1 ring-[#C9D6EC]"
                       onClick={() => onOpen(row)}
                     >
                       Open
@@ -51,7 +51,7 @@ export function ShipmentsTable({ rows, onOpen, onCopyAwb, onNdrDesk }) {
                     {row.awb ? (
                       <button
                         type="button"
-                        className="rounded-lg px-2.5 py-1 text-[11px] font-semibold text-gray-600 ring-1 ring-gray-200 dark:ring-gray-700"
+                        className="rounded-lg px-2.5 py-1 text-[12px] font-semibold text-gray-600 ring-1 ring-gray-200 dark:ring-gray-700"
                         onClick={() => onCopyAwb(row.awb)}
                       >
                         Copy AWB
@@ -60,7 +60,7 @@ export function ShipmentsTable({ rows, onOpen, onCopyAwb, onNdrDesk }) {
                     {row.status === "NDR" ? (
                       <button
                         type="button"
-                        className="rounded-lg px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-200"
+                        className="rounded-lg px-2.5 py-1 text-[12px] font-semibold text-amber-800 ring-1 ring-amber-200"
                         onClick={() => onNdrDesk()}
                       >
                         NDR desk
@@ -85,7 +85,7 @@ export function ShipmentsTable({ rows, onOpen, onCopyAwb, onNdrDesk }) {
               <p className="text-xs text-gray-500">
                 {row.courier} · {row.awb || "No AWB"} · {destinationLabel(row)}
               </p>
-              <p className="text-[11px] text-gray-400">
+              <p className="text-[12px] text-gray-400">
                 {row.brand || "—"} · {row.payment} · {row.attempts ?? 0} attempts
               </p>
             </button>

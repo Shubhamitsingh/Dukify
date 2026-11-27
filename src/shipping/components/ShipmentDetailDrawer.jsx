@@ -52,7 +52,7 @@ export function ShipmentDetailDrawer({ shipment, onClose, onUpdateStatus }) {
         </dl>
 
         <section>
-          <p className="mb-2 text-[11px] font-semibold tracking-wide text-gray-500 uppercase">Lifecycle</p>
+          <p className="mb-2 text-[12px] font-semibold tracking-wide text-gray-500 uppercase">Lifecycle</p>
           <ol className="flex flex-wrap gap-1.5">
             {LIFECYCLE_STEPS.map((label, index) => {
               const done = !isException && index <= step;
@@ -60,7 +60,7 @@ export function ShipmentDetailDrawer({ shipment, onClose, onUpdateStatus }) {
               return (
                 <li
                   key={label}
-                  className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ring-1 ${
+                  className={`rounded-full px-2.5 py-1 text-[12px] font-semibold ring-1 ${
                     current
                       ? "bg-[#001E55] text-white ring-[#001E55]"
                       : done
@@ -82,7 +82,7 @@ export function ShipmentDetailDrawer({ shipment, onClose, onUpdateStatus }) {
         </section>
 
         <section>
-          <p className="mb-2 text-[11px] font-semibold tracking-wide text-gray-500 uppercase">Actions (demo)</p>
+          <p className="mb-2 text-[12px] font-semibold tracking-wide text-gray-500 uppercase">Actions (demo)</p>
           <div className="flex flex-wrap gap-2">
             {shipment.status === "Label ready" || shipment.status === "Picked up" ? (
               <Action onClick={() => onUpdateStatus(shipment, "In transit")}>Mark in transit</Action>
@@ -124,11 +124,11 @@ export function ShipmentDetailDrawer({ shipment, onClose, onUpdateStatus }) {
               </Action>
             ) : null}
           </div>
-          <p className="mt-2 text-[11px] text-gray-400">Demo only — no live courier webhook or label reprint.</p>
+          <p className="mt-2 text-[12px] text-gray-400">Demo only — no live courier webhook or label reprint.</p>
         </section>
 
         <section>
-          <p className="mb-2 text-[11px] font-semibold tracking-wide text-gray-500 uppercase">Timeline</p>
+          <p className="mb-2 text-[12px] font-semibold tracking-wide text-gray-500 uppercase">Timeline</p>
           {(shipment.events || []).length === 0 ? (
             <p className="text-sm text-gray-500">No events yet.</p>
           ) : (
@@ -136,7 +136,7 @@ export function ShipmentDetailDrawer({ shipment, onClose, onUpdateStatus }) {
               {(shipment.events || []).map((event) => (
                 <li key={event.id} className="rounded-lg border border-gray-100 px-3 py-2 dark:border-gray-800">
                   <p className="text-sm text-gray-900 dark:text-white">{event.text}</p>
-                  <p className="text-[11px] text-gray-400">
+                  <p className="text-[12px] text-gray-400">
                     {event.actor} · {relativeTime(event.at)}
                   </p>
                 </li>
@@ -152,7 +152,7 @@ export function ShipmentDetailDrawer({ shipment, onClose, onUpdateStatus }) {
 function Item({ label, value, span }) {
   return (
     <div className={span ? "sm:col-span-2" : ""}>
-      <dt className="text-[11px] font-semibold tracking-wide text-gray-500 uppercase">{label}</dt>
+      <dt className="text-[12px] font-semibold tracking-wide text-gray-500 uppercase">{label}</dt>
       <dd className="mt-1 text-sm text-gray-900 dark:text-white">{value}</dd>
     </div>
   );

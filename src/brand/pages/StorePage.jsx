@@ -57,10 +57,10 @@ export default function StorePage() {
               <span className="h-2 w-2 rounded-full bg-[#FDE68A]" />
               <span className="h-2 w-2 rounded-full bg-[#BBF7D0]" />
             </span>
-            <span className="truncate rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[11px] text-[#64748B] dark:bg-gray-900">
+            <span className="truncate rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[12px] text-[#64748B] dark:bg-gray-900">
               {LIVE_STORE_HOST}
             </span>
-            <span className="rounded-md bg-[#166534] px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
+            <span className="rounded-md bg-[#166534] px-1.5 py-0.5 text-[12px] font-bold tracking-wide text-white uppercase">
               Live
             </span>
           </div>

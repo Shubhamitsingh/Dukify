@@ -22,7 +22,7 @@ export function OrderSummaryCards({ counts, active, onSelect }) {
               {stage.label}
               <Info className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" strokeWidth={1.75} />
             </span>
-            <span className="text-[15px] font-semibold tabular-nums tracking-tight text-[#001E55] dark:text-white">
+            <span className="text-[16px] font-semibold tabular-nums tracking-tight text-[#001E55] dark:text-white">
               {value}
             </span>
           </button>

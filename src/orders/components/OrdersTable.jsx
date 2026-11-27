@@ -155,7 +155,7 @@ export function OrdersTable({
                 </div>
                 <p className="mt-1 truncate text-sm text-[#334155] dark:text-gray-200">{order.customerName || "—"}</p>
                 <p className="truncate text-xs text-[#64748B]">{order.customerEmail || "—"}</p>
-                <p className="mt-1 text-[11px] text-[#94A3B8]">
+                <p className="mt-1 text-[12px] text-[#94A3B8]">
                   {itemLabel(order.itemCount)} · {formatOrderDate(order.date)}
                 </p>
                 <div className="mt-2">

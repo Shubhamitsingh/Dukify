@@ -34,7 +34,7 @@ export function PlatformEconomicsPanel({ economics }) {
             </tbody>
           </table>
         </div>
-        <p className="border-t border-gray-100 px-4 py-2 text-[11px] text-gray-400 dark:border-gray-700">
+        <p className="border-t border-gray-100 px-4 py-2 text-[12px] text-gray-400 dark:border-gray-700">
           Supply belongs in supplier payables / procurement — it is not automatically subtracted from brand net payable.
         </p>
       </Surface>

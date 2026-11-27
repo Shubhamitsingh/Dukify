@@ -15,7 +15,7 @@ export function CodReconTable({ rows }) {
     <Surface
       title="COD reconciliation"
     >
-      <p className="border-b border-gray-100 px-4 py-2 text-[11px] text-gray-500 dark:border-gray-700">
+      <p className="border-b border-gray-100 px-4 py-2 text-[12px] text-gray-500 dark:border-gray-700">
         Delivered does not mean reconciled. Cash is reconciled only after courier remittance is confirmed.
       </p>
       <div className="overflow-x-auto">
@@ -41,7 +41,7 @@ export function CodReconTable({ rows }) {
               <tr key={row.id}>
                 <td className="px-4 py-3">
                   <p className="font-medium text-gray-900 dark:text-white">{row.orderId}</p>
-                  <p className="text-[11px] text-gray-400">{row.shipmentId}</p>
+                  <p className="text-[12px] text-gray-400">{row.shipmentId}</p>
                 </td>
                 <td className="px-4 py-3">{row.brand}</td>
                 <td className="px-4 py-3">{row.courier}</td>

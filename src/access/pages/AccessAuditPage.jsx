@@ -54,13 +54,13 @@ export function AccessAuditPage() {
               <li key={r.id} className="px-3.5 py-3.5">
                 <div className="flex items-start justify-between gap-2">
                   <p className="min-w-0 text-sm font-semibold text-gray-900">{r.action}</p>
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${r.result === "success" ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"}`}>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium ${r.result === "success" ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"}`}>
                     {r.result}
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-gray-500">{r.actorEmail || "—"}</p>
                 <p className="mt-0.5 text-xs text-gray-500">{[r.brandId, r.recordType, r.recordId].filter(Boolean).join(" · ") || "—"}</p>
-                <p className="mt-1 text-[11px] text-gray-400">{new Date(r.at).toLocaleString()}</p>
+                <p className="mt-1 text-[12px] text-gray-400">{new Date(r.at).toLocaleString()}</p>
               </li>
             ))
           )}

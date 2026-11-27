@@ -7,11 +7,11 @@ export function PageHead({ title, description, action, eyebrow }) {
     >
       <div className="min-w-0 shrink-0">
         {eyebrow ? (
-          <p className="mb-1 text-[11px] font-semibold tracking-[0.16em] text-leaf-600 uppercase dark:text-leaf-300">
+          <p className="mb-1 text-[12px] font-semibold tracking-[0.16em] text-leaf-600 uppercase dark:text-leaf-300">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="text-[1.35rem] font-semibold tracking-tight text-gray-900 sm:text-xl dark:text-white">
+        <h1 className="text-[20px] font-semibold tracking-tight text-gray-900 sm:text-[24px] dark:text-white">
           {title}
         </h1>
         {description ? (
@@ -84,7 +84,7 @@ export function Kpi({ label, value, note, tone = "slate", icon, trend, onClick }
       <div className="flex h-8 items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
           <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${palette.dot}`} />
-          <p className={`truncate text-[10px] font-medium leading-none sm:text-[11px] ${hero ? "text-white/85" : "text-gray-500 dark:text-gray-400"}`}>
+          <p className={`truncate text-[12px] font-medium leading-none sm:text-[12px] ${hero ? "text-white/85" : "text-gray-500 dark:text-gray-400"}`}>
             {label}
           </p>
         </div>
@@ -94,14 +94,14 @@ export function Kpi({ label, value, note, tone = "slate", icon, trend, onClick }
           <span className="h-8 w-8 shrink-0" aria-hidden="true" />
         )}
       </div>
-      <p className={`mt-2 text-lg font-semibold leading-none tracking-tight tabular-nums sm:truncate sm:text-lg ${hero ? "text-white" : "text-gray-900 dark:text-white"}`}>
+      <p className={`mt-2 text-[20px] font-semibold leading-none tracking-tight tabular-nums sm:truncate ${hero ? "text-white" : "text-gray-900 dark:text-white"}`}>
         {value}
       </p>
       <div className="mt-auto flex min-h-[2.5rem] flex-col justify-end gap-1 pt-2">
         <div className="flex h-[1.25rem] items-center">
           {trend ? (
             <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-semibold leading-none sm:text-[11px] ${
+              className={`rounded-full px-2 py-0.5 text-[12px] font-semibold leading-none sm:text-[12px] ${
                 trend.up
                   ? hero
                     ? "bg-white/20 text-white"
@@ -116,7 +116,7 @@ export function Kpi({ label, value, note, tone = "slate", icon, trend, onClick }
           ) : null}
         </div>
         {note ? (
-          <p className={`line-clamp-2 min-h-[2rem] text-[10px] leading-4 sm:text-[11px] ${hero ? "text-white/75" : "text-gray-500"}`}>
+          <p className={`line-clamp-2 min-h-[2rem] text-[12px] leading-4 sm:text-[12px] ${hero ? "text-white/75" : "text-gray-500"}`}>
             {note}
           </p>
         ) : (
@@ -218,7 +218,7 @@ export function Surface({ title, action, children, className = "", padded = fals
     >
       {title ? (
         <div className="flex items-center justify-between gap-2 border-b border-gray-100 px-3 py-2.5 dark:border-gray-700">
-          <h2 className="text-sm font-semibold text-gray-900 dark:text-white">{title}</h2>
+          <h2 className="text-[16px] font-semibold text-gray-900 dark:text-white">{title}</h2>
           {action}
         </div>
       ) : null}
@@ -295,7 +295,7 @@ function RecordChrome({ title, onClose, eyebrow = "Record", align = "left" }) {
       }`}
     >
       <div className={centered ? "min-w-0" : ""}>
-        <p className="text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase">{eyebrow}</p>
+        <p className="text-[12px] font-semibold tracking-[0.14em] text-gray-400 uppercase">{eyebrow}</p>
         <p className="text-sm font-semibold text-gray-900 dark:text-white">{title}</p>
       </div>
       <button

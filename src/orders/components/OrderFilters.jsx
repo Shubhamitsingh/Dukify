@@ -11,7 +11,7 @@ import {
 function Select({ label, value, onChange, options }) {
   return (
     <label className="min-w-[140px] flex-1">
-      <span className="mb-1 block text-[11px] font-medium text-gray-500">{label}</span>
+      <span className="mb-1 block text-[12px] font-medium text-gray-500">{label}</span>
       <select className="input-field" value={value} onChange={(event) => onChange(event.target.value)}>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
@@ -49,7 +49,7 @@ export function OrderFilters({
       <div className="flex flex-col gap-2 lg:flex-row lg:items-end">
         {hideSearch ? null : (
           <label className="min-w-0 flex-1">
-            <span className="mb-1 block text-[11px] font-medium text-gray-500">Search</span>
+            <span className="mb-1 block text-[12px] font-medium text-gray-500">Search</span>
             <input
               className="input-field"
               value={filters.query}
@@ -126,11 +126,11 @@ export function OrderFilters({
       {filters.period === "custom" ? (
         <div className="flex flex-wrap gap-2">
           <label>
-            <span className="mb-1 block text-[11px] font-medium text-gray-500">From</span>
+            <span className="mb-1 block text-[12px] font-medium text-gray-500">From</span>
             <input className="input-field" type="date" value={filters.customFrom} onChange={(event) => set("customFrom")(event.target.value)} />
           </label>
           <label>
-            <span className="mb-1 block text-[11px] font-medium text-gray-500">To</span>
+            <span className="mb-1 block text-[12px] font-medium text-gray-500">To</span>
             <input className="input-field" type="date" value={filters.customTo} onChange={(event) => set("customTo")(event.target.value)} />
           </label>
         </div>
@@ -142,7 +142,7 @@ export function OrderFilters({
             <button
               key={key}
               type="button"
-              className="rounded-lg bg-pink-50 px-2 py-1 text-[11px] font-semibold text-pink-700 dark:bg-pink-950/40 dark:text-pink-200"
+              className="rounded-lg bg-pink-50 px-2 py-1 text-[12px] font-semibold text-pink-700 dark:bg-pink-950/40 dark:text-pink-200"
               onClick={() =>
                 onChange({
                   ...filters,

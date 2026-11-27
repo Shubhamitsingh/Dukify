@@ -23,7 +23,7 @@ export function BatchesPanel({ rows, canManage, onPatch, onOpenBrand }) {
 
   return (
     <>
-      <Surface title="Settlement batches" action={<span className="text-[11px] text-gray-400">{rows.length} batches</span>}>
+      <Surface title="Settlement batches" action={<span className="text-[12px] text-gray-400">{rows.length} batches</span>}>
         <div className="app-data-table-shell overflow-x-auto">
           <table className="app-data-table min-w-[900px] w-full text-sm">
             <thead>
@@ -51,8 +51,8 @@ export function BatchesPanel({ rows, canManage, onPatch, onOpenBrand }) {
                   <td className="max-w-[12rem] px-4 py-3 text-xs text-gray-500">{row.expectedPayoutDate}</td>
                   <td className="px-4 py-3">
                     <Status value={row.status} />
-                    {row.holdReason ? <p className="mt-1 text-[11px] text-rose-600">{row.holdReason}</p> : null}
-                    {row.failReason ? <p className="mt-1 text-[11px] text-rose-600">{row.failReason}</p> : null}
+                    {row.holdReason ? <p className="mt-1 text-[12px] text-rose-600">{row.holdReason}</p> : null}
+                    {row.failReason ? <p className="mt-1 text-[12px] text-rose-600">{row.failReason}</p> : null}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-1.5">
@@ -183,7 +183,7 @@ function Action({ children, onClick }) {
 function Item({ label, value }) {
   return (
     <div>
-      <dt className="text-[11px] font-semibold tracking-wide text-gray-400 uppercase">{label}</dt>
+      <dt className="text-[12px] font-semibold tracking-wide text-gray-400 uppercase">{label}</dt>
       <dd className="mt-0.5 text-gray-900 dark:text-white">{value}</dd>
     </div>
   );

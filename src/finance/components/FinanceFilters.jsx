@@ -47,9 +47,9 @@ export function FinanceFilters({ filters, brands, onChange, resultCount, onClear
         <option value="all">All dates</option>
         <option value="month">Recent months</option>
       </select>
-      <span className="pl-1 text-[11px] text-gray-400 tabular-nums">{resultCount}</span>
+      <span className="pl-1 text-[12px] text-gray-400 tabular-nums">{resultCount}</span>
       {active ? (
-        <button type="button" className="text-[11px] font-semibold text-leaf-700 hover:text-leaf-800" onClick={onClear}>
+        <button type="button" className="text-[12px] font-semibold text-leaf-700 hover:text-leaf-800" onClick={onClear}>
           Clear
         </button>
       ) : null}

@@ -22,7 +22,7 @@ function Section({ title, action, children }) {
 function Field({ label, children }) {
   return (
     <div>
-      <p className="mb-0.5 text-[11px] font-medium text-[#94A3B8]">{label}</p>
+      <p className="mb-0.5 text-[12px] font-medium text-[#94A3B8]">{label}</p>
       <div className="text-sm leading-5 text-[#161815] dark:text-white">{children}</div>
     </div>
   );
@@ -199,7 +199,7 @@ export function PurchaseDetailModal({ purchaseId, onClose }) {
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-[#161815] dark:text-white">{purchase.product}</p>
-                  <p className="mt-0.5 font-mono text-[11px] text-[#64748B]">{purchase.sku || "No SKU"}</p>
+                  <p className="mt-0.5 font-mono text-[12px] text-[#64748B]">{purchase.sku || "No SKU"}</p>
                 </div>
                 <p className="shrink-0 text-sm font-semibold tabular-nums text-[#161815] dark:text-white">{inr(purchase.cost)}</p>
               </div>
@@ -227,15 +227,15 @@ export function PurchaseDetailModal({ purchaseId, onClose }) {
               </p>
               <div className="grid gap-3 sm:grid-cols-3">
                 <label className="block">
-                  <span className="mb-1 block text-[11px] font-medium text-[#94A3B8]">Good qty</span>
+                  <span className="mb-1 block text-[12px] font-medium text-[#94A3B8]">Good qty</span>
                   <input className="input-field" inputMode="numeric" value={recvGood} onChange={(e) => setRecvGood(e.target.value)} />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-[11px] font-medium text-[#94A3B8]">Damaged</span>
+                  <span className="mb-1 block text-[12px] font-medium text-[#94A3B8]">Damaged</span>
                   <input className="input-field" inputMode="numeric" value={recvDamaged} onChange={(e) => setRecvDamaged(e.target.value)} />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-[11px] font-medium text-[#94A3B8]">Short</span>
+                  <span className="mb-1 block text-[12px] font-medium text-[#94A3B8]">Short</span>
                   <input className="input-field" inputMode="numeric" value={recvShort} onChange={(e) => setRecvShort(e.target.value)} />
                 </label>
               </div>
@@ -274,7 +274,7 @@ export function PurchaseDetailModal({ purchaseId, onClose }) {
               <>
                 <SummaryLine label={invoice.id} value={inr(invoice.amount)} />
                 <p className={`text-xs font-semibold ${invoiceTone(invoice.status)}`}>{invoice.status}</p>
-                {invoice.note ? <p className="text-[11px] leading-4 text-[#94A3B8]">{invoice.note}</p> : null}
+                {invoice.note ? <p className="text-[12px] leading-4 text-[#94A3B8]">{invoice.note}</p> : null}
               </>
             ) : (
               <p className="text-xs text-[#94A3B8]">No invoice yet — created when goods are received.</p>

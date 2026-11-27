@@ -6,9 +6,9 @@ export function PageHead({ title, description, action, eyebrow }) {
     <div className="mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0">
         {eyebrow ? (
-          <p className="mb-1 text-[11px] font-semibold tracking-[0.16em] text-leaf-600 uppercase dark:text-leaf-300">{eyebrow}</p>
+          <p className="mb-1 text-[12px] font-semibold tracking-[0.16em] text-leaf-600 uppercase dark:text-leaf-300">{eyebrow}</p>
         ) : null}
-        <h1 className="text-[1.25rem] font-semibold tracking-tight text-gray-900 sm:text-[1.35rem] md:text-xl dark:text-white">{title}</h1>
+        <h1 className="text-[20px] font-semibold tracking-tight text-gray-900 sm:text-[24px] dark:text-white">{title}</h1>
         {description ? <p className="mt-1 max-w-3xl text-sm leading-5 text-gray-500 dark:text-gray-400">{description}</p> : null}
       </div>
       {action ? <div className="flex w-full shrink-0 flex-wrap items-center gap-2 sm:w-auto sm:justify-end">{action}</div> : null}
@@ -77,7 +77,7 @@ export function Kpi({ label, value, note, tone = "slate", icon, trend, onClick }
       <div className="flex h-8 items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
           <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${palette.dot}`} />
-          <p className={`truncate text-[10px] font-medium leading-none sm:text-[11px] ${hero ? "text-white/85" : "text-gray-500 dark:text-gray-400"}`}>
+          <p className={`truncate text-[12px] font-medium leading-none sm:text-[12px] ${hero ? "text-white/85" : "text-gray-500 dark:text-gray-400"}`}>
             {label}
           </p>
         </div>
@@ -87,14 +87,14 @@ export function Kpi({ label, value, note, tone = "slate", icon, trend, onClick }
           <span className="h-8 w-8 shrink-0" aria-hidden="true" />
         )}
       </div>
-      <p className={`mt-2 truncate text-base font-semibold leading-none tracking-tight tabular-nums sm:text-lg ${hero ? "text-white" : "text-gray-900 dark:text-white"}`}>
+      <p className={`mt-2 truncate text-[20px] font-semibold leading-none tracking-tight tabular-nums ${hero ? "text-white" : "text-gray-900 dark:text-white"}`}>
         {value}
       </p>
       <div className="mt-auto flex min-h-[2.5rem] flex-col justify-end gap-1 pt-2">
         <div className="flex h-[1.25rem] items-center">
           {trend ? (
             <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-semibold leading-none sm:text-[11px] ${
+              className={`rounded-full px-2 py-0.5 text-[12px] font-semibold leading-none sm:text-[12px] ${
                 trend.up
                   ? hero
                     ? "bg-white/20 text-white"
@@ -109,7 +109,7 @@ export function Kpi({ label, value, note, tone = "slate", icon, trend, onClick }
           ) : null}
         </div>
         {note ? (
-          <p className={`line-clamp-2 min-h-[2rem] text-[10px] leading-4 sm:text-[11px] ${hero ? "text-white/75" : "text-gray-500"}`}>
+          <p className={`line-clamp-2 min-h-[2rem] text-[12px] leading-4 sm:text-[12px] ${hero ? "text-white/75" : "text-gray-500"}`}>
             {note}
           </p>
         ) : (
@@ -160,7 +160,7 @@ export function Surface({ title, action, children, className = "", padded = fals
     <section className={`overflow-hidden rounded-xl border border-gray-200/80 bg-white shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-800 ${className}`}>
       {title ? (
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-3 py-3 sm:gap-3 sm:px-4 sm:py-3.5 dark:border-gray-700">
-          <h2 className="min-w-0 text-sm font-semibold text-gray-900 dark:text-white">{title}</h2>
+          <h2 className="min-w-0 text-[16px] font-semibold text-gray-900 dark:text-white">{title}</h2>
           {action}
         </div>
       ) : null}
@@ -191,7 +191,7 @@ export function DateRange({ value, custom, onChange, onCustom }) {
 
 export function Swatch({ color, label }) {
   return (
-    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-[11px] font-semibold text-white" style={{ background: color }}>
+    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-[12px] font-semibold text-white" style={{ background: color }}>
       {label?.slice(0, 1)}
     </span>
   );
@@ -210,7 +210,7 @@ export function Modal({ title, body, confirmLabel = "Confirm", onConfirm, onClos
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
       <div className="w-full max-w-md rounded-xl bg-white p-5 shadow-xl dark:bg-gray-800">
-        <h3 className="text-base font-semibold text-gray-900 dark:text-white">{title}</h3>
+        <h3 className="text-[16px] font-semibold text-gray-900 dark:text-white">{title}</h3>
         <p className="mt-2 text-sm leading-5 text-gray-500">{body}</p>
         <div className="mt-4 flex justify-end gap-2">
           <button type="button" className="btn-soft" onClick={onClose}>
@@ -231,7 +231,7 @@ export function Drawer({ title, onClose, children }) {
       <button type="button" className="h-full min-w-0 flex-1" aria-label="Close" onClick={onClose} />
       <aside className="h-full w-full max-w-md overflow-y-auto bg-white p-4 shadow-xl sm:p-5 dark:bg-gray-900">
         <div className="mb-4 flex items-start justify-between gap-3">
-          <h3 className="text-base font-semibold">{title}</h3>
+          <h3 className="text-[16px] font-semibold">{title}</h3>
           <button type="button" className="btn-soft" onClick={onClose}>
             Close
           </button>
@@ -292,7 +292,7 @@ export function Table({ columns, table }) {
                 .filter((column) => column.key !== "view")
                 .map((column) => (
                   <div key={column.key} className="min-w-0">
-                    <dt className="text-[10px] font-semibold tracking-wide text-gray-400 uppercase">{column.label}</dt>
+                    <dt className="text-[12px] font-semibold tracking-wide text-gray-400 uppercase">{column.label}</dt>
                     <dd className="mt-0.5 truncate text-xs text-gray-800 dark:text-gray-100">
                       {column.render ? column.render(row) : row[column.key]}
                     </dd>
@@ -478,7 +478,7 @@ export function CompareTrendChart({
     <div className="relative overflow-hidden px-2 pt-3 pb-2 sm:px-4">
       <div className="mb-3 flex flex-wrap items-end justify-between gap-3 px-1">
         <div>
-          <p className="text-[11px] font-medium tracking-wide text-gray-500 uppercase">Visible window total</p>
+          <p className="text-[12px] font-medium tracking-wide text-gray-500 uppercase">Visible window total</p>
           <div className="mt-1 flex flex-wrap items-baseline gap-2">
             <p className="text-2xl font-semibold tracking-tight text-gray-900 tabular-nums dark:text-white">{formatValue(totalNow)}</p>
             {totalChange ? (
@@ -489,7 +489,7 @@ export function CompareTrendChart({
             <span className="text-xs text-gray-400">vs {formatValue(totalPrior)} prior</span>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-gray-500">
+        <div className="flex flex-wrap items-center gap-3 text-[12px] text-gray-500">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm bg-[#001E55]" />
             {currentLabel}
@@ -498,7 +498,7 @@ export function CompareTrendChart({
             <span className="h-2.5 w-2.5 rounded-sm bg-[#CBD5E1]" />
             {priorLabel}
           </span>
-          <span className="rounded-full border border-gray-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-gray-500">
+          <span className="rounded-full border border-gray-200 bg-white px-2 py-0.5 text-[12px] font-semibold text-gray-500">
             Last {visible.length} days
           </span>
         </div>
@@ -538,7 +538,7 @@ export function CompareTrendChart({
           return (
             <g key={tick}>
               <line x1={pad.left + 8} x2={width - pad.right - 8} y1={y} y2={y} stroke="#E2E8F0" strokeDasharray="3 5" />
-              <text x={pad.left - 8} y={y + 3} textAnchor="end" fill="#94A3B8" fontSize="10" fontWeight="500">
+              <text x={pad.left - 8} y={y + 3} textAnchor="end" fill="#94A3B8" fontSize="12" fontWeight="500">
                 {formatTick(tick)}
               </text>
             </g>
@@ -584,7 +584,7 @@ export function CompareTrendChart({
                 y={height - 10}
                 textAnchor="middle"
                 fill={selectedCol ? "#001E55" : "#94A3B8"}
-                fontSize="10"
+                fontSize="12"
                 fontWeight={selectedCol ? 700 : 500}
               >
                 {(col.row.label || col.row.date || "").replace(/ 20\d{2}$/, "").slice(0, 6)}
@@ -613,13 +613,13 @@ export function CompareTrendChart({
         {selected ? (
           <g className="pointer-events-none">
             <rect x={tipX} y={tipY} width={tipW} height={tipH} rx="14" fill="#0B1220" />
-            <text x={tipX + 14} y={tipY + 22} fill="#94A3B8" fontSize="10" fontWeight="600">
+            <text x={tipX + 14} y={tipY + 22} fill="#94A3B8" fontSize="12" fontWeight="600">
               {(selected.row.label || selected.row.date || "").replace(/ 20\d{2}$/, "")}
             </text>
             <text x={tipX + 14} y={tipY + 44} fill="#F8FAFC" fontSize="14" fontWeight="700">
               {formatValue(selected.curVal)}
             </text>
-            <text x={tipX + 14} y={tipY + 64} fill="#64748B" fontSize="10">
+            <text x={tipX + 14} y={tipY + 64} fill="#64748B" fontSize="12">
               Prior {formatValue(selected.priorVal)}
               {change ? ` · ${change.label}` : ""}
             </text>
@@ -719,8 +719,8 @@ export function PerformanceChart({ series, rangeLabel }) {
     <div className="px-3.5 pt-3 pb-2">
       <div className={`flex flex-wrap items-center justify-between gap-2 ${rangeLabel ? "mb-2" : "mb-1.5"}`}>
         <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-          <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Performance</h2>
-          <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-gray-500">
+          <h2 className="text-[16px] font-semibold text-gray-900 dark:text-white">Performance</h2>
+          <div className="flex flex-wrap items-center gap-2.5 text-[12px] text-gray-500">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-[#f59e0b]" />
               Sales
@@ -732,7 +732,7 @@ export function PerformanceChart({ series, rangeLabel }) {
           </div>
         </div>
         {rangeLabel ? (
-          <span className="rounded-full border border-gray-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">
+          <span className="rounded-full border border-gray-200 bg-white px-2.5 py-1 text-[12px] font-semibold text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">
             {rangeLabel}
           </span>
         ) : null}
@@ -750,7 +750,7 @@ export function PerformanceChart({ series, rangeLabel }) {
             return (
               <g key={tick}>
                 <line x1={pad.left} x2={width - pad.right} y1={y} y2={y} stroke="#eef2f7" strokeDasharray="2 4" strokeWidth="1" />
-                <text x={pad.left - 6} y={y + 3} textAnchor="end" fill="#9ca3af" fontSize="9">
+                <text x={pad.left - 6} y={y + 3} textAnchor="end" fill="#9ca3af" fontSize="12">
                   {formatAxisMoney(tick)}
                 </text>
               </g>
@@ -787,7 +787,7 @@ export function PerformanceChart({ series, rangeLabel }) {
                   x={point.x}
                   y={height - 8}
                   textAnchor="middle"
-                  fontSize="9"
+                  fontSize="12"
                   fontWeight={selected ? 600 : 500}
                   fill={selected ? "#111827" : "#9ca3af"}
                 >
@@ -809,16 +809,16 @@ export function PerformanceChart({ series, rangeLabel }) {
           {active && activePoint ? (
             <g className="pointer-events-none">
               <rect x={tipX} y={tipY} width={tipW} height={tipH} rx="8" fill="#fff" stroke="#e5e7eb" />
-              <text x={tipX + 10} y={tipY + 16} fill="#6b7280" fontSize="9">
+              <text x={tipX + 10} y={tipY + 16} fill="#6b7280" fontSize="12">
                 Sales
               </text>
-              <text x={tipX + tipW - 10} y={tipY + 16} textAnchor="end" fill="#111827" fontSize="10" fontWeight="600">
+              <text x={tipX + tipW - 10} y={tipY + 16} textAnchor="end" fill="#111827" fontSize="12" fontWeight="600">
                 {inr(active.sales)}
               </text>
-              <text x={tipX + 10} y={tipY + 30} fill="#6b7280" fontSize="9">
+              <text x={tipX + 10} y={tipY + 30} fill="#6b7280" fontSize="12">
                 Orders
               </text>
-              <text x={tipX + tipW - 10} y={tipY + 30} textAnchor="end" fill="#111827" fontSize="10" fontWeight="600">
+              <text x={tipX + tipW - 10} y={tipY + 30} textAnchor="end" fill="#111827" fontSize="12" fontWeight="600">
                 {active.orders}
               </text>
             </g>
@@ -865,7 +865,7 @@ function OrderMixRow({ step, align = "left", total, active, onHover }) {
         <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: color }} />
         <span className="min-w-0 flex-1 truncate text-xs text-gray-600 dark:text-gray-300">{step.status}</span>
         <span className="shrink-0 text-xs font-semibold tabular-nums text-gray-900 dark:text-white">{step.count}</span>
-        <span className="hidden shrink-0 text-[10px] tabular-nums text-gray-400 sm:inline">{orderMixPct(step.count, total)}</span>
+        <span className="hidden shrink-0 text-[12px] tabular-nums text-gray-400 sm:inline">{orderMixPct(step.count, total)}</span>
       </button>
     </li>
   );
@@ -918,7 +918,7 @@ function MixRing({ steps, total, activeStatus, onHover }) {
             <span className="h-2 w-2 rounded-full" style={{ background: orderMixColors[hovered.status] || "#52525b" }} />
             <p className="text-xs font-semibold text-gray-900 dark:text-white">{hovered.status}</p>
           </div>
-          <p className="mt-1 text-[11px] text-gray-500">
+          <p className="mt-1 text-[12px] text-gray-500">
             <span className="font-semibold tabular-nums text-gray-900 dark:text-gray-100">{orderMixPct(hovered.count, total)}</span>
             {" · "}
             {hovered.count} of {total} orders
@@ -1003,7 +1003,7 @@ export function DonutMixPanel({ slices, centerLabel = "Total", valueFormat = (va
               })
             )}
           </g>
-          <text x="50" y="48" textAnchor="middle" fontSize="11" fill="#6b7280" className="pointer-events-none">
+          <text x="50" y="48" textAnchor="middle" fontSize="12" fill="#6b7280" className="pointer-events-none">
             {hovered ? hovered.label : centerLabel}
           </text>
           <text x="50" y="62" textAnchor="middle" fontSize="13" fontWeight="600" fill="#111827" className="pointer-events-none">
@@ -1026,7 +1026,7 @@ export function DonutMixPanel({ slices, centerLabel = "Total", valueFormat = (va
               <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: slice.color }} />
               <span className="min-w-0 flex-1 truncate text-xs text-gray-600 dark:text-gray-300">{slice.label}</span>
               <span className="shrink-0 text-xs font-semibold tabular-nums text-gray-900 dark:text-white">{valueFormat(slice.value)}</span>
-              <span className="shrink-0 text-[10px] tabular-nums text-gray-400">{pct(slice.value)}</span>
+              <span className="shrink-0 text-[12px] tabular-nums text-gray-400">{pct(slice.value)}</span>
             </button>
           </li>
         ))}
@@ -1052,7 +1052,7 @@ export function ShareBars({ rows, maxValue, valueKey = "sales", labelKey = "labe
             <div className="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800">
               <div className="h-full rounded-full bg-[#001E55]" style={{ width }} />
             </div>
-            {row.meta ? <p className="mt-1 text-[11px] text-gray-500">{row.meta}</p> : null}
+            {row.meta ? <p className="mt-1 text-[12px] text-gray-500">{row.meta}</p> : null}
           </li>
         );
       })}

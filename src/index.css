@@ -39,6 +39,26 @@
   --color-gray-200: #e2e8f0;
   --color-gray-500: #64748b;
   --color-gray-900: #001e55;
+
+  /* Whole-pixel type scale. Root stays 14px so spacing rems do not shift. */
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 18px;
+  --text-base: 14px;
+  --text-base--line-height: 20px;
+  --text-lg: 16px;
+  --text-lg--line-height: 24px;
+  --text-xl: 18px;
+  --text-xl--line-height: 24px;
+  --text-2xl: 20px;
+  --text-2xl--line-height: 28px;
+  --text-3xl: 24px;
+  --text-3xl--line-height: 32px;
+  --text-4xl: 32px;
+  --text-4xl--line-height: 36px;
+  --text-5xl: 42px;
+  --text-5xl--line-height: 48px;
 }
 
 html {
@@ -79,7 +99,7 @@ body {
   border: 1px solid var(--app-line);
   background: #fff;
   padding: 0.55rem 0.75rem;
-  font-size: 0.875rem;
+  font-size: 14px;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -103,7 +123,7 @@ body {
   border-radius: 0.75rem;
   background: var(--app-accent);
   padding: 0.5rem 0.75rem;
-  font-size: 0.75rem;
+  font-size: 13px;
   font-weight: 600;
   color: var(--app-navy);
   transition: background-color 0.15s ease, filter 0.15s ease, transform 0.15s ease;
@@ -127,7 +147,7 @@ body {
   border: 1px solid var(--app-line);
   background: #fff;
   padding: 0.45rem 0.85rem;
-  font-size: 0.75rem;
+  font-size: 13px;
   font-weight: 600;
   color: var(--app-ink);
 }
@@ -143,7 +163,7 @@ body {
   border: 1px solid var(--app-line);
   background: #fff;
   padding: 0.55rem 0.75rem;
-  font-size: 0.875rem;
+  font-size: 14px;
   outline: none;
 }
 
@@ -231,7 +251,7 @@ body {
 }
 
 .app-topbar {
-  border: 1px solid var(--app-line, #e5e7eb);
+  border: 1px solid var(--app-line, #e2e8f0);
   border-radius: var(--app-radius);
   background: #ffffff;
   box-shadow: none;
@@ -322,7 +342,7 @@ body {
   margin: 0 0.35rem 0.1rem;
   border-radius: 0.75rem;
   padding: 0.45rem 0.65rem;
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.72);
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -385,7 +405,7 @@ body {
   border: 1px solid var(--app-line);
   background: #ffffff;
   padding: 0 0.9rem 0 2.4rem;
-  font-size: 0.875rem;
+  font-size: 14px;
   color: var(--app-ink);
   outline: none;
   transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
@@ -434,7 +454,7 @@ body {
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   border-radius: 0.75rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e2e8f0;
   background: #ffffff;
 }
 
@@ -452,7 +472,7 @@ body {
 .app-data-table thead,
 .app-data-table thead tr {
   background: #f8fafc !important;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .dark .app-data-table thead,
@@ -498,7 +518,7 @@ body {
 
 /* Divider sits on the column edge (th), not inset inside padded title text */
 .app-data-table thead th + th {
-  border-left: 1px solid #e5e7eb;
+  border-left: 1px solid #e2e8f0;
 }
 
 .dark .app-data-table thead th + th {
@@ -512,7 +532,7 @@ body {
 }
 
 .app-data-table thead th + th:not(:has(.th-inner)) {
-  border-left: 1px solid #e5e7eb;
+  border-left: 1px solid #e2e8f0;
 }
 
 .dark .app-data-table thead th + th:not(:has(.th-inner)) {
@@ -545,7 +565,7 @@ body {
   vertical-align: middle;
   text-align: center !important;
   font-size: 13px !important;
-  color: #0f172a;
+  color: #1f2937;
 }
 
 /* Keep action clusters / badges centered under titles */

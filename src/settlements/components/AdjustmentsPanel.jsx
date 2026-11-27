@@ -31,11 +31,11 @@ export function AdjustmentsPanel({ rows, brands, canManage, onAdd, onPatch }) {
               Add adjustment
             </button>
           ) : (
-            <span className="text-[11px] text-gray-400">View only</span>
+            <span className="text-[12px] text-gray-400">View only</span>
           )
         }
       >
-        <p className="border-b border-gray-100 px-4 py-2 text-[11px] text-gray-500 dark:border-gray-700">
+        <p className="border-b border-gray-100 px-4 py-2 text-[12px] text-gray-500 dark:border-gray-700">
           Adjustments are audit-style line items. They never silently overwrite brand totals.
         </p>
         {!rows.length ? (

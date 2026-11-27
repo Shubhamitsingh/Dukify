@@ -7,7 +7,7 @@ const tone = {
 
 export function IntegrationStatus({ value }) {
   return (
-    <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${tone[value] || tone["Not Connected"]}`}>
+    <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${tone[value] || tone["Not Connected"]}`}>
       {value}
     </span>
   );

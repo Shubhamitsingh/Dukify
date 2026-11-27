@@ -27,7 +27,7 @@ export function InventorySummary({ summary, active, onSelect }) {
                 : "border-[#E2E8F0] bg-white hover:bg-[#F7F9FC] dark:border-gray-700 dark:bg-gray-950 dark:hover:bg-gray-900"
             }`}
           >
-            <p className={`text-[10px] font-semibold tracking-wide uppercase ${selected ? "text-white/70" : "text-[#94A3B8]"}`}>
+            <p className={`text-[12px] font-semibold tracking-wide uppercase ${selected ? "text-white/70" : "text-[#94A3B8]"}`}>
               {item.label}
             </p>
             <p

@@ -59,7 +59,7 @@ export function SettlementsFilters({
         ))}
       </select>
       {dirty ? (
-        <button type="button" className="text-[11px] font-semibold text-leaf-700 hover:text-leaf-800" onClick={onClear}>
+        <button type="button" className="text-[12px] font-semibold text-leaf-700 hover:text-leaf-800" onClick={onClear}>
           Clear
         </button>
       ) : null}

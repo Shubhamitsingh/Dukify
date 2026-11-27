@@ -240,7 +240,7 @@ export function Shell({ children, onLogout, dark, onToggleDark }) {
                 <Icon className="h-4 w-4 shrink-0" />
                 {collapsed ? null : <span className="min-w-0 truncate">{item.label}</span>}
                 {!collapsed && badge > 0 ? (
-                  <span className="ml-auto shrink-0 rounded-full bg-[#EE8802] px-1.5 py-0.5 text-[10px] font-semibold text-[#001E55]">
+                  <span className="ml-auto shrink-0 rounded-full bg-[#EE8802] px-1.5 py-0.5 text-[12px] font-semibold text-[#001E55]">
                     {badge}
                   </span>
                 ) : null}
@@ -281,7 +281,7 @@ export function Shell({ children, onLogout, dark, onToggleDark }) {
                 const { when, name, dayLine } = dayGreeting(principal?.name || roleLabel || "there");
                 return (
                   <>
-                    <p className="truncate text-[10px] font-semibold tracking-[0.14em] text-gray-500 uppercase dark:text-gray-400">
+                    <p className="truncate text-[12px] font-semibold tracking-[0.14em] text-gray-500 uppercase dark:text-gray-400">
                       {dayLine}
                     </p>
                     <p className="truncate text-sm font-bold tracking-tight text-gray-900 sm:text-base dark:text-white">
@@ -368,7 +368,7 @@ export function Shell({ children, onLogout, dark, onToggleDark }) {
               >
                 <Bell className="h-4 w-4" />
                 {attentionNotices.length > 0 ? (
-                  <span className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-semibold text-white">
+                  <span className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[12px] font-semibold text-white">
                     {attentionNotices.length}
                   </span>
                 ) : (
@@ -499,7 +499,7 @@ export function Shell({ children, onLogout, dark, onToggleDark }) {
                 </span>
                 <span className="hidden text-left sm:block">
                   <span className="block text-[13px] leading-4 font-semibold text-gray-900 dark:text-white">{principal?.name || "User"}</span>
-                  <span className="mt-0.5 block text-[11px] leading-3 text-gray-500">{roleLabel}</span>
+                  <span className="mt-0.5 block text-[12px] leading-3 text-gray-500">{roleLabel}</span>
                 </span>
                 <ChevronDown className={`hidden h-3.5 w-3.5 text-gray-400 transition sm:block ${profileOpen ? "rotate-180" : ""}`} />
               </button>

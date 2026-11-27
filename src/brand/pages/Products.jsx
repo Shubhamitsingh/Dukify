@@ -164,7 +164,7 @@ function PriceEditor({ product, onSave }) {
       <input className="toolbar-field" value={retail} onChange={(event) => setRetail(event.target.value)} aria-label="Retail price" />
       <input className="toolbar-field" value={promo} placeholder="Promo" onChange={(event) => setPromo(event.target.value)} aria-label="Promo price" />
       <button type="submit" className="btn-soft">Save</button>
-      {error ? <span className="text-[11px] text-rose-600">{error}</span> : null}
+      {error ? <span className="text-[12px] text-rose-600">{error}</span> : null}
     </form>
   );
 }

@@ -72,7 +72,7 @@ export function LoginForm({ onSuccess }) {
   return (
     <form className="w-full" onSubmit={submit}>
       <img src="/logo/logo-ducku-2.png" alt="Dukify" className="mx-auto mb-8 h-12 w-auto max-w-[220px] object-contain sm:mx-0 sm:object-left" />
-      <h1 className="text-[1.5rem] leading-none font-bold tracking-tight text-[#001E55]">Sign in</h1>
+      <h1 className="text-[20px] leading-none font-bold tracking-tight text-[#001E55]">Sign in</h1>
       {demoOn ? null : (
         <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#64748B]">
           Demo login is off. Set VITE_DEMO_MODE=true or configure Supabase Auth.
@@ -172,7 +172,7 @@ export function Login({ onSuccess }) {
         </div>
         <div className="flex flex-1 items-center px-12 pb-12 xl:px-16 xl:pb-14">
           <div className="w-full max-w-[22rem]">
-            <h2 className="text-[2rem] leading-[1.12] font-bold tracking-tight text-[#001E55] xl:text-[2.35rem]">
+            <h2 className="text-[28px] leading-[1.12] font-bold tracking-tight text-[#001E55] xl:text-[32px]">
               Unlock your brand
               <span className="mt-1 block text-[#EE8802]">workspace</span>
             </h2>

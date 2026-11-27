@@ -91,7 +91,7 @@ export function IntegrationDrawer({
               Save configuration
             </button>
           </div>
-          <p className="text-center text-[11px] leading-4 text-gray-400">
+          <p className="text-center text-[12px] leading-4 text-gray-400">
             Demo only — secrets are not stored in localStorage or sent to an API from this panel.
           </p>
         </div>
@@ -108,7 +108,7 @@ export function IntegrationDrawer({
                 <p className="text-sm font-semibold text-gray-900 dark:text-white">{provider.name}</p>
                 <IntegrationStatus value={statusLabel} />
               </div>
-              <p className="mt-0.5 text-[11px] font-semibold tracking-wide text-gray-500 uppercase">
+              <p className="mt-0.5 text-[12px] font-semibold tracking-wide text-gray-500 uppercase">
                 {provider.category} · {provider.scope === "platform" ? "Platform scope" : "Brand scope"}
               </p>
               <p className="mt-2 text-sm leading-5 text-gray-600 dark:text-gray-300">{provider.description}</p>
@@ -135,7 +135,7 @@ export function IntegrationDrawer({
                 </option>
               ))}
             </select>
-            <span className="mt-1.5 block text-[11px] text-gray-400">
+            <span className="mt-1.5 block text-[12px] text-gray-400">
               Credentials stay isolated to this brand ID. Never mix with another brand.
             </span>
           </label>
@@ -146,7 +146,7 @@ export function IntegrationDrawer({
         )}
 
         <section className="space-y-3">
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Credentials</p>
+          <p className="text-[12px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Credentials</p>
           {provider.fields.map((field) => {
             const masked = record?.masked?.[field.key];
             const typed = draft[field.key] ?? "";
@@ -162,7 +162,7 @@ export function IntegrationDrawer({
                   {masked ? (
                     <button
                       type="button"
-                      className="text-[11px] font-semibold text-leaf-700"
+                      className="text-[12px] font-semibold text-leaf-700"
                       onClick={() => setReveal((current) => ({ ...current, [field.key]: !current[field.key] }))}
                     >
                       {showMasked ? "Replace" : "Keep masked"}
@@ -188,7 +188,7 @@ export function IntegrationDrawer({
         </section>
 
         {message ? <p className="text-xs font-medium text-amber-700 dark:text-amber-300">{message}</p> : null}
-        {record?.lastTestNote ? <p className="text-[11px] text-gray-400">Last test · {record.lastTestNote}</p> : null}
+        {record?.lastTestNote ? <p className="text-[12px] text-gray-400">Last test · {record.lastTestNote}</p> : null}
       </form>
     </ModalShell>
   );

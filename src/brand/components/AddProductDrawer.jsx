@@ -83,7 +83,7 @@ export function AddProductDrawer({ open, onClose, onSave, brandName }) {
         </p>
 
         <section className="rounded-xl border border-gray-200/80 bg-white p-3 shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-900">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-400">Details</p>
+          <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-gray-400">Details</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <Field label="Product name">
@@ -144,7 +144,7 @@ export function AddProductDrawer({ open, onClose, onSave, brandName }) {
         </section>
 
         <section className="rounded-xl border border-gray-200/80 bg-white p-3 shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-900">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-400">Pricing & stock</p>
+          <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-gray-400">Pricing & stock</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Supply price (₹)">
               <input

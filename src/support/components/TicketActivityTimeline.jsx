@@ -5,7 +5,7 @@ export function TicketActivityTimeline({ logs }) {
 
   return (
     <section className="border-t border-[#E6E1D8] px-4 py-4 dark:border-gray-800">
-      <p className="text-[11px] font-semibold tracking-[0.14em] text-[#9A5B00] uppercase">Activity</p>
+      <p className="text-[12px] font-semibold tracking-[0.14em] text-[#9A5B00] uppercase">Activity</p>
       {rows.length ? (
         <ol className="mt-3">
           {rows.map((row, index) => (
@@ -16,8 +16,8 @@ export function TicketActivityTimeline({ logs }) {
               </span>
               <div className="min-w-0">
                 <p className="text-xs leading-5 text-[#161815] dark:text-white">{row.text}</p>
-                <p className="text-[11px] text-[#64748B]">{row.actor}</p>
-                <p className="text-[11px] text-[#94A3B8]">{formatTicketDate(row.at)}</p>
+                <p className="text-[12px] text-[#64748B]">{row.actor}</p>
+                <p className="text-[12px] text-[#94A3B8]">{formatTicketDate(row.at)}</p>
               </div>
             </li>
           ))}

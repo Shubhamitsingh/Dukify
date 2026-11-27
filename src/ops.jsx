@@ -80,7 +80,7 @@ export function NdrPage() {
     <div className="space-y-3">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0">
-          <h1 className="text-[1.35rem] font-semibold tracking-tight text-gray-900 sm:text-xl dark:text-white">NDR desk</h1>
+          <h1 className="text-[20px] font-semibold tracking-tight text-gray-900 sm:text-[24px] dark:text-white">NDR desk</h1>
           <p className="mt-1 max-w-2xl text-sm leading-5 text-gray-500 dark:text-gray-400">
             Failed deliveries only — reattempt, mark delivered, or RTO.
           </p>
@@ -359,7 +359,7 @@ export function ApprovalsPage() {
             {visible.map((row) => (
               <li key={row.id} className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center">
                 <button type="button" className="min-w-0 flex-1 text-left" onClick={() => navigate(row.to)}>
-                  <span className="text-[11px] font-semibold tracking-wide text-gray-500 uppercase">{row.kind}</span>
+                  <span className="text-[12px] font-semibold tracking-wide text-gray-500 uppercase">{row.kind}</span>
                   <span className="mt-0.5 block text-sm font-semibold text-gray-900 dark:text-white">{row.title}</span>
                   <span className="block text-xs text-gray-500">{row.detail}</span>
                 </button>
@@ -418,7 +418,7 @@ export function QualityPage() {
                   else navigate(`/packaging?record=${row.ref}`);
                 }}
               >
-                <span className="text-[11px] font-semibold tracking-wide text-gray-500 uppercase">{row.type} · {row.id}</span>
+                <span className="text-[12px] font-semibold tracking-wide text-gray-500 uppercase">{row.type} · {row.id}</span>
                 <span className="mt-0.5 block text-sm font-semibold text-gray-900 dark:text-white">{row.product} · {row.ref}</span>
                 <span className="block text-xs text-gray-500">{row.inspector} · qty {row.qty} · {row.notes}</span>
               </button>

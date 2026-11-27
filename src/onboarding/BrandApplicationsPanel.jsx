@@ -23,13 +23,13 @@ function when(iso) {
 
 function StatusMark({ value }) {
   return (
-    <span className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${STATUS_CLASS[value] || STATUS_CLASS.Submitted}`}>
+    <span className={`inline-flex rounded-md px-2 py-0.5 text-[12px] font-semibold ring-1 ring-inset ${STATUS_CLASS[value] || STATUS_CLASS.Submitted}`}>
       {value}
     </span>
   );
 }
 
-const cellButton = "rounded-md px-2 py-1 text-[11px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802]";
+const cellButton = "rounded-md px-2 py-1 text-[12px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802]";
 
 export function BrandApplicationsPanel() {
   const rows = useBrandApplications();
@@ -115,7 +115,7 @@ export function BrandApplicationsPanel() {
                     <td className="py-3 pr-3 pl-4">
                       <div className="w-max">
                         <span className="font-mono text-xs font-semibold text-[#001E55] dark:text-white">{row.id}</span>
-                        {row.sample ? <span className="mt-0.5 block text-[10px] font-semibold tracking-wide text-[#64748B] uppercase">Sample</span> : null}
+                        {row.sample ? <span className="mt-0.5 block text-[12px] font-semibold tracking-wide text-[#64748B] uppercase">Sample</span> : null}
                       </div>
                     </td>
                     <td className="px-3 py-3">
@@ -152,7 +152,7 @@ export function BrandApplicationsPanel() {
                       <div className="w-max max-w-[11rem]">
                         <StatusMark value={row.status} />
                         {row.status === "Approved" ? (
-                          <p className="mt-1 text-[11px] leading-4 text-[#64748B]">
+                          <p className="mt-1 text-[12px] leading-4 text-[#64748B]">
                             Login {row.email}. Scope {row.brandName} only. No email sent.
                           </p>
                         ) : null}

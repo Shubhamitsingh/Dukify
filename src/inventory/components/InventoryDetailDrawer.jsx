@@ -67,19 +67,19 @@ export function InventoryDetailDrawer({ row, ledger = [], onClose, onSave }) {
         </label>
         <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#E2E8F0] bg-[#F7F9FC] p-3 text-sm dark:border-gray-700 dark:bg-gray-900">
           <div>
-            <p className="text-[10px] font-semibold uppercase text-[#94A3B8]">Incoming</p>
+            <p className="text-[12px] font-semibold uppercase text-[#94A3B8]">Incoming</p>
             <p className="mt-0.5 font-semibold tabular-nums text-[#001E55] dark:text-white">{row.incoming}</p>
           </div>
           <div>
-            <p className="text-[10px] font-semibold uppercase text-[#94A3B8]">Backorders</p>
+            <p className="text-[12px] font-semibold uppercase text-[#94A3B8]">Backorders</p>
             <p className="mt-0.5 font-semibold tabular-nums text-[#001E55] dark:text-white">{row.backorders}</p>
           </div>
           <div>
-            <p className="text-[10px] font-semibold uppercase text-[#94A3B8]">Stock value</p>
+            <p className="text-[12px] font-semibold uppercase text-[#94A3B8]">Stock value</p>
             <p className="mt-0.5 font-semibold tabular-nums text-[#001E55] dark:text-white">{row.stockValueLabel || inr(row.stockValue)}</p>
           </div>
           <div>
-            <p className="text-[10px] font-semibold uppercase text-[#94A3B8]">Runway</p>
+            <p className="text-[12px] font-semibold uppercase text-[#94A3B8]">Runway</p>
             <p className="mt-0.5 font-semibold tabular-nums text-[#001E55] dark:text-white">{row.runwayLabel}</p>
           </div>
         </div>

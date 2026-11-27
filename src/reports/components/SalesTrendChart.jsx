@@ -97,7 +97,7 @@ export function SalesTrendChart({ series }) {
     <section className="mb-2">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-semibold text-[#161815] dark:text-white">Sales trend</h3>
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#64748B]">
+        <div className="flex flex-wrap items-center gap-3 text-[12px] text-[#64748B]">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-[#001E55]" />
             Sales
@@ -130,7 +130,7 @@ export function SalesTrendChart({ series }) {
             return (
               <g key={tick}>
                 <line x1={pad.left} x2={width - pad.right} y1={y} y2={y} stroke="#f3f4f6" strokeWidth="1" />
-                <text x={pad.left - 6} y={y + 3} textAnchor="end" className="fill-gray-400" fontSize="9">
+                <text x={pad.left - 6} y={y + 3} textAnchor="end" className="fill-gray-400" fontSize="12">
                   {formatAxisMoney(tick)}
                 </text>
               </g>
@@ -152,7 +152,7 @@ export function SalesTrendChart({ series }) {
               />
               <circle cx={point.x} cy={point.lineY} r="2.5" fill="#34d399" />
               {(visible.length <= 10 || points.indexOf(point) % 2 === 0) && (
-                <text x={point.x} y={height - 8} textAnchor="middle" className="fill-gray-400" fontSize="9">
+                <text x={point.x} y={height - 8} textAnchor="middle" className="fill-gray-400" fontSize="12">
                   {point.day.date.replace(/ 2026$/, "").replace(/ /, "\u00a0")}
                 </text>
               )}

@@ -43,9 +43,9 @@ function Row({
             <span className={`text-sm font-semibold ${selected ? "text-[#001E55] dark:text-white" : "text-[#161815] dark:text-white"}`}>
               {node.name}
             </span>
-            <span className="text-[10px] font-semibold tracking-wide text-[#94A3B8] uppercase">{LEVEL_LABEL[node.level] || "Node"}</span>
+            <span className="text-[12px] font-semibold tracking-wide text-[#94A3B8] uppercase">{LEVEL_LABEL[node.level] || "Node"}</span>
             <Status value={node.status} />
-            <span className="text-[11px] tabular-nums text-[#94A3B8]">{productCount} products</span>
+            <span className="text-[12px] tabular-nums text-[#94A3B8]">{productCount} products</span>
           </span>
         </button>
         {canAddChild(node) ? (

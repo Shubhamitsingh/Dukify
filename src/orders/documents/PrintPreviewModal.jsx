@@ -97,7 +97,7 @@ export function PrintPreviewModal({ order, type, settings, onClose }) {
 function Meta({ label, value }) {
   return (
     <div className="rounded-xl border border-gray-200/80 bg-gray-50 px-3 py-2 dark:border-gray-700 dark:bg-gray-900">
-      <dt className="text-[11px] text-gray-400">{label}</dt>
+      <dt className="text-[12px] text-gray-400">{label}</dt>
       <dd className="font-medium text-gray-900 dark:text-white">{value}</dd>
     </div>
   );

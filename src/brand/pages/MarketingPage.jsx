@@ -106,7 +106,7 @@ export default function MarketingPage({ section }) {
         <div className="grid gap-3 md:grid-cols-3">
           {assets.map((item) => (
             <Surface key={item.id} padded>
-              <p className="text-[11px] font-semibold tracking-wide text-gray-400 uppercase">{item.kind}</p>
+              <p className="text-[12px] font-semibold tracking-wide text-gray-400 uppercase">{item.kind}</p>
               <h3 className="mt-1 text-sm font-semibold">{item.name}</h3>
               <p className="mt-2 text-sm text-gray-500">{item.note}</p>
               <button type="button" className="btn-soft mt-3" onClick={() => setAsset(item)}>Preview brief</button>

@@ -63,7 +63,7 @@ export function SortTh({ label, column, sortKey, sortDir, onSort, align = "left"
           onClick={() => onSort(column)}
         >
           {label}
-          <span className="text-[10px] opacity-70">{active ? (sortDir === "asc" ? "↑" : "↓") : ""}</span>
+          <span className="text-[12px] opacity-70">{active ? (sortDir === "asc" ? "↑" : "↓") : ""}</span>
         </button>
       </div>
     </th>

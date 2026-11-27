@@ -22,7 +22,7 @@ export function ReportSummaryCards({ summary }) {
     <dl className="mb-5 flex flex-wrap gap-x-6 gap-y-3 border-b border-[#E2E8F0] pb-4 dark:border-gray-700">
       {ITEMS.map((item) => (
         <div key={item.key} title={item.title || undefined} className="min-w-[5.5rem]">
-          <dt className="text-[11px] font-semibold tracking-wide text-[#64748B] uppercase">{item.label}</dt>
+          <dt className="text-[12px] font-semibold tracking-wide text-[#64748B] uppercase">{item.label}</dt>
           <dd className="mt-0.5 text-sm font-semibold tabular-nums whitespace-nowrap text-[#161815] dark:text-white">
             {item.money ? inr(summary[item.key] || 0) : summary[item.key] ?? 0}
           </dd>

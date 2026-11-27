@@ -323,7 +323,7 @@ export function PermissionEditorPage() {
                           aria-pressed={checked}
                           disabled={!canAssign || !grantable}
                           onClick={() => togglePerm(item.id)}
-                          className={`rounded-md px-2.5 py-1 text-[11px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802] disabled:cursor-not-allowed disabled:opacity-40 ${
+                          className={`rounded-md px-2.5 py-1 text-[12px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE8802] disabled:cursor-not-allowed disabled:opacity-40 ${
                             checked ? "bg-[#001E55] text-white" : "text-[#64748B] ring-1 ring-[#E2E8F0]"
                           }`}
                         >

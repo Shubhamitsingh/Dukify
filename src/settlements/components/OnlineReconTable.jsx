@@ -12,7 +12,7 @@ export function OnlineReconTable({ rows }) {
     <Surface
       title="Online reconciliation"
     >
-      <p className="border-b border-gray-100 px-4 py-2 text-[11px] text-gray-500 dark:border-gray-700">
+      <p className="border-b border-gray-100 px-4 py-2 text-[12px] text-gray-500 dark:border-gray-700">
         Flow: Payment pending → Captured → Gateway settlement pending → Reconciled. Refunds tracked separately.
       </p>
       <div className="overflow-x-auto">

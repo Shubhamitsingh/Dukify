@@ -163,7 +163,7 @@ export function ProductDetailModal({ row, orders = [], onClose }) {
 function Mini({ label, value }) {
   return (
     <div className="rounded-xl border border-gray-100 bg-gray-50 px-3 py-2.5 dark:border-gray-700 dark:bg-gray-900">
-      <p className="text-[11px] font-medium text-gray-500">{label}</p>
+      <p className="text-[12px] font-medium text-gray-500">{label}</p>
       <p className="mt-1 text-sm font-semibold text-gray-900 dark:text-white">{value}</p>
     </div>
   );

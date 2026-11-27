@@ -26,10 +26,10 @@ export function BrandSettlementsPanel({ rows }) {
                 <Status value={row.status} />
               </div>
               <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
-                <div><dt className="text-[10px] font-semibold tracking-wide text-gray-400 uppercase">Sales</dt><dd className="tabular-nums">{inr(row.sales)}</dd></div>
-                <div><dt className="text-[10px] font-semibold tracking-wide text-gray-400 uppercase">Payable</dt><dd className="tabular-nums">{inr(row.payable)}</dd></div>
-                <div><dt className="text-[10px] font-semibold tracking-wide text-gray-400 uppercase">Commission</dt><dd className="tabular-nums">{inr(row.platformCommission)}</dd></div>
-                <div><dt className="text-[10px] font-semibold tracking-wide text-gray-400 uppercase">Deductions</dt><dd className="tabular-nums">{inr(row.deductions)}</dd></div>
+                <div><dt className="text-[12px] font-semibold tracking-wide text-gray-400 uppercase">Sales</dt><dd className="tabular-nums">{inr(row.sales)}</dd></div>
+                <div><dt className="text-[12px] font-semibold tracking-wide text-gray-400 uppercase">Payable</dt><dd className="tabular-nums">{inr(row.payable)}</dd></div>
+                <div><dt className="text-[12px] font-semibold tracking-wide text-gray-400 uppercase">Commission</dt><dd className="tabular-nums">{inr(row.platformCommission)}</dd></div>
+                <div><dt className="text-[12px] font-semibold tracking-wide text-gray-400 uppercase">Deductions</dt><dd className="tabular-nums">{inr(row.deductions)}</dd></div>
               </dl>
             </li>
           ))}
@@ -67,7 +67,7 @@ export function BrandSettlementsPanel({ rows }) {
           </table>
         </div>
       </Surface>
-      <p className="text-[11px] text-gray-400">
+      <p className="text-[12px] text-gray-400">
         Payable uses settlement supply minus deductions. Commission shown as stored margin — not double-counted as cash collections.
       </p>
     </div>
@@ -77,7 +77,7 @@ export function BrandSettlementsPanel({ rows }) {
 function Mini({ label, value }) {
   return (
     <div className="rounded-xl border border-gray-100 bg-gray-50 px-3 py-2.5 dark:border-gray-700 dark:bg-gray-900">
-      <p className="text-[11px] font-medium text-gray-500">{label}</p>
+      <p className="text-[12px] font-medium text-gray-500">{label}</p>
       <p className="mt-1 text-base font-semibold tabular-nums text-gray-900 dark:text-white">{value}</p>
     </div>
   );

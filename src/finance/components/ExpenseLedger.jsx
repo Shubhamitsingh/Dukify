@@ -84,7 +84,7 @@ export function ExpenseLedger() {
       <div className="grid gap-2 sm:grid-cols-3 xl:grid-cols-6">
         {Object.entries(byCategory).map(([label, value]) => (
           <div key={label} className="rounded-xl border border-gray-200/80 bg-white px-3 py-3 dark:border-gray-700 dark:bg-gray-800">
-            <p className="text-[11px] font-semibold text-gray-400 uppercase">{label}</p>
+            <p className="text-[12px] font-semibold text-gray-400 uppercase">{label}</p>
             <p className="mt-1 text-sm font-semibold tabular-nums">{inr(value)}</p>
           </div>
         ))}

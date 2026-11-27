@@ -31,7 +31,7 @@ export default function NotificationsPage({ section }) {
                 <div className="min-w-0">
                   <p className="text-sm font-medium">{note.title}</p>
                   <p className="text-xs text-gray-500">{note.body}</p>
-                  <p className="mt-1 text-[11px] text-gray-400">{formatDate(note.at.slice(0, 10))} · {note.type}</p>
+                  <p className="mt-1 text-[12px] text-gray-400">{formatDate(note.at.slice(0, 10))} · {note.type}</p>
                 </div>
                 <button type="button" className="btn-soft w-fit shrink-0" onClick={() => partner.markRead(note.id, !note.read)}>
                   {note.read ? "Mark unread" : "Mark read"}

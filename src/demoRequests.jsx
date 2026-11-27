@@ -242,7 +242,7 @@ export function DemoRequestsPage() {
                   <tr key={row.id} className="border-b border-[#EEF2F6] align-middle dark:border-gray-800">
                     <td className="py-2.5 pr-10 pl-0 whitespace-nowrap">
                       <span className="block font-medium text-[#161815] dark:text-white">{row.name}</span>
-                      {row.note ? <span className="mt-0.5 block max-w-[14rem] truncate text-[11px] text-[#64748B]" title={row.note}>{row.note}</span> : null}
+                      {row.note ? <span className="mt-0.5 block max-w-[14rem] truncate text-[12px] text-[#64748B]" title={row.note}>{row.note}</span> : null}
                     </td>
                     <td className="py-2.5 pr-10 pl-0 whitespace-nowrap">
                       {row.phone ? (

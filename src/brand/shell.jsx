@@ -219,7 +219,7 @@ export default function Shell({ children, session, dark, onToggleDark, onLogout 
                 <Icon className="h-4 w-4 shrink-0" />
                 {railCollapsed ? null : <span className="min-w-0 truncate">{item.label}</span>}
                 {!railCollapsed && badge > 0 ? (
-                  <span className="ml-auto shrink-0 rounded-full bg-[#EE8802] px-1.5 py-0.5 text-[10px] font-semibold text-[#001E55]">
+                  <span className="ml-auto shrink-0 rounded-full bg-[#EE8802] px-1.5 py-0.5 text-[12px] font-semibold text-[#001E55]">
                     {badge}
                   </span>
                 ) : null}
@@ -246,7 +246,7 @@ export default function Shell({ children, session, dark, onToggleDark, onLogout 
             />
             {isDashboard ? (
               <div className="hidden min-w-0 flex-1 flex-col justify-center overflow-hidden lg:flex">
-                <p className="truncate text-[10px] font-semibold tracking-[0.14em] text-gray-500 uppercase dark:text-gray-400">
+                <p className="truncate text-[12px] font-semibold tracking-[0.14em] text-gray-500 uppercase dark:text-gray-400">
                   {hello.dayLine}
                 </p>
                 <p className="truncate text-sm font-bold tracking-tight text-gray-900 sm:text-base dark:text-white">
@@ -256,7 +256,7 @@ export default function Shell({ children, session, dark, onToggleDark, onLogout 
               </div>
             ) : (
               <div className="hidden min-w-0 lg:block">
-                <p className="truncate text-[11px] text-gray-500">{crumbs.join(" / ")}</p>
+                <p className="truncate text-[12px] text-gray-500">{crumbs.join(" / ")}</p>
                 <p className="truncate text-sm font-semibold text-gray-900 dark:text-white">{crumbs[crumbs.length - 1] || brand.name}</p>
               </div>
             )}
@@ -368,7 +368,7 @@ export default function Shell({ children, session, dark, onToggleDark, onLogout 
               >
                 <Bell className="h-4 w-4" />
                 {unread.length > 0 ? (
-                  <span className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-semibold text-white">
+                  <span className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[12px] font-semibold text-white">
                     {unread.length}
                   </span>
                 ) : (
@@ -407,7 +407,7 @@ export default function Shell({ children, session, dark, onToggleDark, onLogout 
                 aria-label="Account menu"
               >
                 <span
-                  className="grid place-items-center lg:h-8 lg:w-8 lg:rounded-full lg:text-[11px] lg:font-semibold lg:text-white"
+                  className="grid place-items-center lg:h-8 lg:w-8 lg:rounded-full lg:text-[12px] lg:font-semibold lg:text-white"
                   style={{ background: brand.color || undefined }}
                 >
                   <span className="lg:hidden">
@@ -419,7 +419,7 @@ export default function Shell({ children, session, dark, onToggleDark, onLogout 
                   <span className="block text-[13px] leading-4 font-semibold text-gray-900 dark:text-white">
                     {brand.contactName || brand.name}
                   </span>
-                  <span className="mt-0.5 block text-[11px] leading-3 text-gray-500">Brand Partner</span>
+                  <span className="mt-0.5 block text-[12px] leading-3 text-gray-500">Brand Partner</span>
                 </span>
                 <ChevronDown className={`hidden h-3.5 w-3.5 text-gray-400 transition xl:block ${profileOpen ? "rotate-180" : ""}`} />
               </button>
@@ -541,7 +541,7 @@ function NotificationPanel({ unread, recentNotices, markAllRead, markRead, navig
                       {!note.read ? <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" /> : null}
                     </span>
                     <span className="mt-0.5 line-clamp-2 block text-xs leading-4 text-gray-500">{note.body}</span>
-                    <span className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-gray-400">
+                    <span className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[12px] text-gray-400">
                       <span className="rounded-md bg-gray-100 px-1.5 py-0.5 font-medium text-gray-600 dark:bg-gray-700 dark:text-gray-300">
                         {meta.label}
                       </span>
@@ -599,15 +599,15 @@ function ProfileMenu({
         </div>
       </div>
       <div className="border-b border-gray-100 px-3.5 py-3 dark:border-gray-700">
-        <p className="mb-1.5 rounded-lg bg-amber-50 px-2 py-1.5 text-[10px] font-semibold leading-4 text-amber-900 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-100 dark:ring-amber-900">
+        <p className="mb-1.5 rounded-lg bg-amber-50 px-2 py-1.5 text-[12px] font-semibold leading-4 text-amber-900 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-100 dark:ring-amber-900">
           Demo only — not production access control. Backend must scope by membership.
         </p>
-        <p className="mb-2 text-[11px] text-gray-500">
+        <p className="mb-2 text-[12px] text-gray-500">
           Signed-in brand: <span className="font-semibold text-gray-700 dark:text-gray-200">{session?.brandId || brand.id}</span>
         </p>
         {import.meta.env.VITE_ALLOW_DEMO_TENANT_SWITCH === "true" ? (
           <>
-            <label className="mb-2 flex items-center gap-2 text-[11px] font-semibold text-gray-600 dark:text-gray-300">
+            <label className="mb-2 flex items-center gap-2 text-[12px] font-semibold text-gray-600 dark:text-gray-300">
               <input
                 type="checkbox"
                 checked={demoSwitch}
@@ -620,7 +620,7 @@ function ProfileMenu({
               />
               Enable demo tenant switcher
             </label>
-            <label className="block text-[11px] font-semibold tracking-wide text-gray-400 uppercase">
+            <label className="block text-[12px] font-semibold tracking-wide text-gray-400 uppercase">
               Preview brand
               <select
                 className="toolbar-field mt-1 w-full"
@@ -637,7 +637,7 @@ function ProfileMenu({
             </label>
           </>
         ) : (
-          <p className="text-[11px] text-gray-500">
+          <p className="text-[12px] text-gray-500">
             Tenant switching is disabled. Your session is locked to{" "}
             <span className="font-semibold text-gray-700 dark:text-gray-200">{session?.brandId || brand.id}</span>.
           </p>

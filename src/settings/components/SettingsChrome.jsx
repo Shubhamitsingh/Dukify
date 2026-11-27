@@ -44,9 +44,9 @@ export function SettingsPanel({ title, dirty, onSave, onReset, error, ok, childr
     <section className="rounded-xl border border-gray-200/80 bg-white shadow-[var(--app-shadow)] dark:border-gray-700 dark:bg-gray-800">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-4 py-3 dark:border-gray-700">
         <div className="flex items-center gap-2">
-          <h2 className="text-sm font-semibold text-gray-900 dark:text-white">{title}</h2>
+          <h2 className="text-[16px] font-semibold text-gray-900 dark:text-white">{title}</h2>
           {dirty ? (
-            <span className="rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+            <span className="rounded-md bg-amber-50 px-2 py-0.5 text-[12px] font-semibold text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
               Unsaved
             </span>
           ) : null}

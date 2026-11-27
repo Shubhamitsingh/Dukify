@@ -146,7 +146,7 @@ export function CourierDrawer({ courier, connection, onClose, onSave, onTest }) 
               Save configuration
             </button>
           </div>
-          <p className="text-center text-[11px] leading-4 text-gray-400">
+          <p className="text-center text-[12px] leading-4 text-gray-400">
             Demo only — secrets are masked in this tab, not written to localStorage, and not sent to a real courier API.
           </p>
         </div>
@@ -163,7 +163,7 @@ export function CourierDrawer({ courier, connection, onClose, onSave, onTest }) 
                 <p className="text-sm font-semibold text-gray-900 dark:text-white">{courier.name}</p>
                 <CourierStatus value={statusLabel} />
               </div>
-              <p className="mt-0.5 text-[11px] font-semibold tracking-wide text-gray-500 uppercase">
+              <p className="mt-0.5 text-[12px] font-semibold tracking-wide text-gray-500 uppercase">
                 {courier.partnerType} · {courier.fulfillmentMode}
               </p>
               <p className="mt-2 text-sm leading-5 text-gray-600 dark:text-gray-300">{courier.description}</p>
@@ -184,7 +184,7 @@ export function CourierDrawer({ courier, connection, onClose, onSave, onTest }) 
 
         {!isManual ? (
           <section className="space-y-3">
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Credentials</p>
+            <p className="text-[12px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Credentials</p>
             {fields.map((field) => {
               const masked = connection?.masked?.[field.key];
               const typed = credentials[field.key] ?? "";
@@ -200,7 +200,7 @@ export function CourierDrawer({ courier, connection, onClose, onSave, onTest }) 
                     {masked ? (
                       <button
                         type="button"
-                        className="text-[11px] font-semibold text-leaf-700"
+                        className="text-[12px] font-semibold text-leaf-700"
                         onClick={() => setReveal((current) => ({ ...current, [field.key]: !current[field.key] }))}
                       >
                         {showMasked ? "Replace" : "Keep masked"}
@@ -231,7 +231,7 @@ export function CourierDrawer({ courier, connection, onClose, onSave, onTest }) 
         )}
 
         <section className="space-y-3">
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Services & coverage</p>
+          <p className="text-[12px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Services & coverage</p>
           <div className="flex flex-wrap gap-3 text-sm text-gray-700 dark:text-gray-200">
             {SERVICE_TYPES.map((item) => (
               <label key={item} className="flex items-center gap-1.5">
@@ -312,7 +312,7 @@ export function CourierDrawer({ courier, connection, onClose, onSave, onTest }) 
         </section>
 
         <section className="space-y-3">
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Brand availability</p>
+          <p className="text-[12px] font-semibold tracking-[0.14em] text-gray-400 uppercase">Brand availability</p>
           <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200">
             <input
               type="checkbox"
@@ -339,7 +339,7 @@ export function CourierDrawer({ courier, connection, onClose, onSave, onTest }) 
               </label>
             ))}
           </div>
-          <p className="text-[11px] text-gray-400">Contract rates and secrets are never shown to brands.</p>
+          <p className="text-[12px] text-gray-400">Contract rates and secrets are never shown to brands.</p>
         </section>
 
         <label className="block">
@@ -361,7 +361,7 @@ export function CourierDrawer({ courier, connection, onClose, onSave, onTest }) 
 
         {message ? <p className="text-xs font-medium text-amber-700 dark:text-amber-300">{message}</p> : null}
         {connection?.lastTestResult ? (
-          <p className="text-[11px] text-gray-400">Last test · {connection.lastTestResult}</p>
+          <p className="text-[12px] text-gray-400">Last test · {connection.lastTestResult}</p>
         ) : null}
       </form>
     </ModalShell>

@@ -38,10 +38,10 @@ export function TicketDetailPage() {
               <ArrowLeft className="h-3.5 w-3.5" />
               Back
             </button>
-            <span className="font-mono text-[11px] text-[#64748B]">{ticket.id}</span>
+            <span className="font-mono text-[12px] text-[#64748B]">{ticket.id}</span>
             <RequesterTypeBadge value={ticket.requesterType} />
           </div>
-          <h1 className="mt-1 truncate text-[15px] font-semibold tracking-tight text-[#161815] dark:text-white">{ticket.subject}</h1>
+          <h1 className="mt-1 truncate text-[16px] font-semibold tracking-tight text-[#161815] dark:text-white">{ticket.subject}</h1>
           <p className="mt-0.5 truncate text-xs text-[#64748B]">{meta}</p>
         </div>
         <div className="flex shrink-0 items-center gap-2 pt-0.5">

@@ -21,7 +21,7 @@ export default function Notifications() {
               <div>
                 <p className={`text-sm ${note.read ? "text-gray-600" : "font-semibold text-gray-900"}`}>{note.title}</p>
                 <p className="text-xs text-gray-500">{note.body}</p>
-                <p className="mt-1 text-[11px] text-gray-400">{note.type} · {note.at.replace("T", " ").slice(0, 16)}</p>
+                <p className="mt-1 text-[12px] text-gray-400">{note.type} · {note.at.replace("T", " ").slice(0, 16)}</p>
               </div>
               <button type="button" className="btn-soft" onClick={() => markRead(note.id, !note.read)}>{note.read ? "Mark unread" : "Mark read"}</button>
             </li>

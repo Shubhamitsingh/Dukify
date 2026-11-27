@@ -29,7 +29,7 @@ export function TicketStatsCards({ stats, activeStatus = "All", onStatusClick })
     <div className="space-y-2">
       <div className="flex flex-wrap items-end justify-between gap-2 px-0.5">
         <div>
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-sky-700 uppercase dark:text-sky-300">Queue</p>
+          <p className="text-[12px] font-semibold tracking-[0.14em] text-sky-700 uppercase dark:text-sky-300">Queue</p>
           <p className="mt-0.5 text-xs text-gray-500">
             <span className="font-semibold text-gray-800 dark:text-gray-200">{queue}</span> active · tap a status to filter
           </p>
@@ -37,7 +37,7 @@ export function TicketStatsCards({ stats, activeStatus = "All", onStatusClick })
         <button
           type="button"
           onClick={() => onStatusClick?.(overdueSelected ? "all" : "overdue")}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold transition ${
+          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition ${
             overdueSelected
               ? "bg-rose-600 text-white shadow-sm shadow-rose-600/20"
               : overdue > 0
@@ -79,13 +79,13 @@ export function TicketStatsCards({ stats, activeStatus = "All", onStatusClick })
 
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className={`text-[10px] font-semibold tracking-wide uppercase ${selected ? "text-sky-100" : "text-gray-500"}`}>
+                  <p className={`text-[12px] font-semibold tracking-wide uppercase ${selected ? "text-sky-100" : "text-gray-500"}`}>
                     {item.label}
                   </p>
                   <p className={`mt-1 text-2xl font-semibold tabular-nums tracking-tight ${selected ? "text-white" : "text-gray-900 dark:text-white"}`}>
                     {value}
                   </p>
-                  <p className={`mt-1 text-[11px] ${selected ? "text-sky-100/90" : "text-gray-400"}`}>{item.note}</p>
+                  <p className={`mt-1 text-[12px] ${selected ? "text-sky-100/90" : "text-gray-400"}`}>{item.note}</p>
                 </div>
                 <span
                   className={`grid h-9 w-9 place-items-center rounded-xl ${

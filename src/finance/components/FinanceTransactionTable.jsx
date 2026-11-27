@@ -28,9 +28,9 @@ export function FinanceTransactionTable({ rows, onOpenOrder, title = "Transactio
               <p className="shrink-0 text-sm font-semibold tabular-nums text-gray-900 dark:text-white">{inr(row.amount)}</p>
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex rounded-lg bg-gray-100 px-2 py-0.5 text-[11px] font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-200">{row.type}</span>
+              <span className="inline-flex rounded-lg bg-gray-100 px-2 py-0.5 text-[12px] font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-200">{row.type}</span>
               <Status value={row.status} />
-              <span className="text-[11px] text-gray-400">{row.method}</span>
+              <span className="text-[12px] text-gray-400">{row.method}</span>
             </div>
             {row.orderId && row.orderId !== "—" ? (
               <button type="button" className="mt-2 text-xs font-semibold text-sky-700" onClick={() => onOpenOrder?.(row.orderId)}>
@@ -76,7 +76,7 @@ export function FinanceTransactionTable({ rows, onOpenOrder, title = "Transactio
                   )}
                 </td>
                 <td className="px-4 py-3">
-                  <span className="inline-flex rounded-lg bg-gray-100 px-2 py-0.5 text-[11px] font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-200">
+                  <span className="inline-flex rounded-lg bg-gray-100 px-2 py-0.5 text-[12px] font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-200">
                     {row.type}
                   </span>
                 </td>

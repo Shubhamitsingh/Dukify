@@ -47,7 +47,7 @@ export function TicketConversation({ ticket, onReply }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className={`text-sm font-semibold ${CHAT.label}`}>Conversation</p>
           {waiting ? (
-            <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${CHAT.waiting}`}>
+            <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[12px] font-semibold ${CHAT.waiting}`}>
               <Clock3 className="h-3 w-3" />
               Waiting on requester
             </span>
@@ -76,12 +76,12 @@ export function TicketConversation({ ticket, onReply }) {
 
             return (
               <div key={message.id} className={`flex gap-2 ${staff || message.internal ? "flex-row-reverse" : "flex-row"}`}>
-                <span className={`mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full text-[10px] font-semibold ${avatar}`}>
+                <span className={`mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full text-[12px] font-semibold ${avatar}`}>
                   {initials(message.authorName)}
                 </span>
                 <div className={`max-w-[min(100%,28rem)] rounded-xl px-3.5 py-2.5 text-sm shadow-sm ${bubble}`}>
                   <div
-                    className={`mb-1 flex flex-wrap items-center gap-2 text-[11px] ${
+                    className={`mb-1 flex flex-wrap items-center gap-2 text-[12px] ${
                       staff && !message.internal ? "text-white/80" : "opacity-70"
                     }`}
                   >
@@ -109,21 +109,21 @@ export function TicketConversation({ ticket, onReply }) {
 
       <div className={`border-t bg-white p-3 dark:bg-gray-900 ${waiting ? "border-[#F3D7B0]" : "border-[#E2E8F0] dark:border-gray-800"}`}>
         {waiting ? (
-          <p className={`mb-2 rounded-xl border px-3 py-2 text-[11px] font-medium ${CHAT.waiting}`}>
+          <p className={`mb-2 rounded-xl border px-3 py-2 text-[12px] font-medium ${CHAT.waiting}`}>
             Ticket is waiting for the user — a public reply will move it back to In Progress.
           </p>
         ) : null}
         <div className="mb-2 flex gap-2">
           <button
             type="button"
-            className={`rounded-lg px-3 py-1.5 text-[11px] font-semibold ${!internal ? CHAT.replyTab : CHAT.idleTab}`}
+            className={`rounded-lg px-3 py-1.5 text-[12px] font-semibold ${!internal ? CHAT.replyTab : CHAT.idleTab}`}
             onClick={() => setInternal(false)}
           >
             Public reply
           </button>
           <button
             type="button"
-            className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-[11px] font-semibold ${internal ? CHAT.noteTab : CHAT.idleTab}`}
+            className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-[12px] font-semibold ${internal ? CHAT.noteTab : CHAT.idleTab}`}
             onClick={() => setInternal(true)}
           >
             <StickyNote className="h-3 w-3" />
@@ -158,7 +158,7 @@ export function TicketConversation({ ticket, onReply }) {
             {internal ? "Add note" : "Send reply"}
           </button>
         </div>
-        {attachments.length ? <p className="mt-2 text-[11px] text-gray-500">Queued: {attachments.join(", ")}</p> : null}
+        {attachments.length ? <p className="mt-2 text-[12px] text-gray-500">Queued: {attachments.join(", ")}</p> : null}
       </div>
     </div>
   );

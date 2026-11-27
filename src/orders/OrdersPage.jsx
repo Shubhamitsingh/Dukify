@@ -237,7 +237,7 @@ export function OrdersPage() {
     <div className="space-y-3">
       <div>
         <p className="text-xs font-medium text-[#64748B]">Orders</p>
-        <h1 className="mt-1 text-[1.65rem] font-semibold tracking-tight text-[#001E55] dark:text-white">
+        <h1 className="mt-1 text-[20px] font-semibold tracking-tight text-[#001E55] sm:text-[24px] dark:text-white">
           Manage your orders
         </h1>
         <p className="mt-1 max-w-2xl text-sm text-[#64748B]">
@@ -266,7 +266,7 @@ export function OrdersPage() {
                 {item.label}
                 {item.id !== "all" && count > 0 ? (
                   <span
-                    className={`inline-flex min-w-[1.25rem] items-center justify-center rounded px-1 py-0.5 text-[10px] font-semibold tabular-nums leading-none ${
+                    className={`inline-flex min-w-[1.25rem] items-center justify-center rounded px-1 py-0.5 text-[12px] font-semibold tabular-nums leading-none ${
                       badgeTone[item.tone] || badgeTone.warn
                     }`}
                   >

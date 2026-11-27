@@ -21,11 +21,11 @@ export default function StorePage() {
     <div className={`mx-auto overflow-hidden rounded-xl border border-gray-200 bg-white ${device === "mobile" ? "max-w-[320px]" : "w-full"}`}>
       <div className="flex items-center justify-between px-4 py-3 text-white" style={{ background: form.color }}>
         <strong style={{ fontFamily: form.font }}>{form.logoText || brand.name}</strong>
-        <span className="text-[11px]">{form.links.map((link) => link.label).join(" · ")}</span>
+        <span className="text-[12px]">{form.links.map((link) => link.label).join(" · ")}</span>
       </div>
       {form.sections.find((item) => item.id === "hero")?.enabled ? (
         <div className="px-4 py-8" style={{ background: `${form.color}14` }}>
-          <p className="text-[11px] font-semibold tracking-[0.14em] uppercase" style={{ color: form.color }}>Hero</p>
+          <p className="text-[12px] font-semibold tracking-[0.14em] uppercase" style={{ color: form.color }}>Hero</p>
           <h3 className="mt-1 text-lg font-semibold" style={{ fontFamily: form.font }}>{form.heroTitle}</h3>
           <p className="mt-1 text-sm text-gray-600">{form.heroText}</p>
         </div>
@@ -47,7 +47,7 @@ export default function StorePage() {
         </div>
       ) : null}
       {form.sections.find((item) => item.id === "about")?.enabled ? <p className="px-4 py-3 text-sm text-gray-600">{form.about}</p> : null}
-      {form.sections.find((item) => item.id === "footer")?.enabled ? <p className="bg-gray-50 px-4 py-3 text-[11px] text-gray-500">{form.footer}</p> : null}
+      {form.sections.find((item) => item.id === "footer")?.enabled ? <p className="bg-gray-50 px-4 py-3 text-[12px] text-gray-500">{form.footer}</p> : null}
     </div>
   );
 

@@ -110,7 +110,7 @@ export function InventoryPage() {
     <div>
       <div className="mb-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="text-[1.35rem] font-semibold tracking-tight text-gray-900 sm:text-xl dark:text-white">Inventory</h1>
+          <h1 className="text-[20px] font-semibold tracking-tight text-gray-900 sm:text-[24px] dark:text-white">Inventory</h1>
           <p className="mt-1 max-w-2xl text-sm text-gray-500 dark:text-gray-400">
             Central stock pool. Incoming is not sellable until received. Cancelled packing orders release reserved units.
           </p>

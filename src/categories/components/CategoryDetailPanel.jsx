@@ -41,7 +41,7 @@ export function CategoryDetailPanel({
     <div className="space-y-3 rounded-xl border border-[#E2E8F0] bg-white p-3 dark:border-gray-700 dark:bg-gray-950 sm:p-4">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-[#94A3B8] uppercase">
+          <p className="text-[12px] font-semibold tracking-[0.14em] text-[#94A3B8] uppercase">
             {LEVEL_LABEL[node.level]} · {node.id}
           </p>
           <h2 className="mt-0.5 text-lg font-semibold text-[#161815] dark:text-white">{node.name}</h2>
@@ -95,7 +95,7 @@ export function CategoryDetailPanel({
       </div>
 
       <section>
-        <p className="mb-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#94A3B8] uppercase">
+        <p className="mb-1.5 text-[12px] font-semibold tracking-[0.14em] text-[#94A3B8] uppercase">
           Brands ({brandRows.length})
         </p>
         {brandRows.length ? (
@@ -116,7 +116,7 @@ export function CategoryDetailPanel({
       </section>
 
       <section>
-        <p className="mb-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#94A3B8] uppercase">
+        <p className="mb-1.5 text-[12px] font-semibold tracking-[0.14em] text-[#94A3B8] uppercase">
           Products ({productRows.length})
         </p>
         {productRows.length ? (

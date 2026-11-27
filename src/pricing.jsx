@@ -351,7 +351,7 @@ export function PricingPage() {
                     {thumb ? (
                       <img src={thumb} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
                     ) : (
-                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-[10px] text-gray-400">—</span>
+                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-[12px] text-gray-400">—</span>
                     )}
                     <span className="min-w-0 flex-1">
                       <span className="flex items-start justify-between gap-2">
@@ -362,9 +362,9 @@ export function PricingPage() {
                         <Status value={row.status} />
                       </span>
                       <span className="mt-2 grid grid-cols-3 gap-2 text-xs">
-                        <span><span className="block text-[10px] font-semibold tracking-wide text-gray-400 uppercase">Cost</span>{inr(row.cost)}</span>
-                        <span><span className="block text-[10px] font-semibold tracking-wide text-gray-400 uppercase">Supply</span>{inr(row.supply)}</span>
-                        <span><span className="block text-[10px] font-semibold tracking-wide text-gray-400 uppercase">Retail</span>{inr(row.retail)}</span>
+                        <span><span className="block text-[12px] font-semibold tracking-wide text-gray-400 uppercase">Cost</span>{inr(row.cost)}</span>
+                        <span><span className="block text-[12px] font-semibold tracking-wide text-gray-400 uppercase">Supply</span>{inr(row.supply)}</span>
+                        <span><span className="block text-[12px] font-semibold tracking-wide text-gray-400 uppercase">Retail</span>{inr(row.retail)}</span>
                       </span>
                     </span>
                   </button>
@@ -413,12 +413,12 @@ export function PricingPage() {
                         {thumb ? (
                           <img src={thumb} alt="" className="h-9 w-9 rounded-xl object-cover" />
                         ) : (
-                          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100 text-[10px] text-gray-400">—</span>
+                          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100 text-[12px] text-gray-400">—</span>
                         )}
                       </td>
                       <td className="px-3 py-3">
                         <p className="font-medium text-gray-900 dark:text-white">{row.name}</p>
-                        <p className="text-[11px] text-gray-500">{row.category}</p>
+                        <p className="text-[12px] text-gray-500">{row.category}</p>
                       </td>
                       <td className="px-3 py-3 font-mono text-xs">{row.sku}</td>
                       <td className="px-3 py-3 tabular-nums">{inr(row.cost)}</td>
@@ -518,7 +518,7 @@ export function PricingPage() {
           <div className="flex h-full w-full max-w-2xl flex-col border-l border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900">
             <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3.5 dark:border-gray-800">
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.16em] text-leaf-600 uppercase">Catalogue</p>
+                <p className="text-[12px] font-semibold tracking-[0.16em] text-leaf-600 uppercase">Catalogue</p>
                 <p className="text-sm font-semibold text-gray-900 dark:text-white">Import catalogue</p>
                 <p className="text-xs text-gray-500">Shopify-compatible CSV / Excel · session only</p>
               </div>
@@ -538,7 +538,7 @@ export function PricingPage() {
               {STEPS.map((label, index) => (
                 <span
                   key={label}
-                  className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                  className={`rounded-full px-2.5 py-1 text-[12px] font-semibold ${
                     index === step ? "bg-leaf-100 text-leaf-900" : index < step ? "bg-emerald-50 text-emerald-800" : "bg-gray-100 text-gray-500"
                   }`}
                 >

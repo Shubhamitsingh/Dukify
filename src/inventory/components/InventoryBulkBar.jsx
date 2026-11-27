@@ -6,7 +6,7 @@ export function InventoryBulkBar({ count, reorderAt, tag, warehouse, warehouses,
         {count} selected
       </p>
       <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
-        <label className="flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
+        <label className="flex items-center gap-1.5 text-[12px] font-medium text-[#64748B]">
           Reorder at
           <input
             type="number"
@@ -16,7 +16,7 @@ export function InventoryBulkBar({ count, reorderAt, tag, warehouse, warehouses,
             className="w-20 rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 text-xs text-[#001E55] dark:border-gray-700 dark:bg-gray-950 dark:text-white"
           />
         </label>
-        <label className="flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
+        <label className="flex items-center gap-1.5 text-[12px] font-medium text-[#64748B]">
           Tag
           <input
             value={tag}
@@ -25,7 +25,7 @@ export function InventoryBulkBar({ count, reorderAt, tag, warehouse, warehouses,
             className="w-28 rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 text-xs text-[#001E55] dark:border-gray-700 dark:bg-gray-950 dark:text-white"
           />
         </label>
-        <label className="flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
+        <label className="flex items-center gap-1.5 text-[12px] font-medium text-[#64748B]">
           Warehouse
           <select
             value={warehouse}

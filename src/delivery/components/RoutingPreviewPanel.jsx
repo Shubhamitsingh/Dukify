@@ -40,7 +40,7 @@ export function RoutingPreviewPanel({
 
   return (
     <div className={`rounded-xl border border-[#E2E8F0] bg-white px-3 py-3 dark:border-gray-700 dark:bg-gray-950 ${compact ? "" : ""}`}>
-      <p className="text-[11px] font-semibold tracking-wide text-[#001E55] uppercase">{title}</p>
+      <p className="text-[12px] font-semibold tracking-wide text-[#001E55] uppercase">{title}</p>
       <p className="mt-1 text-xs text-[#64748B]">Demo rules only. No AWB, label, pickup, or tracking is created.</p>
       <div className={`mt-3 grid gap-2 ${compact ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
         {!fixedBrandId ? (

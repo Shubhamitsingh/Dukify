@@ -121,7 +121,7 @@ export function CategoriesPage() {
                   <td className="px-3 py-2.5 text-right tabular-nums whitespace-nowrap">{row.tickets}</td>
                   <td className="px-3 py-2.5 whitespace-nowrap">
                     <span
-                      className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${
+                      className={`inline-flex rounded-md px-2 py-0.5 text-[12px] font-semibold ring-1 ring-inset ${
                         row.active !== false
                           ? "bg-[#E8F6EC] text-[#166534] ring-[#C6E8D0]"
                           : "bg-[#F7F9FC] text-[#64748B] ring-[#D5DDE8]"
@@ -182,7 +182,7 @@ export function CategoriesPage() {
         >
           <div className="space-y-3">
             <label className="block">
-              <span className="mb-1 block text-[11px] font-medium text-[#64748B]">Name</span>
+              <span className="mb-1 block text-[12px] font-medium text-[#64748B]">Name</span>
               <input
                 className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#001E55] outline-none focus:border-[#EE8802] focus:ring-4 focus:ring-[#EE8802]/15 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                 value={draft.name}

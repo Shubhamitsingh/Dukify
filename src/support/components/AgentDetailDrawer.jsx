@@ -70,7 +70,7 @@ export function AgentDetailDrawer({
 
         <div className="space-y-4">
           <section>
-            <h3 className="mb-2 text-[11px] font-semibold tracking-[0.08em] text-gray-500 uppercase">Workload</h3>
+            <h3 className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-gray-500 uppercase">Workload</h3>
             <dl className="grid grid-cols-3 gap-2 text-center">
               <Stat label="Assigned" value={agent.assignedTickets} />
               <Stat label="Open" value={agent.openTickets} />
@@ -79,7 +79,7 @@ export function AgentDetailDrawer({
           </section>
 
           <section>
-            <h3 className="mb-2 text-[11px] font-semibold tracking-[0.08em] text-gray-500 uppercase">Recent tickets</h3>
+            <h3 className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-gray-500 uppercase">Recent tickets</h3>
             {agent.recentTickets?.length ? (
               <ul className="divide-y divide-gray-100 rounded-xl border border-gray-200/80 dark:divide-gray-800 dark:border-gray-700">
                 {agent.recentTickets.map((ticket) => (
@@ -91,7 +91,7 @@ export function AgentDetailDrawer({
                     >
                       <div className="min-w-0">
                         <p className="font-medium text-gray-900 dark:text-white">{ticket.id}</p>
-                        <p className="truncate text-[11px] text-gray-500">{ticket.subject || ticket.topic}</p>
+                        <p className="truncate text-[12px] text-gray-500">{ticket.subject || ticket.topic}</p>
                       </div>
                       <Status value={ticket.status} />
                     </button>
@@ -103,7 +103,7 @@ export function AgentDetailDrawer({
             )}
           </section>
 
-          <p className="text-[11px] leading-4 text-gray-400">
+          <p className="text-[12px] leading-4 text-gray-400">
             Login access is managed under Staff & access. Invite here marks the agent for a support login link.
           </p>
         </div>
@@ -115,7 +115,7 @@ export function AgentDetailDrawer({
 function Stat({ label, value }) {
   return (
     <div className="rounded-xl border border-gray-100 bg-gray-50 px-2 py-3 dark:border-gray-700 dark:bg-gray-900">
-      <p className="text-[11px] text-gray-500">{label}</p>
+      <p className="text-[12px] text-gray-500">{label}</p>
       <p className="mt-1 text-lg font-semibold tabular-nums text-gray-900 dark:text-white">{value}</p>
     </div>
   );

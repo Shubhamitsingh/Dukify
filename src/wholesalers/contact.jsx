@@ -29,7 +29,7 @@ export function SupplierContactCell({ row, phoneOnly = false }) {
       )}
       {whatsapp ? (
         <a
-          className="text-[11px] font-semibold text-[#166534] underline decoration-[#166534]/30 underline-offset-2"
+          className="text-[12px] font-semibold text-[#166534] underline decoration-[#166534]/30 underline-offset-2"
           href={whatsapp}
           target="_blank"
           rel="noreferrer"

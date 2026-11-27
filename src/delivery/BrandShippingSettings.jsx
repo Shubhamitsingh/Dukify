@@ -105,7 +105,7 @@ export function BrandShippingSettings() {
                     <p className="text-xs text-gray-500">
                       {row.partnerType} · {row.serviceTypes.join(", ")} · {row.coverage}
                     </p>
-                    <p className="mt-1 text-[11px] font-semibold text-[#001E55]">{row.availabilityLabel}</p>
+                    <p className="mt-1 text-[12px] font-semibold text-[#001E55]">{row.availabilityLabel}</p>
                   </div>
                   {row.brandRate && row.brandRate !== "Rate not set" ? (
                     <p className="text-sm font-semibold text-[#001E55]">{row.brandRate}</p>
@@ -154,7 +154,7 @@ export function BrandShippingSettings() {
       </label>
 
       <div className="rounded-xl bg-[#F7F9FC] px-3 py-3 text-sm dark:bg-gray-900">
-        <p className="text-[11px] font-semibold tracking-wide text-[#9A5B00] uppercase">Selection summary</p>
+        <p className="text-[12px] font-semibold tracking-wide text-[#9A5B00] uppercase">Selection summary</p>
         <p className="mt-1 text-gray-800 dark:text-gray-100">Preferred: {summaryDefault ? summaryDefault.name : "None"}</p>
         <p className="text-gray-600 dark:text-gray-300">
           Priority: {ordered.map((id) => visible.find((row) => row.id === id)?.name).filter(Boolean).join(" → ") || "None"}

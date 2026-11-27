@@ -26,7 +26,7 @@ export function TicketStatusBadge({ value, compact = false }) {
   return (
     <span
       className={`inline-flex items-center rounded-md font-semibold ${
-        compact ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-0.5 text-[12px]"
+        compact ? "px-2 py-0.5 text-[12px]" : "px-2.5 py-0.5 text-[12px]"
       } ${STATUS_TONE[label] || STATUS_TONE[value] || STATUS_TONE.Open}`}
     >
       {label}
@@ -39,7 +39,7 @@ export function TicketPriorityBadge({ value, compact = false }) {
   return (
     <span
       className={`inline-flex rounded-md font-semibold ${
-        compact ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-0.5 text-[12px]"
+        compact ? "px-2 py-0.5 text-[12px]" : "px-2.5 py-0.5 text-[12px]"
       } ${PRIORITY_TONE[label]}`}
     >
       {label}
@@ -49,7 +49,7 @@ export function TicketPriorityBadge({ value, compact = false }) {
 
 export function OverdueBadge() {
   return (
-    <span className="inline-flex items-center rounded-md bg-[#FEE2E2] px-2 py-0.5 text-[10px] font-semibold text-[#B91C1C]">
+    <span className="inline-flex items-center rounded-md bg-[#FEE2E2] px-2 py-0.5 text-[12px] font-semibold text-[#B91C1C]">
       Overdue
     </span>
   );
@@ -59,7 +59,7 @@ export function RequesterTypeBadge({ value }) {
   const brand = value === "brand";
   return (
     <span
-      className={`inline-flex rounded-md px-2 py-0.5 text-[10px] font-semibold ${
+      className={`inline-flex rounded-md px-2 py-0.5 text-[12px] font-semibold ${
         brand ? "bg-[#EEF3FA] text-[#001E55]" : "bg-[#FFF4E5] text-[#9A5B00]"
       }`}
     >

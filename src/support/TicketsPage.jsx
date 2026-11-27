@@ -92,10 +92,10 @@ export function TicketsPage({ initialTab = "all" }) {
           <div className="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#E8F6EC] text-[#166534]">
             <Headphones className="h-4 w-4" strokeWidth={2} />
           </div>
-          <h1 className="text-[1.75rem] leading-none font-semibold tracking-tight text-[#0F172A] dark:text-white">
+          <h1 className="text-[20px] leading-none font-semibold tracking-tight text-[#1F2937] sm:text-[24px] dark:text-white">
             Support
           </h1>
-          <p className="mt-1.5 text-[15px] text-[#64748B]">
+          <p className="mt-1.5 text-[16px] text-[#64748B]">
             Tickets between your brands, customers, and Dukify support.
           </p>
         </div>
@@ -208,7 +208,7 @@ function SummaryCard({ label, value, note, valueClass = "text-[#0F172A] dark:tex
   return (
     <div className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-3.5 dark:border-gray-700 dark:bg-[#0b1a33]">
       <p className="text-[13px] font-medium text-[#64748B]">{label}</p>
-      <p className={`mt-2 text-[1.75rem] leading-none font-semibold tracking-tight tabular-nums ${valueClass}`}>
+      <p className={`mt-2 text-[24px] leading-none font-semibold tracking-tight tabular-nums ${valueClass}`}>
         {value}
       </p>
       <p className="mt-2 text-[12px] text-[#94A3B8]">{note}</p>
